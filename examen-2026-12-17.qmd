@@ -391,7 +391,7 @@ a.  En [coordenadas polares](https://aprendeconalf.es/analisis-manual/14-integra
     A(R) = \int_{\pi/6}^{5\pi/6}\int_1^{2\operatorname{sen}(\theta)} r\,dr\,d\theta = \int_{\pi/6}^{5\pi/6} \frac{4\operatorname{sen}^2(\theta) - 1}{2}\,d\theta = \int_{\pi/6}^{5\pi/6} \left(\frac{1}{2} - \cos(2\theta)\right)\,d\theta = \frac{\pi}{3} + \frac{\sqrt{3}}{2} \approx 1.913 \text{ dm}^2.
     $$
 
-a.  La masa del alambre es la [integral de linea](https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#def-integral-de-curva) de $\lambda$ sobre el borde, que consta de dos arcos:
+a.  La masa del alambre es la [integral de linea](https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#def-integral-linea-campo-escalar) de $\lambda$ sobre el borde, que consta de dos arcos:
 
     - El arco exterior, $\mathbf{r}_1(t) = (\cos(t), 1 + \operatorname{sen}(t))$, $t\in\left[-\frac{\pi}{6}, \frac{7\pi}{6}\right]$, con $|\mathbf{r}_1'(t)| = 1$:
 
@@ -455,7 +455,7 @@ a.  La recta presupuestaria se parametriza mediante $\mathbf{r}(t) = (8-2t, t)$,
     L(C) = \int_C ds = \int_0^4 |\mathbf{r}'(t)|\,dt = \int_0^4 \sqrt{5}\,dt = 4\sqrt{5},
     $$
 
-    que coincide con la distancia entre los extremos $(8,0)$ y $(0,4)$ del segmento. La [integral de linea](https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#def-integral-de-curva) de $U$ es
+    que coincide con la distancia entre los extremos $(8,0)$ y $(0,4)$ del segmento. La [integral de linea](https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#def-integral-linea-campo-escalar) de $U$ es
 
     $$
     \int_C xy\,ds = \int_0^4 (8-2t)t\sqrt{5}\,dt = \sqrt{5}\left[4t^2 - \frac{2t^3}{3}\right]_0^4 = \frac{64\sqrt{5}}{3},
