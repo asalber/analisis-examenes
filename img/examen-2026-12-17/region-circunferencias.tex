@@ -1,0 +1,36 @@
+% Author: Alfredo Sánchez Alberca (asalber@ceu.es)
+\begin{tikzpicture}
+  \begin{axis}[
+      width=9cm, axis equal image,
+      axis lines=middle,
+      axis line style={myblack}, label style={myblack}, tick label style={myblack, font=\small},
+      xlabel={$x$}, ylabel={$y$},
+      xmin=-1.6, xmax=1.6, ymin=-1.3, ymax=2.4,
+      xtick={-1,1}, ytick={-1,1,2},
+      every axis x label/.style={at={(axis cs:1.6,0)}, anchor=west},
+      every axis y label/.style={at={(axis cs:0,2.4)}, anchor=south},
+      clip=false, axis on top,
+    ]
+    % Región R: dentro de x^2+(y-1)^2=1 y fuera de x^2+y^2=1
+    \fill[myblue!30] plot[domain=-30:210, samples=100, smooth] ({cos(\x)}, {1+sin(\x)})
+      -- plot[domain=150:30, samples=60, smooth] ({cos(\x)}, {sin(\x)}) -- cycle;
+    % Circunferencias
+    \addplot[myblue, thick, domain=0:360, samples=200] ({cos(x)}, {1+sin(x)});
+    \addplot[myred, thick, domain=0:360, samples=200] ({cos(x)}, {sin(x)});
+    % Rayos polares de los puntos de corte
+    \draw[myblack, dashed] (axis cs:0,0) -- (axis cs:1.212,0.7);
+    \draw[myblack, dashed] (axis cs:0,0) -- (axis cs:-1.212,0.7);
+    \draw[myblack, ->] (axis cs:0.45,0) arc[start angle=0, end angle=30, radius=0.45];
+    \node[myblack, anchor=west, font=\small] at (axis cs:0.47,0.1) {$\pi/6$};
+    \draw[myblack, ->] (axis cs:0.3,0) arc[start angle=0, end angle=150, radius=0.3];
+    \node[myblack, anchor=south, font=\small] at (axis cs:0,0.3) {$5\pi/6$};
+    % Puntos de corte
+    \addplot[only marks, mark=*, mark size=2pt, myblack] coordinates {(0.866,0.5) (-0.866,0.5)};
+    \node[myblack, anchor=north west, font=\small] at (axis cs:0.866,0.5) {$(\sqrt{3}/2, 1/2)$};
+    \node[myblack, anchor=north east, font=\small] at (axis cs:-0.866,0.5) {$(-\sqrt{3}/2, 1/2)$};
+    % Etiquetas
+    \node[myblue!80!black, font=\small] at (axis cs:0.45,1.5) {$R$};
+    \node[myblue, anchor=south west, font=\small] at (axis cs:0.6,1.85) {$x^2+(y-1)^2=1$};
+    \node[myred, anchor=north west, font=\small] at (axis cs:0.65,-0.8) {$x^2+y^2=1$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>25&nbsp; 2026-12-17  Examen de Análisis III – Exámenes de Análisis Matemático</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./examen-2026-11-16.html" rel="prev">
+<link href="./img/logos/favicon.ico" rel="icon">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dece3bd051e391dd7205a6b15f93dc59.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-ed04999718f06b735b1f8009dce43b94.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d0774ced39d4e73f762c8327fb4dd574.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-49be2458b57e36096c4d858f2d8bd5ae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="25&nbsp; 2026-12-17 Examen de Análisis III – Exámenes de Análisis Matemático">
+<meta property="og:image" content="img/examen-2026-12-17/antena-parabolica.png">
+<meta property="og:site_name" content="Exámenes de Análisis Matemático">
+<meta name="twitter:title" content="25&nbsp; 2026-12-17 Examen de Análisis III – Exámenes de Análisis Matemático">
+<meta name="twitter:image" content="img/examen-2026-12-17/antena-parabolica.png">
+<meta name="twitter:site" content="@aprendeconalf">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./examen-2026-12-17.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">2026-12-17 <br>Examen de Análisis III</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./img/logos/aprendeconalf.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Exámenes de Análisis Matemático</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://aprendeconalf.es" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-house-fill"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="./examenes-analisis.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="./examenes-analisis.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+    <div class="dropdown">
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-1" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-1">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
+              <i class="bi bi-twitter pe-1"></i>
+            Twitter
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://www.linkedin.com/sharing/share-offsite/?url=|url|">
+              <i class="bi bi-linkedin pe-1"></i>
+            LinkedIn
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2022-11-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">2022-11-14 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2022-12-21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">2022-12-14 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2023-03-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">2023-03-11 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2023-06-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">2023-06-01 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2023-11-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">2023-11-15 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2023-11-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">2023-11-14 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2023-12-22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">2023-12-22 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-01-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">2024-01-11 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-04-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">2024-04-16 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-05-30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">2024-05-30 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-11-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">2024-11-05 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-11-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">2024-11-11 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-12-20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">2024-12-20 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-01-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">2025-01-14 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-04-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">2025-04-10 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-05-28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">2025-05-28 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-11-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">2025-11-05 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-11-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">2025-11-12 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-12-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">2025-12-18 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-01-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">2026-01-13 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-04-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">2026-04-16 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-06-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">2026-06-02 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-11-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">2026-11-05 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-11-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">2026-11-16 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-12-17.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">2026-12-17 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page-right" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">2026-12-17 <br>Examen de Análisis III</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-right">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">17 de diciembre de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="exr-1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 25.1</strong></span> Un golfista golpea una bola desde el origen de coordenadas con una velocidad inicial de <span class="math inline">\(\mathbf{v}(0) = (20, 0, 15)\)</span> m/s, apuntando hacia el hoyo, que está en la dirección del eje <span class="math inline">\(x\)</span>. Debido a la gravedad y a un viento lateral que sopla en la dirección del eje <span class="math inline">\(y\)</span>, la aceleración de la bola es constante e igual a <span class="math inline">\(\mathbf{a}(t) = (0, 1, -10)\)</span> m/s<span class="math inline">\(^2\)</span>, donde el tiempo <span class="math inline">\(t\)</span> se mide en segundos.</p>
+<ol type="a">
+<li><p>Obtener las funciones vectoriales de la velocidad y la posición de la bola en cada instante.</p></li>
+<li><p>¿Cuándo y dónde cae la bola al suelo (plano <span class="math inline">\(z=0\)</span>)? ¿Cuántos metros se desvía de la dirección del hoyo? ¿Cuál es la altura máxima que alcanza?</p></li>
+<li><p>¿Con qué rapidez llega la bola al suelo? ¿Qué ángulo forma su trayectoria con el suelo en el momento del impacto?</p></li>
+<li><p>Calcular las componentes tangencial y normal de la aceleración cuando la bola alcanza la altura máxima.</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>La velocidad es una <a href="https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html#def-primitiva-funcion-vectorial">primitiva</a> de la aceleración, de manera que, <a href="https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html#thm-integral-indefinida-funcion-vectorial">integrando componente a componente</a>,</p>
+<p><span class="math display">\[
+\mathbf{v}(t) = \int (0, 1, -10)\,dt = (C_1, t + C_2, -10t + C_3).
+\]</span></p>
+<p>Como <span class="math inline">\(\mathbf{v}(0) = (C_1, C_2, C_3) = (20, 0, 15)\)</span>, se tiene</p>
+<p><span class="math display">\[
+\mathbf{v}(t) = (20, t, 15 - 10t).
+\]</span></p>
+<p>Del mismo modo, la posición es una primitiva de la velocidad,</p>
+<p><span class="math display">\[
+\mathbf{f}(t) = \int (20, t, 15-10t)\,dt = \left(20t + D_1, \frac{t^2}{2} + D_2, 15t - 5t^2 + D_3\right),
+\]</span></p>
+<p>y como la bola sale del origen, <span class="math inline">\(\mathbf{f}(0) = (D_1, D_2, D_3) = (0,0,0)\)</span>, por lo que</p>
+<p><span class="math display">\[
+\mathbf{f}(t) = \left(20t, \frac{t^2}{2}, 15t - 5t^2\right), \quad t\geq 0.
+\]</span></p></li>
+<li><p>La bola cae al suelo cuando <span class="math inline">\(z(t) = 15t - 5t^2 = 5t(3-t) = 0\)</span> con <span class="math inline">\(t&gt;0\)</span>, es decir, en el instante <span class="math inline">\(t = 3\)</span> s, en el punto</p>
+<p><span class="math display">\[
+\mathbf{f}(3) = \left(60, \frac{9}{2}, 0\right).
+\]</span></p>
+<p>Así pues, la bola recorre 60 m en la dirección del hoyo y se desvía <span class="math inline">\(4.5\)</span> m lateralmente.</p>
+<p>La altura es máxima cuando <span class="math inline">\(z'(t) = 15 - 10t = 0\)</span>, es decir, en <span class="math inline">\(t = 1.5\)</span> s (es un máximo porque <span class="math inline">\(z''(t) = -10 &lt; 0\)</span>), y la bola está entonces en el punto</p>
+<p><span class="math display">\[
+\mathbf{f}(1.5) = \left(30, \frac{9}{8}, \frac{45}{4}\right),
+\]</span></p>
+<p>de manera que la altura máxima es <span class="math inline">\(11.25\)</span> m.</p></li>
+<li><p>La velocidad en el instante del impacto es <span class="math inline">\(\mathbf{v}(3) = (20, 3, -15)\)</span>, y la rapidez</p>
+<p><span class="math display">\[
+|\mathbf{v}(3)| = \sqrt{20^2 + 3^2 + (-15)^2} = \sqrt{634} \approx 25.18 \text{ m/s}.
+\]</span></p>
+<p>El ángulo <span class="math inline">\(\varphi\)</span> que forma la trayectoria con el suelo es el que forma el vector velocidad con el plano <span class="math inline">\(z=0\)</span>, que es el complementario del ángulo que forma con el vector normal al plano <span class="math inline">\(\mathbf{k} = (0,0,1)\)</span>. Por tanto,</p>
+<p><span class="math display">\[
+\operatorname{sen}(\varphi) = \frac{|\mathbf{v}(3)\cdot\mathbf{k}|}{|\mathbf{v}(3)||\mathbf{k}|} = \frac{15}{\sqrt{634}} \approx 0.5957 \Rightarrow \varphi \approx 0.6382 \text{ rad} \approx 36.56^\circ.
+\]</span></p></li>
+<li><p>En el instante de altura máxima, <span class="math inline">\(t = 1.5\)</span>, la velocidad es <span class="math inline">\(\mathbf{v}(1.5) = \left(20, \frac{3}{2}, 0\right)\)</span>, con rapidez</p>
+<p><span class="math display">\[
+|\mathbf{v}(1.5)| = \sqrt{400 + \frac{9}{4}} = \frac{\sqrt{1609}}{2} \approx 20.06 \text{ m/s},
+\]</span></p>
+<p>y la aceleración es <span class="math inline">\(\mathbf{a} = (0, 1, -10)\)</span>. La <a href="https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html#def-componente-tangencial-normal-aceleracion">componente tangencial de la aceleración</a> es</p>
+<p><span class="math display">\[
+a_T(1.5) = \frac{\mathbf{v}(1.5)\cdot\mathbf{a}}{|\mathbf{v}(1.5)|} = \frac{3/2}{\sqrt{1609}/2} = \frac{3}{\sqrt{1609}} \approx 0.0748 \text{ m/s}^2.
+\]</span></p>
+<p>Para la componente normal calculamos el producto vectorial</p>
+<p><span class="math display">\[
+\mathbf{v}(1.5)\times\mathbf{a} =
+\begin{vmatrix}
+\mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\
+20 &amp; \frac{3}{2} &amp; 0 \\
+0 &amp; 1 &amp; -10
+\end{vmatrix}
+= (-15, 200, 20),
+\]</span></p>
+<p>cuyo módulo es <span class="math inline">\(\sqrt{225 + 40000 + 400} = \sqrt{40625} = 25\sqrt{65}\approx 201.56\)</span>, de manera que</p>
+<p><span class="math display">\[
+a_N(1.5) = \frac{|\mathbf{v}(1.5)\times\mathbf{a}|}{|\mathbf{v}(1.5)|} = \frac{25\sqrt{65}}{\sqrt{1609}/2} = \frac{50\sqrt{65}}{\sqrt{1609}} \approx 10.05 \text{ m/s}^2.
+\]</span></p>
+<p>Se puede comprobar que <span class="math inline">\(a_T^2 + a_N^2 = \frac{9 + 162500}{1609} = 101 = |\mathbf{a}|^2\)</span>.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 25.2</strong></span> Una fábrica produce un componente utilizando <span class="math inline">\(K\)</span> horas de maquinaria y <span class="math inline">\(L\)</span> horas de trabajo a la semana. El número de componentes que se producen a la semana viene dado por la función de producción de Cobb-Douglas</p>
+<p><span class="math display">\[
+Q(K,L) = K^{1/3}L^{2/3}.
+\]</span></p>
+<p>Cada hora de maquinaria cuesta 40 € y cada hora de trabajo 10 €. Actualmente la fábrica utiliza 64 horas de maquinaria y 1000 horas de trabajo a la semana.</p>
+<ol type="a">
+<li><p>Calcular las productividades marginales (derivadas parciales de <span class="math inline">\(Q\)</span>) en la situación actual e interpretarlas. Demostrar que para cualesquiera <span class="math inline">\(K, L &gt; 0\)</span> se cumple <span class="math inline">\(K\frac{\partial Q}{\partial K} + L\frac{\partial Q}{\partial L} = Q\)</span>.</p></li>
+<li><p>Calcular la pendiente de la curva de nivel (<em>isocuanta</em>) de la producción actual en el punto <span class="math inline">\((64, 1000)\)</span> e interpretarla.</p></li>
+<li><p>¿En qué dirección deben modificarse las horas de maquinaria y de trabajo para que la producción aumente lo más rápidamente posible? ¿Cuál es esa tasa de aumento? Si la fábrica cambia horas de trabajo por horas de maquinaria sin modificar el coste total, ¿aumenta o disminuye la producción? Justificar la respuesta con la derivada direccional.</p></li>
+<li><p>La fábrica decide añadir 3 horas de maquinaria y quitar 12 horas de trabajo a la semana, lo que no modifica el coste total. Utilizar el polinomio de Taylor de primer grado de <span class="math inline">\(Q\)</span> en el punto <span class="math inline">\((64,1000)\)</span> para estimar la nueva producción.</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Las <a href="https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#def-derivada-parcial">derivadas parciales</a> de <span class="math inline">\(Q\)</span> son</p>
+<p><span class="math display">\[
+\frac{\partial Q}{\partial K}(K,L) = \frac{1}{3}K^{-2/3}L^{2/3} = \frac{1}{3}\left(\frac{L}{K}\right)^{2/3}, \qquad
+\frac{\partial Q}{\partial L}(K,L) = \frac{2}{3}K^{1/3}L^{-1/3} = \frac{2}{3}\left(\frac{K}{L}\right)^{1/3},
+\]</span></p>
+<p>que en el punto <span class="math inline">\((64, 1000)\)</span> valen</p>
+<p><span class="math display">\[
+\frac{\partial Q}{\partial K}(64,1000) = \frac{1}{3}\left(\frac{1000}{64}\right)^{2/3} = \frac{1}{3}\cdot\frac{100}{16} = \frac{25}{12} \approx 2.08, \qquad
+\frac{\partial Q}{\partial L}(64,1000) = \frac{2}{3}\left(\frac{64}{1000}\right)^{1/3} = \frac{2}{3}\cdot\frac{4}{10} = \frac{4}{15} \approx 0.27.
+\]</span></p>
+<p>Es decir, en la situación actual, por cada hora de maquinaria adicional, manteniendo constantes las horas de trabajo, se producen aproximadamente <span class="math inline">\(2.08\)</span> componentes más a la semana, y por cada hora de trabajo adicional, manteniendo constantes las de maquinaria, se producen aproximadamente <span class="math inline">\(0.27\)</span> componentes más.</p>
+<p>Para cualesquiera <span class="math inline">\(K, L&gt;0\)</span> se tiene</p>
+<p><span class="math display">\[
+K\frac{\partial Q}{\partial K} + L\frac{\partial Q}{\partial L} = \frac{1}{3}K^{1/3}L^{2/3} + \frac{2}{3}K^{1/3}L^{2/3} = K^{1/3}L^{2/3} = Q(K,L).
+\]</span></p>
+<p>En la situación actual, <span class="math inline">\(64\cdot\frac{25}{12} + 1000\cdot\frac{4}{15} = \frac{400}{3} + \frac{800}{3} = 400 = Q(64, 1000)\)</span>.</p></li>
+<li><p>La producción actual es <span class="math inline">\(Q(64,1000) = 4\cdot 100 = 400\)</span> componentes, y la isocuanta correspondiente es la curva de nivel <span class="math inline">\(K^{1/3}L^{2/3} = 400\)</span>, que define implícitamente <span class="math inline">\(L\)</span> como función de <span class="math inline">\(K\)</span> en un entorno del punto <span class="math inline">\((64, 1000)\)</span>, ya que <span class="math inline">\(\frac{\partial Q}{\partial L}(64, 1000)\neq 0\)</span>. Aplicando el <a href="https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-derivada-implicita-funcion-varias-variables">teorema de la derivada implícita</a>, la pendiente de la isocuanta en ese punto es</p>
+<p><span class="math display">\[
+\frac{dL}{dK} = -\frac{\frac{\partial Q}{\partial K}(64,1000)}{\frac{\partial Q}{\partial L}(64,1000)} = -\frac{25/12}{4/15} = -\frac{125}{16} \approx -7.81.
+\]</span></p>
+<p>Esto significa que, para mantener la misma producción, por cada hora de maquinaria que se elimine hay que añadir aproximadamente <span class="math inline">\(7.81\)</span> horas de trabajo, o, al revés, que una hora más de maquinaria permite prescindir de unas <span class="math inline">\(7.81\)</span> horas de trabajo (en Economía, esta cantidad se conoce como <em>relación marginal de sustitución técnica</em>).</p></li>
+<li><p>Por el <a href="https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-gradiente-direccion-maximo-crecimiento">teorema de la dirección de máximo crecimiento</a>, la producción aumenta lo más rápidamente posible en la dirección del <a href="https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#def-vector-gradiente">vector gradiente</a></p>
+<p><span class="math display">\[
+\nabla Q(64,1000) = \left(\frac{25}{12}, \frac{4}{15}\right),
+\]</span></p>
+<p>es decir, aumentando las horas de maquinaria y de trabajo en la proporción <span class="math inline">\(\frac{25}{12} : \frac{4}{15}\)</span>, o sea, unas <span class="math inline">\(7.81\)</span> horas de maquinaria por cada hora de trabajo. La tasa de aumento en esa dirección es</p>
+<p><span class="math display">\[
+|\nabla Q(64,1000)| = \sqrt{\left(\frac{25}{12}\right)^2 + \left(\frac{4}{15}\right)^2} = \frac{\sqrt{15881}}{60} \approx 2.10 \text{ componentes por hora}.
+\]</span></p>
+<p>El coste total es <span class="math inline">\(C(K,L) = 40K + 10L\)</span>, de manera que para no modificarlo, las variaciones <span class="math inline">\(\Delta K\)</span> y <span class="math inline">\(\Delta L\)</span> deben cumplir <span class="math inline">\(40\Delta K + 10\Delta L = 0\)</span>, es decir, <span class="math inline">\(\Delta L = -4\Delta K\)</span>. Así pues, cambiar horas de trabajo por horas de maquinaria sin modificar el coste corresponde a moverse en la dirección del vector unitario</p>
+<p><span class="math display">\[
+\mathbf{u} = \frac{(1, -4)}{\sqrt{17}}.
+\]</span></p>
+<p>La <a href="https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-derivada-direccional">derivada direccional</a> de <span class="math inline">\(Q\)</span> en esa dirección es</p>
+<p><span class="math display">\[
+D_{\mathbf{u}}Q(64,1000) = \nabla Q(64,1000)\cdot\mathbf{u} = \frac{1}{\sqrt{17}}\left(\frac{25}{12} - 4\cdot\frac{4}{15}\right) = \frac{61}{60\sqrt{17}} \approx 0.25 &gt; 0,
+\]</span></p>
+<p>por lo que la producción aumenta, a razón de unos <span class="math inline">\(0.25\)</span> componentes por unidad de desplazamiento. Esto indica que se podría producir más con el mismo coste sustituyendo horas de trabajo por horas de maquinaria.</p></li>
+<li><p>El cambio corresponde al vector <span class="math inline">\((\Delta K, \Delta L) = (3, -12)\)</span>, que efectivamente no modifica el coste, ya que <span class="math inline">\(40\cdot 3 + 10\cdot(-12) = 0\)</span>. El <a href="https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#exm-polinomio-taylor-funcion-varias-variables">polinomio de Taylor</a> de primer grado (plano tangente) da la estimación</p>
+<p><span class="math display">\[
+P_1(67, 988) = Q(64,1000) + \nabla Q(64,1000)\cdot(3,-12) = 400 + \frac{25}{12}\cdot 3 - \frac{4}{15}\cdot 12 = 400 + 6.25 - 3.2 = 403.05 \text{ componentes},
+\]</span></p>
+<p>lo que confirma lo obtenido en el apartado anterior: con el mismo coste la producción aumenta en unos 3 componentes a la semana.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 25.3</strong></span> Una antena parabólica descentrada (<em>offset</em>) se obtiene recortando el paraboloide de ecuación <span class="math inline">\(z = x^2 + y^2\)</span> con el plano de ecuación <span class="math inline">\(z = 2y + 3\)</span>, de manera que la antena es la parte del paraboloide que queda por debajo del plano, y su borde es la curva intersección de ambas superficies. Las distancias se miden en decímetros.</p>
+<ol type="a">
+<li><p>Obtener una función vectorial que describa el borde de la antena. ¿Cuáles son el punto más alto y el punto más bajo del borde?</p></li>
+<li><p>Calcular la curvatura del borde de la antena en el punto <span class="math inline">\((2,1,5)\)</span>.</p></li>
+<li><p>Un insecto recorre el borde de la antena siguiendo la función vectorial del primer apartado, con el tiempo medido en segundos. El foco del paraboloide es el punto <span class="math inline">\(\left(0,0,\frac{1}{4}\right)\)</span>. Utilizar la regla de la cadena para calcular la tasa de variación instantánea de la distancia del insecto al foco cuando pasa por el punto <span class="math inline">\((2,1,5)\)</span>.</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Los puntos del borde cumplen ambas ecuaciones, de manera que, igualando,</p>
+<p><span class="math display">\[
+x^2 + y^2 = 2y + 3 \Leftrightarrow x^2 + y^2 - 2y + 1 = 4 \Leftrightarrow x^2 + (y-1)^2 = 4.
+\]</span></p>
+<p>Así pues, la proyección del borde sobre el plano <span class="math inline">\(XY\)</span> es la circunferencia de centro <span class="math inline">\((0,1)\)</span> y radio 2, que puede parametrizarse como <span class="math inline">\((2\cos(t), 1 + 2\operatorname{sen}(t))\)</span>, y como los puntos del borde están en el plano <span class="math inline">\(z = 2y + 3\)</span>, la altura es <span class="math inline">\(z = 2(1 + 2\operatorname{sen}(t)) + 3 = 5 + 4\operatorname{sen}(t)\)</span>. Por tanto, una función vectorial que describe el borde de la antena es</p>
+<p><span class="math display">\[
+\mathbf{f}(t) = \left(2\cos(t), 1 + 2\operatorname{sen}(t), 5 + 4\operatorname{sen}(t)\right), \quad t\in[0, 2\pi).
+\]</span> ff Se puede comprobar que <span class="math inline">\(x(t)^2 + y(t)^2 = 4\cos(t)^2 + 1 + 4\operatorname{sen}(t) + 4\operatorname{sen}(t)^2 = 5 + 4\operatorname{sen}(t) = z(t)\)</span>.</p>
+<p>La altura <span class="math inline">\(z(t) = 5 + 4\operatorname{sen}(t)\)</span> es máxima cuando <span class="math inline">\(\operatorname{sen}(t) = 1\)</span>, es decir, en <span class="math inline">\(t = \pi/2\)</span>, que corresponde al punto más alto <span class="math inline">\(\mathbf{f}(\pi/2) = (0, 3, 9)\)</span>, y es mínima cuando <span class="math inline">\(\operatorname{sen}(t) = -1\)</span>, es decir, en <span class="math inline">\(t = 3\pi/2\)</span>, que corresponde al punto más bajo <span class="math inline">\(\mathbf{f}(3\pi/2) = (0, -1, 1)\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/examen-2026-12-17/antena-parabolica.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Antena parabólica: parte del paraboloide <span class="math inline">\(z=x^2+y^2\)</span> bajo el plano <span class="math inline">\(z=2y+3\)</span>, y su borde.</figcaption>
+</figure>
+</div></li>
+<li><p>Las derivadas primera y segunda de la función vectorial son</p>
+<p><span class="math display">\[
+\mathbf{f}'(t) = \left(-2\operatorname{sen}(t), 2\cos(t), 4\cos(t)\right), \qquad
+\mathbf{f}''(t) = \left(-2\cos(t), -2\operatorname{sen}(t), -4\operatorname{sen}(t)\right).
+\]</span></p>
+<p>El punto <span class="math inline">\((2,1,5)\)</span> se alcanza en <span class="math inline">\(t=0\)</span>, y en él se tiene <span class="math inline">\(\mathbf{f}'(0) = (0,2,4)\)</span>, <span class="math inline">\(\mathbf{f}''(0) = (-2, 0, 0)\)</span> y</p>
+<p><span class="math display">\[
+\mathbf{f}'(0)\times\mathbf{f}''(0) =
+\begin{vmatrix}
+\mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\
+0 &amp; 2 &amp; 4 \\
+-2 &amp; 0 &amp; 0
+\end{vmatrix}
+= (0, -8, 4),
+\]</span></p>
+<p>de manera que, aplicando la <a href="https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html#thm-curvatura-trayectoria-espacio-real">fórmula de la curvatura</a>,</p>
+<p><span class="math display">\[
+\kappa(0) = \frac{|\mathbf{f}'(0)\times\mathbf{f}''(0)|}{|\mathbf{f}'(0)|^3} = \frac{\sqrt{80}}{\left(\sqrt{20}\right)^3} = \frac{4\sqrt{5}}{40\sqrt{5}} = \frac{1}{10} \text{ dm}^{-1}.
+\]</span></p></li>
+<li><p>La distancia de un punto <span class="math inline">\((x,y,z)\)</span> al foco es</p>
+<p><span class="math display">\[
+d(x,y,z) = \sqrt{x^2 + y^2 + \left(z - \frac{1}{4}\right)^2},
+\]</span></p>
+<p>cuyo gradiente es</p>
+<p><span class="math display">\[
+\nabla d(x,y,z)
+= \frac{1}{2\sqrt{x^2 + y^2 + \left(z - \frac{1}{4}\right)^2}}\left(2x, 2y, 2\left(z - \frac{1}{4}\right)\right)
+= \frac{1}{d(x,y,z)}\left(x, y, z - \frac{1}{4}\right).
+\]</span></p>
+<p>En el punto <span class="math inline">\((2,1,5)\)</span>, <span class="math inline">\(d(2,1,5) = \sqrt{4 + 1 + \frac{361}{16}} = \sqrt{\frac{441}{16}} = \frac{21}{4}\)</span> y</p>
+<p><span class="math display">\[
+\nabla d(2,1,5) = \frac{4}{21}\left(2, 1, \frac{19}{4}\right) = \left(\frac{8}{21}, \frac{4}{21}, \frac{19}{21}\right).
+\]</span></p>
+<p>Aplicando la <a href="https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-regla-cadena-funciones-varias-variables">regla de la cadena</a>, la tasa de variación de la distancia del insecto al foco en el instante <span class="math inline">\(t=0\)</span> es</p>
+<p><span class="math display">\[
+\frac{d}{dt}d(\mathbf{f}(t))\Big|_{t=0} = \nabla d(2,1,5)\cdot\mathbf{f}'(0) = \left(\frac{8}{21}, \frac{4}{21}, \frac{19}{21}\right)\cdot(0, 2, 4) = \frac{8 + 76}{21} = 4 \text{ dm/s}.
+\]</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 25.4</strong></span> En un parque hay un estanque cuyo borde es la elipse</p>
+<p><span class="math display">\[
+x^2 + xy + y^2 = 3,
+\]</span></p>
+<p>con las longitudes medidas en decámetros, y en el origen de coordenadas, que es el centro del estanque, hay una fuente.</p>
+<ol type="a">
+<li><p>Utilizar el método de los multiplicadores de Lagrange para calcular los puntos del borde del estanque más cercanos y más alejados de la fuente. ¿A qué distancia están?</p></li>
+<li><p>Demostrar que en los puntos obtenidos en el apartado (a) la recta que une la fuente con el punto es perpendicular al borde del estanque. Interpretar geométricamente el resultado mediante las curvas de nivel de la función distancia.</p></li>
+<li><p>Sabiendo que el área del círculo de radio <span class="math inline">\(1\)</span> centrado en el origen es <span class="math inline">\(\pi\)</span>, encontrar un cambio de coordenadas lineal que transforme ese círculo en la región ocupada por el estanque y utilizarlo para calcular el área del estanque.</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Como la distancia es positiva, minimizar o maximizar la distancia de un punto <span class="math inline">\((x,y)\)</span> al origen es equivalente a minimizar o maximizar su cuadrado,</p>
+<p><span class="math display">\[
+f(x,y) = x^2 + y^2,
+\]</span></p>
+<p>sujeto a la restricción <span class="math inline">\(g(x,y) = x^2 + xy + y^2 - 3 = 0\)</span>. Como <span class="math inline">\(\nabla g(x,y) = (2x+y, x+2y)\)</span> solo se anula en <span class="math inline">\((0,0)\)</span>, que no está en la elipse, se puede aplicar el <a href="https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-multiplicadores-lagrange">teorema de los multiplicadores de Lagrange</a>, y los extremos tienen que cumplir <span class="math inline">\(\nabla f(x,y) = k\nabla g(x,y)\)</span> y <span class="math inline">\(g(x,y) = 0\)</span>, es decir,</p>
+<p><span class="math display">\[
+\begin{cases}
+2x = k(2x+y) \\
+2y = k(x+2y) \\
+x^2 + xy + y^2 = 3
+\end{cases}
+\]</span></p>
+<p>Restando las dos primeras ecuaciones se obtiene <span class="math inline">\(2(x-y) = k(x-y)\)</span>, es decir, <span class="math inline">\((x-y)(2-k) = 0\)</span>, de manera que <span class="math inline">\(x = y\)</span> o <span class="math inline">\(k = 2\)</span>.</p>
+<ul>
+<li>Si <span class="math inline">\(x = y\)</span>, de la tercera ecuación <span class="math inline">\(3x^2 = 3\)</span>, de modo que <span class="math inline">\(x = \pm 1\)</span>, y se obtienen los puntos <span class="math inline">\((1,1)\)</span> y <span class="math inline">\((-1,-1)\)</span>, con <span class="math inline">\(k = \frac{2}{3}\)</span>.</li>
+<li>Si <span class="math inline">\(k = 2\)</span>, de la primera ecuación <span class="math inline">\(2x = 4x + 2y\)</span>, es decir, <span class="math inline">\(y = -x\)</span>, y de la tercera <span class="math inline">\(x^2 = 3\)</span>, de modo que <span class="math inline">\(x = \pm\sqrt{3}\)</span>, y se obtienen los puntos <span class="math inline">\((\sqrt{3},-\sqrt{3})\)</span> y <span class="math inline">\((-\sqrt{3},\sqrt{3})\)</span>.</li>
+</ul>
+<p>Evaluando <span class="math inline">\(f\)</span> en estos puntos,</p>
+<p><span class="math display">\[
+f(\pm 1,\pm 1) = 2, \qquad f(\pm\sqrt{3}, \mp\sqrt{3}) = 6.
+\]</span></p>
+<p>Por tanto, los puntos del borde más cercanos a la fuente son <span class="math inline">\((1,1)\)</span> y <span class="math inline">\((-1,-1)\)</span>, a una distancia de <span class="math inline">\(\sqrt{2}\approx 1.41\)</span> dam, y los más alejados son <span class="math inline">\((\sqrt{3},-\sqrt{3})\)</span> y <span class="math inline">\((-\sqrt{3},\sqrt{3})\)</span>, a una distancia de <span class="math inline">\(\sqrt{6}\approx 2.45\)</span> dam.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/examen-2026-12-17/estanque-elipse.svg" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Estanque con los puntos del borde más cercanos y más alejados de la fuente.</figcaption>
+</figure>
+</div></li>
+<li><p>En el punto <span class="math inline">\((1,1)\)</span>, <span class="math inline">\(\nabla g(1,1) = (3,3)\)</span> y en el punto <span class="math inline">\((\sqrt{3},-\sqrt{3})\)</span>, <span class="math inline">\(\nabla g(\sqrt{3},-\sqrt{3}) = (\sqrt{3},-\sqrt{3})\)</span> (y análogamente en los puntos simétricos). En todos los casos el vector gradiente es paralelo al vector de posición del punto, que es el vector director de la recta que une la fuente con el punto. Como el gradiente de <span class="math inline">\(g\)</span> es <a href="https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-gradiente-normal-curvas-nivel">normal a la curva de nivel</a> <span class="math inline">\(g(x,y) = 0\)</span>, que es el borde del estanque, esa recta es perpendicular al borde.</p>
+<p>Esto no es más que la condición de Lagrange <span class="math inline">\(\nabla f = k\nabla g\)</span>, ya que <span class="math inline">\(\nabla f(x,y) = 2(x,y)\)</span> es el vector de posición multiplicado por <span class="math inline">\(2\)</span>. Geométricamente, las curvas de nivel de <span class="math inline">\(f\)</span> son circunferencias centradas en la fuente, y en los puntos más cercanos y más alejados la circunferencia de nivel correspondiente (<span class="math inline">\(x^2+y^2 = 2\)</span> y <span class="math inline">\(x^2+y^2 = 6\)</span>) es tangente a la elipse: la circunferencia de radio <span class="math inline">\(\sqrt{2}\)</span> queda inscrita en el estanque y la de radio <span class="math inline">\(\sqrt{6}\)</span> lo circunscribe.</p></li>
+<li><p>Los puntos de una elipse más cercanos y más alejados del centro son los extremos de los semiejes menor y mayor respectivamente, así que, por el apartado (a), el semieje menor mide <span class="math inline">\(\sqrt{2}\)</span> y está en la dirección de <span class="math inline">\((1,1)\)</span>, y el semieje mayor mide <span class="math inline">\(\sqrt{6}\)</span> y está en la dirección de <span class="math inline">\((1,-1)\)</span> (la elipse está girada <span class="math inline">\(45^\circ\)</span>).</p>
+<p>Un cambio de coordenadas lineal <span class="math inline">\((x,y) = T(u,v)\)</span> que transforma el círculo <span class="math inline">\(D = \{(u,v) : u^2+v^2 \leq 1\}\)</span> en la región <span class="math inline">\(E\)</span> del estanque es el que lleva el punto <span class="math inline">\((1,0)\)</span> al extremo <span class="math inline">\((\sqrt{3},-\sqrt{3})\)</span> del semieje mayor y el punto <span class="math inline">\((0,1)\)</span> al extremo <span class="math inline">\((1,1)\)</span> del semieje menor, es decir,</p>
+<p><span class="math display">\[
+\begin{cases}
+x = \sqrt{3}u + v \\
+y = -\sqrt{3}u + v
+\end{cases}
+\]</span></p>
+<p>En efecto, sustituyendo,</p>
+<p><span class="math display">\[
+x^2 + xy + y^2 = (6u^2 + 2v^2) + (v^2 - 3u^2) = 3(u^2 + v^2),
+\]</span></p>
+<p>de manera que <span class="math inline">\(x^2+xy+y^2 \leq 3\)</span> si y solo si <span class="math inline">\(u^2+v^2 \leq 1\)</span>, y <span class="math inline">\(T\)</span> transforma <span class="math inline">\(D\)</span> en <span class="math inline">\(E\)</span>. El jacobiano del cambio es</p>
+<p><span class="math display">\[
+\frac{\partial(x,y)}{\partial(u,v)} = \begin{vmatrix} \sqrt{3} &amp; 1 \\ -\sqrt{3} &amp; 1 \end{vmatrix} = 2\sqrt{3},
+\]</span></p>
+<p>y por el teorema del cambio de variable,</p>
+<p><span class="math display">\[
+A = \iint_E dx\,dy = \iint_D \left|\frac{\partial(x,y)}{\partial(u,v)}\right| du\,dv = 2\sqrt{3}\iint_D du\,dv = 2\sqrt{3}\pi \approx 10.88 \text{ dam}^2.
+\]</span></p>
+<p>Cualquier otro cambio lineal que transforme <span class="math inline">\(D\)</span> en <span class="math inline">\(E\)</span> es igualmente válido. Por ejemplo, completando cuadrados, <span class="math inline">\(x^2+xy+y^2 = \left(x + \frac{y}{2}\right)^2 + \frac{3}{4}y^2\)</span>, y el cambio <span class="math inline">\(x = \sqrt{3}u - v\)</span>, <span class="math inline">\(y = 2v\)</span> también da <span class="math inline">\(x^2+xy+y^2 = 3(u^2+v^2)\)</span> y tiene jacobiano <span class="math inline">\(2\sqrt{3}\)</span>.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 25.5</strong></span> Una pieza metálica plana tiene la forma de la región <span class="math inline">\(R\)</span> que queda dentro de la circunferencia <span class="math inline">\(x^2 + (y-1)^2 = 1\)</span> y fuera de la circunferencia <span class="math inline">\(x^2 + y^2 = 1\)</span>, con las longitudes medidas en decímetros.</p>
+<ol type="a">
+<li><p>Dibujar la región <span class="math inline">\(R\)</span> y calcular los puntos de corte de las dos circunferencias. Describir la región en coordenadas polares.</p></li>
+<li><p>Calcular el área de la pieza.</p></li>
+<li><p>El borde de la pieza se refuerza con un alambre cuya densidad lineal es <span class="math inline">\(\lambda(x,y) = y\)</span> g/dm. Calcular la masa del alambre.</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Restando las ecuaciones de las circunferencias se obtiene <span class="math inline">\((y-1)^2 - y^2 = 0\)</span>, es decir, <span class="math inline">\(y = \frac{1}{2}\)</span>, y entonces <span class="math inline">\(x = \pm\frac{\sqrt{3}}{2}\)</span>, de manera que se cortan en los puntos <span class="math inline">\(\left(\pm\frac{\sqrt{3}}{2}, \frac{1}{2}\right)\)</span>.</p>
+<p>En coordenadas polares, la circunferencia <span class="math inline">\(x^2 + (y-1)^2 = 1\)</span>, es decir, <span class="math inline">\(x^2+y^2 = 2y\)</span>, tiene ecuación <span class="math inline">\(r^2 = 2r\operatorname{sen}(\theta)\)</span>, es decir, <span class="math inline">\(r = 2\operatorname{sen}(\theta)\)</span>, y la circunferencia unidad tiene ecuación <span class="math inline">\(r = 1\)</span>. Se cortan cuando <span class="math inline">\(\operatorname{sen}(\theta) = \frac{1}{2}\)</span>, es decir, en <span class="math inline">\(\theta = \frac{\pi}{6}\)</span> y <span class="math inline">\(\theta = \frac{5\pi}{6}\)</span>, de modo que</p>
+<p><span class="math display">\[
+R = \left\{(r,\theta) : \frac{\pi}{6}\leq\theta\leq\frac{5\pi}{6},\ 1\leq r\leq 2\operatorname{sen}(\theta)\right\}.
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/examen-2026-12-17/region-circunferencias.svg" class="img-fluid figure-img" style="width:50.0%"></p>
+<figcaption>Región <span class="math inline">\(R\)</span> dentro de la circunferencia <span class="math inline">\(x^2+(y-1)^2=1\)</span> y fuera de la circunferencia <span class="math inline">\(x^2+y^2=1\)</span>.</figcaption>
+</figure>
+</div></li>
+<li><p>En <a href="https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#integrales-dobles-en-coordenadas-polares">coordenadas polares</a>,</p>
+<p><span class="math display">\[
+A(R) = \int_{\pi/6}^{5\pi/6}\int_1^{2\operatorname{sen}(\theta)} r\,dr\,d\theta = \int_{\pi/6}^{5\pi/6} \frac{4\operatorname{sen}^2(\theta) - 1}{2}\,d\theta = \int_{\pi/6}^{5\pi/6} \left(\frac{1}{2} - \cos(2\theta)\right)\,d\theta = \frac{\pi}{3} + \frac{\sqrt{3}}{2} \approx 1.913 \text{ dm}^2.
+\]</span></p></li>
+<li><p>La masa del alambre es la <a href="https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#def-integral-de-curva">integral de linea</a> de <span class="math inline">\(\lambda\)</span> sobre el borde, que consta de dos arcos:</p>
+<ul>
+<li><p>El arco exterior, <span class="math inline">\(\mathbf{r}_1(t) = (\cos(t), 1 + \operatorname{sen}(t))\)</span>, <span class="math inline">\(t\in\left[-\frac{\pi}{6}, \frac{7\pi}{6}\right]\)</span>, con <span class="math inline">\(|\mathbf{r}_1'(t)| = 1\)</span>:</p>
+<p><span class="math display">\[
+\int_{C_1} y\,ds = \int_{-\pi/6}^{7\pi/6} (1 + \operatorname{sen}(t))\,dt = \frac{4\pi}{3} + \sqrt{3}.
+\]</span></p></li>
+<li><p>El arco interior, <span class="math inline">\(\mathbf{r}_2(t) = (\cos(t), \operatorname{sen}(t))\)</span>, <span class="math inline">\(t\in\left[\frac{\pi}{6}, \frac{5\pi}{6}\right]\)</span>, con <span class="math inline">\(|\mathbf{r}_2'(t)| = 1\)</span>:</p>
+<p><span class="math display">\[
+\int_{C_2} y\,ds = \int_{\pi/6}^{5\pi/6} \operatorname{sen}(t)\,dt = \sqrt{3}.
+\]</span></p></li>
+</ul>
+<p>Por tanto, la masa del alambre es <span class="math inline">\(\frac{4\pi}{3} + 2\sqrt{3}\approx 7.65\)</span> g.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 25.6</strong></span> Un consumidor reparte su presupuesto de 8 € entre dos bienes, cuyas cantidades son <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span>, con precios de 1 € y 2 € por unidad respectivamente. Su función de utilidad es <span class="math inline">\(U(x,y) = xy\)</span>. Se sabe que la cesta que maximiza la utilidad con el presupuesto disponible es <span class="math inline">\((4,2)\)</span>, con utilidad <span class="math inline">\(U(4,2) = 8\)</span>.</p>
+<ol type="a">
+<li><p>Dibujar el conjunto presupuestario <span class="math inline">\(P = \{(x,y) : x\geq 0,\ y\geq 0,\ x + 2y\leq 8\}\)</span> y la región <span class="math inline">\(R\subseteq P\)</span> de las cestas asequibles que proporcionan una utilidad de al menos <span class="math inline">\(4\)</span>.</p></li>
+<li><p>¿Qué proporción del conjunto presupuestario (en área) ocupan las cestas con utilidad al menos <span class="math inline">\(4\)</span>?</p></li>
+<li><p>Calcular la utilidad media de las cestas del conjunto presupuestario.</p></li>
+<li><p>Calcular la utilidad media de las cestas de la recta presupuestaria <span class="math inline">\(x + 2y = 8\)</span> (las que gastan todo el presupuesto) mediante una integral de línea, y comparar las tres utilidades: máxima, media en la recta presupuestaria y media en el conjunto presupuestario.</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p><span class="math inline">\(P\)</span> es el triángulo de vértices <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((8,0)\)</span> y <span class="math inline">\((0,4)\)</span>. La curva de indiferencia <span class="math inline">\(xy = 4\)</span> es una hipérbola que corta a la recta presupuestaria cuando <span class="math inline">\(x\frac{8-x}{2} = 4\)</span>, es decir, <span class="math inline">\(x^2 - 8x + 8 = 0\)</span>, de donde <span class="math inline">\(x = 4\pm 2\sqrt{2}\)</span>. Así pues,</p>
+<p><span class="math display">\[
+R = \left\{(x,y) : 4-2\sqrt{2}\leq x\leq 4+2\sqrt{2},\ \frac{4}{x}\leq y\leq\frac{8-x}{2}\right\},
+\]</span></p>
+<p>que es la región comprendida entre la hipérbola y la recta presupuestaria.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/examen-2026-12-17/conjunto-presupuestario.svg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Conjunto presupuestario <span class="math inline">\(P\)</span> y región <span class="math inline">\(R\)</span> de las cestas asequibles con utilidad al menos <span class="math inline">\(4\)</span>.</figcaption>
+</figure>
+</div></li>
+<li><p>El área de <span class="math inline">\(P\)</span> es <span class="math inline">\(\frac{8\cdot 4}{2} = 16\)</span>. El área de <span class="math inline">\(R\)</span> es la integral doble de la función constante <span class="math inline">\(1\)</span> sobre <span class="math inline">\(R\)</span>, y usando la descripción de <span class="math inline">\(R\)</span> del apartado anterior como región de tipo I (entre <span class="math inline">\(x = 4-2\sqrt{2}\)</span> y <span class="math inline">\(x = 4+2\sqrt{2}\)</span>, y para cada <span class="math inline">\(x\)</span>, entre la hipérbola <span class="math inline">\(y = \frac{4}{x}\)</span> y la recta <span class="math inline">\(y = \frac{8-x}{2}\)</span>), se tiene</p>
+<p><span class="math display">\[\begin{align*}
+A(R) &amp;= \iint_R dA = \int_{4-2\sqrt{2}}^{4+2\sqrt{2}}\int_{4/x}^{(8-x)/2} dy\,dx = \int_{4-2\sqrt{2}}^{4+2\sqrt{2}}\Big[y\Big]_{4/x}^{(8-x)/2}\,dx \\
+&amp;= \int_{4-2\sqrt{2}}^{4+2\sqrt{2}}\left(\frac{8-x}{2} - \frac{4}{x}\right)\,dx = \left[4x - \frac{x^2}{4} - 4\ln(x)\right]_{4-2\sqrt{2}}^{4+2\sqrt{2}} \\
+&amp;= 16\sqrt{2} - 8\sqrt{2} - 4\ln\left(\frac{4+2\sqrt{2}}{4-2\sqrt{2}}\right) = 8\sqrt{2} - 8\ln\left(1+\sqrt{2}\right) \approx 4.263,
+\end{align*}\]</span></p>
+<p>ya que <span class="math inline">\(\frac{4+2\sqrt{2}}{4-2\sqrt{2}} = 3+2\sqrt{2} = (1+\sqrt{2})^2\)</span>. La proporción es <span class="math inline">\(\frac{4.263}{16}\approx 26.6\%\)</span>.</p></li>
+<li><p>La <a href="https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#def-valor-medio-funcion-varias-variables">utilidad media</a> en <span class="math inline">\(P\)</span> es</p>
+<p><span class="math display">\[\begin{align*}
+\bar U_P &amp;= \frac{1}{16}\int_P xy\,dA = \frac{1}{16}\int_0^4\int_0^{8-2y} xy\,dx\,dy = \frac{1}{16}\int_0^4 y\frac{(8-2y)^2}{2}\,dy \\
+&amp;= \frac{1}{16}\left[16y^2 - \frac{16y^3}{3} + \frac{y^4}{2}\right]_0^4 = \frac{1}{16}\cdot\frac{128}{3} = \frac{8}{3}.
+\end{align*}\]</span></p></li>
+<li><p>La recta presupuestaria se parametriza mediante <span class="math inline">\(\mathbf{r}(t) = (8-2t, t)\)</span>, <span class="math inline">\(t\in[0,4]\)</span>, con <span class="math inline">\(\mathbf{r}'(t) = (-2, 1)\)</span> y <span class="math inline">\(|\mathbf{r}'(t)| = \sqrt{(-2)^2+1^2} = \sqrt{5}\)</span>, y su longitud es</p>
+<p><span class="math display">\[
+L(C) = \int_C ds = \int_0^4 |\mathbf{r}'(t)|\,dt = \int_0^4 \sqrt{5}\,dt = 4\sqrt{5},
+\]</span></p>
+<p>que coincide con la distancia entre los extremos <span class="math inline">\((8,0)\)</span> y <span class="math inline">\((0,4)\)</span> del segmento. La <a href="https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#def-integral-de-curva">integral de linea</a> de <span class="math inline">\(U\)</span> es</p>
+<p><span class="math display">\[
+\int_C xy\,ds = \int_0^4 (8-2t)t\sqrt{5}\,dt = \sqrt{5}\left[4t^2 - \frac{2t^3}{3}\right]_0^4 = \frac{64\sqrt{5}}{3},
+\]</span></p>
+<p>y la utilidad media en la recta presupuestaria es <span class="math inline">\(\bar U_C = \frac{64\sqrt{5}/3}{4\sqrt{5}} = \frac{16}{3}\)</span>.</p>
+<p>Así pues, <span class="math inline">\(\bar U_P = \frac{8}{3} &lt; \bar U_C = \frac{16}{3} &lt; U_{\max} = 8\)</span>, es decir, gastar todo el presupuesto duplica, en media, la utilidad, y elegir la cesta óptima la triplica respecto a elegir una cesta asequible al azar.</p></li>
+</ol>
+</div>
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = true;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation column-page-right">
+  <div class="nav-page nav-page-previous">
+      <a href="./examen-2026-11-16.html" class="pagination-link" aria-label="2026-11-16 <br>Examen de Análisis I">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">2026-11-16 <br>Examen de Análisis I</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

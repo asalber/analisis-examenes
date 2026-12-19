@@ -1,29 +1,26 @@
 % Options for packages loaded elsewhere
-% Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
 %
 \documentclass[
-  spanish,
   a4paper,
 ]{scrreport}
-\usepackage{xcolor}
+
 \usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{5}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
 \else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
+  \usepackage{unicode-math}
   \defaultfontfeatures{Scale=MatchLowercase}
   \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
 \usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
+\ifPDFTeX\else  
+    % xetex/luatex font selection
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -41,6 +38,9 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{5}
 % Make \paragraph and \subparagraph free-standing
 \makeatletter
 \ifx\paragraph\undefined\else
@@ -66,8 +66,8 @@
 \makeatother
 
 
-\usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -92,28 +92,6 @@
 % Set default figure placement to htbp
 \def\fps@figure{htbp}
 \makeatother
-
-
-
-\ifLuaTeX
-\usepackage[bidi=basic,shorthands=off]{babel}
-\else
-\usepackage[bidi=default,shorthands=off]{babel}
-\fi
-\ifLuaTeX
-  \usepackage{selnolig} % disable illegal ligatures
-\fi
-
-
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-
-
-
- 
-
 
 \usepackage{pgfplots}
 \usetikzlibrary{arrows.meta,arrows}
@@ -195,7 +173,7 @@
 \theoremstyle{definition}
 \newtheorem{exercise}{Ejercicio}[chapter]
 \theoremstyle{remark}
-\AtBeginDocument{\renewcommand*{\proofname}{Demostración}}
+\AtBeginDocument{\renewcommand*{\proofname}{Prueba}}
 \newtheorem*{remark}{Observación}
 \newtheorem*{solution}{Solución}
 \newtheorem{refremark}{Observación}[chapter]
@@ -208,9 +186,20 @@
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
 \makeatother
+
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{spanish}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
 \usepackage{bookmark}
+
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
+\urlstyle{same} % disable monospaced font for URLs
 \hypersetup{
   pdftitle={Exámenes de Análisis Matemático},
   pdfauthor={Alfredo Sánchez Alberca},
@@ -226,6 +215,7 @@
 \title{Exámenes de Análisis Matemático}
 \author{Alfredo Sánchez Alberca}
 \date{2022-01-11}
+
 \begin{document}
 \begin{titlepage}
 
@@ -257,6 +247,7 @@ Alberca}\\ \textsf{asalber@ceu.es} \\ \textsf{https://aprendeconalf.es}}
 \end{titlepage}
 \renewcommand*\contentsname{Tabla de contenidos}
 {
+\hypersetup{linkcolor=}
 \setcounter{tocdepth}{2}
 \tableofcontents
 }
@@ -284,7 +275,7 @@ Calcular los puntos de acumulación del conjunto
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Veamos primero que todos los puntos del intervalo \([0,1]\) son puntos
 de acumulación. Sea \(x\in[0,1]\). Entonces para cualquier
@@ -339,7 +330,7 @@ Dada la sucesión \(\left(\frac{1}{2^n}\right)_{n=1}^\infty\),
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -379,7 +370,7 @@ tiempo?
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Veamos que primero que la sucesión es monótona decreciente.
 \(x_1=3>x_n= \sqrt{\frac{3}{2}+3} = 2.12\). Supongamos ahora que
@@ -419,7 +410,7 @@ Demostrar, usando la definición de límite, que
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para cualquier \(\varepsilon>0\) existe
 \(\delta=\frac{2}{3}\varepsilon\), tal que si
@@ -447,7 +438,7 @@ siguientes funciones son infinitésimos equivalentes en \(x=0\):
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para que dos funciones \(f\) y \(g\) sean infinitésimos equivalentes en
 \(x=0\) se tiene que cumplir que \(\lim_{x\to 0}\frac{f(x)}{g(x)}=1\).
@@ -474,7 +465,7 @@ Determinar las asíntotas de la función
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 El dominio de la función es
 \(\operatorname{Dom}(f) = \mathbb{R}-[-1,0]\) de modo que solo puede
@@ -569,7 +560,7 @@ sucesión converge y calcular su límite.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 El término recurrente de la sucesión puede escribirse de la siguiente
 manera
@@ -643,7 +634,7 @@ los polígonos regulares en triángulos como en el siguiente ejemplo.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -711,7 +702,7 @@ equivalentes en \(x=0\), demostrar que también lo son
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Como \(\operatorname{sen}(x)\) y \(x\) son infinitésimos equivalentes en
 \(x=0\), se tiene que
@@ -738,7 +729,7 @@ Determinar el dominio y el tipo de asíntotas de la función
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para que exista la raíz, el radicando debe ser positivo, es decir,
 \(\frac{x^3}{4x-1}\geq 0\). Es fácil ver que
@@ -805,7 +796,7 @@ conjunto cerrado o abierto?
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \(A\) puede expresarse con la unión de intervalos, ya que
 \(x^2-1\geq 0 \Leftrightarrow x^2\geq 1 \Leftrightarrow x\leq -1 \mbox{ o } x\geq 1\),
@@ -839,7 +830,7 @@ Taylor de cuarto grado.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para realizar la aproximación que se pide calcularemos el polinomio de
 Taylor de cuarto grado de la función \(f(x)=\ln(\sqrt{x})\) en el punto
@@ -886,7 +877,7 @@ y clasificar el resto de discontinuidades.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para que la función \(h(x)=\dfrac{x^2-2x+a}{x^3+bx^2-6x}\) tenga una
 discontinuidad evitable en \(x=2\), debe cumplirse que
@@ -953,7 +944,7 @@ envoltorio sea mínimo.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 El volumen de una esfera de radio \(r\) es \(v_e(r)=\frac{4}{3}\pi r^3\)
 y el de un cilindro de radio \(r\) y altura \(h\) es
@@ -962,7 +953,7 @@ y el de un cilindro de radio \(r\) y altura \(h\) es
 volumen de la píldora debe ser \(0.15\) ml \(=0.15\) cm\(^3\),
 imponiendo esta restricción, se tiene
 
-\begin{equation}\protect\phantomsection\label{eq-cont-01-gen-eq1}{
+\begin{equation}\phantomsection\label{eq-cont-01-gen-eq1}{
 v(r,h)=\frac{4}{3}\pi r^3 + \pi r^2 h = 0.15 \Leftrightarrow h = \frac{0.15-\frac{4}{3}\pi r^3}{\pi r^2}.
 }\end{equation}
 
@@ -1015,7 +1006,7 @@ más de una raíz en el intervalo \((0,1)\) para cualquier valor de \(k\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \(x^2-2x+\frac{3}{2}>0\) \(\forall x\in\mathbb{R}\), de manera que, para
 que exista la función \(f\), debe ser también \(k>0\) y, por tanto,
@@ -1050,7 +1041,7 @@ la curva implícita \(e^{x^2y}-\ln(\sqrt{x-y})= 0\) en el punto \(x=0\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 En primer lugar obtenemos los valores de \(y\) que cumplen la ecuación
 de la curva implícita para \(x=0\). Sustituyendo en la ecuación se tiene
@@ -1102,7 +1093,7 @@ Estudiar la convergencia de las siguientes series
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -1155,7 +1146,7 @@ Calcular la cantidad de petróleo extraída tras \(n\) años de actividad.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 La producción anual evoluciona según la sucesión
 
@@ -1194,7 +1185,7 @@ Determinar el dominio de convergencia puntual de la serie de potencias
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para determinar el radio de convergencia de la serie de potencias
 podemos usar el
@@ -1238,7 +1229,7 @@ Calcular la serie de Taylor de la función \(f(x)=\frac{1}{x}\) en
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Calculamos las primeras derivadas para obtener la expresión de la
 derivada de orden \(n\).
@@ -1288,7 +1279,7 @@ en el intervalo \([0,2]\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Si dividimos el intervalo \([0,2]\) en \(n\) subintervalos de igual
 amplitud, obtenemos la partición \(P_n=\{x_0=0,x_1,\ldots,x_n=2\}\) con
@@ -1340,7 +1331,7 @@ Calcular las siguientes sumas si existen
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -1399,7 +1390,7 @@ intervalos restantes. El procedimiento sería el siguiente:
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 En la primera etapa se elimina el intervalo \((1,9)\), que tiene
 longitud \(8\). En la segunda etapa se eliminan \(2\) intervalos,
@@ -1447,7 +1438,7 @@ convergente?
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para estudiar la convergencia absoluta de la serie
 \(\sum_{n=1}^\infty \frac{(\mu n)^{n-1}}{e^{\mu n}n!}\), aplicamos el
@@ -1478,7 +1469,7 @@ en el intervalo \([0,10]\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Si dividimos el intervalo \([0,1]\) en \(n\) subintervalos de igual
 amplitud obtenemos la partición \(P_n=\{x_0=0, x_1,\ldots, x_n=10\}\)
@@ -1522,7 +1513,7 @@ acumulado de la empresa entre el quinto y el décimo año.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para obtener el beneficio acumulado de la empresa ente el quinto y
 décimo año tenemos que calcular la integral definida de la función de
@@ -1567,7 +1558,7 @@ Calcular el área de región encerrada por la curva polar
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 La función \(r=2\cos(\theta)\operatorname{sen}(\theta)\) tiene periodo
 \(\pi\), pero para describir la curva completa es necesario que
@@ -1599,7 +1590,7 @@ construcción, sin llegar a calcularla.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para calcular el volumen del sólido de revolución generado al rotar
 alrededor del eje \(y\) la gráfica de la función \(f(x)=(x-1)^2\) en el
@@ -1648,7 +1639,7 @@ de la gravedad es \(9.81\) m/s\(^2\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Supongamos que base de la pirámide está centrada en el origen de
 coordenadas del plano \(XZ\). Entonces, la ecuación de la recta en la
@@ -1728,7 +1719,7 @@ Demostrar que \(\lim_{n\to\infty}x_n = l\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Por la definición de límite, como \(\lim_{n\to\infty} x_{2n}= l\),
 \(\forall \varepsilon>0\) \(\exists k_1\in\mathbb{N}\) tal que si
@@ -1762,7 +1753,7 @@ Analizar si la cantidad de agua converge o no a largo plazo.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Como \(-1\leq \operatorname{sen}(3t)\leq 1\) y \(-1\leq \cos(2t)\leq 1\)
 \(\forall t\in\mathbb{R}\), en particular, para \(t>1\)se tiene que
@@ -1853,7 +1844,7 @@ Dado el conjunto
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -1951,7 +1942,7 @@ Dada la función \(f(x)=\dfrac{ax^n}{x^2+bx}\),
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -2033,7 +2024,7 @@ Demostrar que la sucesión
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Sea \(x_n=\frac{a_{n+1}}{a_n}\), donde \((a_n)_{n=1}^\infty\) es la
 sucesión de Fibonacci. Entonces
@@ -2071,7 +2062,7 @@ producir la fábrica para maximizar el beneficio?
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Si \(I(x,y)\) es la función que da los ingresos y \(C(x,y)\) la que da
 los costes, la función que da los beneficios es
@@ -2177,7 +2168,7 @@ z=1/t
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -2261,7 +2252,7 @@ según la función \(c(h,v) = \frac{v^2}{\ln(\sqrt{h+2})}\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -2328,7 +2319,7 @@ el cable alrededor del cilindro?
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 La trayectoria que describe el cable al enrollarlo sobre el cilindro es
 una espiral. Como el radio de la espiral es el radio del cilindro sobre
@@ -2400,7 +2391,7 @@ calcular la máxima producción si el coste total no puede exceder los
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 La función de coste es \(c(k,l) = 200k+50l\) y debe cumplirse que
 \(c(k,l)\leq 40000\), por lo que se trata de un problema de optimización
@@ -2463,7 +2454,7 @@ mínimo relativo o un punto de inflexión en cada uno de estos puntos.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 La fórmula del polinomio de Taylor de segundo grado de la función \(f\)
 en el punto \((a,b)\) es
@@ -2490,7 +2481,6 @@ f''_{yy} &= -\cos(x)\operatorname{sen}(y)
 A continuación calculamos el valor de estas derivadas en los puntos que
 nos dan
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}cccc@{}}
 \toprule\noalign{}
 Función & \((0,\pi/2)\) & \((\pi/2,0)\) & \((\pi,\pi/2)\) \\
@@ -2505,7 +2495,6 @@ Función & \((0,\pi/2)\) & \((\pi/2,0)\) & \((\pi,\pi/2)\) \\
 \(f''_{xy}(a,b)\) & 0 & -1 & 0 \\
 \(f''_{xx}(a,b)\) & -1 & 0 & 1 \\
 \end{longtable}
-}
 
 Así pues, sustituyendo la fórmula del polinomio de Taylor se tiene
 
@@ -2554,7 +2543,7 @@ Calcular la integral
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Se trata de una integral racional pero resulta más sencilla si se
 invierte el orden de integración de las variables.
@@ -2581,7 +2570,7 @@ cantidad de barquillo se necesita para construir el cono del helado?
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Despejando \(z\) de ambas ecuaciones, se tiene que la función que define
 el cono es \(f(x,y) = \sqrt{4x^2+4y^2} = 2\sqrt{x^2+y^2}\) y la que
@@ -2690,7 +2679,7 @@ Dar ejemplos de conjuntos que cumplan lo siguiente y demostrarlo.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -2750,7 +2739,7 @@ valor límite.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Si calculamos los primeros términos de la sucesión
 
@@ -2825,7 +2814,7 @@ Calcular las asíntotas de la función \(f(x) = \ln(\sqrt{x^4e^x})\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \textbf{Asíntotas verticaes}
 
@@ -2911,7 +2900,7 @@ equivalentes en \(0\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Como se puede apreciar en la figura, el área del sector de la
 circunferencia unidad correspondiente a un ángulo \(x\) del primer
@@ -2985,7 +2974,7 @@ depósito.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 El volumen de un cono de radio \(r\) y altura \(h\) viene dado por la
 función de dos variables \(V(r,h)=\frac{1}{3}\pi r^2h\), pero en el caso
@@ -3045,7 +3034,7 @@ Calcular el polinomio de Maclaurin de tercer grado de la función
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 La fórmula del polinomio de Maclaurin de orden \(3\) para la función
 \(f\) es
@@ -3134,7 +3123,7 @@ máxima utilidad si dispone de un presupuesto de 1000€?
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 La función de utilidad es una función de dos variables, pero tenemos a
 restricción de que la empresa solo puede gastarse 1000€, por lo que debe
@@ -3198,7 +3187,7 @@ salto en \(x=1\) y demostrar que la función tiene esas discontinuidades.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Hay muchas funciones que cumplen lo que se pide, así que daremos una
 función a trozos bastante sencilla.
@@ -3259,7 +3248,7 @@ función \(f(x) = x^3-3x^2\) en el intervalo \([1, 2]\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Veamos primero si la función es creciente o decreciente en el intervalo
 \([1, 2]\).
@@ -3312,7 +3301,7 @@ rededor de la recta \(y=1\) la región limitada por las curvas
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Primero obtenemos los puntos de intersección de las curvas.
 \(y=\frac{x+1}{2} \Leftrightarrow x = 2y-1\), de manera que igualando
@@ -3368,7 +3357,7 @@ hasta el punto \((4,3)\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 El arco de circunferencia con el que hay que trabajar está en la
 semicircunferencia positiva, que viene dada por la función
@@ -3396,7 +3385,7 @@ Calcular el area comprendida entre los círculos \(r=\cos(\theta)\) y
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 En primer lugar dibujamos los círculos para visualizar la región.
 
@@ -3467,7 +3456,7 @@ Calcular la integral superior de Riemann de la función
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Estudiamos primero el crecimiento de la función en el intervalo
 \([2, 4]\).
@@ -3577,7 +3566,7 @@ la catenaria en el punto más bajo.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Como la altura de la catenaria en el punto más bajo es 10 m, la función
 que describe esta catenaria es
@@ -3627,7 +3616,7 @@ entrar agua en el depósito. ¿Se llenará el depósito en algún momento?
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para calcular el volumen del sólido de revolución obtenido al rotar la
 función \(f(x) = \operatorname{sen}(x/2)^2\) en el intervalo
@@ -3708,7 +3697,7 @@ entre las gráficas de dos funciones \(f(x)\) y \(g(x)\) en el intervalo
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para calcular el centroide de la región plana encerrada entre las
 gráficas de dos funciones \(f(x)\) y \(g(x)\) en el intervalo \([a,b]\),
@@ -3796,7 +3785,7 @@ la suma parcial de orden 100.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -3873,7 +3862,7 @@ cada una de ellas. Demostrar que la suma de esas dos series es 1.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Sea \(f(n)\) la probabilidad de sacar la primera cara en el lanzamiento
 \(n\). Entonces, \(f(n)=\left(\frac{1}{2}\right)^n\) ya que para que
@@ -3931,7 +3920,7 @@ en \(a=2\) y determinar su dominio de convergencia puntual.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Sabemos que la serie de MacLaurin de la función \(\ln(1+x)\) es
 
@@ -4005,7 +3994,7 @@ Una moto se mueve siguiendo la trayectoria dada por la función vectorial
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -4111,7 +4100,7 @@ viene dado por la función
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -4236,7 +4225,7 @@ y \(\mathbf{g}(t)=\left(\sqrt(t), \frac{t^2+3}{2}, 4t^4-t\right)\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -4344,7 +4333,7 @@ Calcular las asíntotas de la función \(f(x) = e^{\frac{x}{x^2-1}}+3x\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \textbf{Asíntotas verticales}
 
@@ -4452,7 +4441,7 @@ a_{n+1} = \frac{8a_n}{a_n+4}\%
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Calculamos los primeros términos de la sucesión para darnos una idea de
 su comportamiento.
@@ -4537,7 +4526,7 @@ Demostrar sin usar la regla de L'Hôpital que \(1 - \cos(x)\) y
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Usando la fórmula del coseno del ángulo doble, tenemos que
 
@@ -4567,7 +4556,7 @@ conjunto y demostrarlo.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Primero vamos a expresar el conjunto \(A\) mediante la unión de
 intervalos. Para ello, factorizamos el polinomio \(2x^3-3x^2+x\) y se
@@ -4628,7 +4617,7 @@ Demostrar usando la definición de límite que
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Dado un \(\varepsilon>0\), veamos si existe un \(\delta>0\) tal que
 \(|\frac{x-1}{x^2-1} -\frac{1}{2}|<\varepsilon\)
@@ -4702,7 +4691,7 @@ de su superficie viene dada por la función \(T(x,y) = ye^{-x^2-2y^2}\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -4890,7 +4879,7 @@ dado en minutos y las coordenadas de \(f\) en metros.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -4999,7 +4988,7 @@ superficie de un toroide de radio mayor \(R\) y radio menor \(r\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -5099,7 +5088,7 @@ multiplicadores de Lagrange.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 El área de la ventana es la suma de las áreas del rectángulo y le
 semicírculo, así que la función que da el área de la ventana es
@@ -5189,7 +5178,7 @@ Calcular el centro de masas de una placa metálica semicircular de radio
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -5330,7 +5319,7 @@ curvas de la figura.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 En primer lugar determinamos los puntos de corte de las dos gráficas
 para expresar la región de integración. Para ello, resolvemos el sistema
@@ -5416,7 +5405,7 @@ Justificar la respuesta de cada apartado.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Veamos primero cuáles son los primeros conjuntos de la colección.
 
@@ -5498,7 +5487,7 @@ de derivada.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -5552,7 +5541,7 @@ Calcular el límite de las siguientes sucesiones.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -5604,7 +5593,7 @@ vertical \(x=2\), una asíntota horizontal \(y=1\) y una asíntota oblicua
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \textbf{Asíntota vertical \(x=2\)}
 
@@ -5693,7 +5682,7 @@ La concentración de un fármaco en sangre, \(C\) en mg/dl, y el tiempo,
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -5768,7 +5757,7 @@ constante.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 En primer lugar vamos a calcular la constante \(c\) de la ecuación de
 los gases perfectos. Para ello, sustituimos los valores iniciales en la
@@ -5843,7 +5832,7 @@ con \(n\in\mathbb{N}\) usando polinomios de Taylor.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Considerando la función \(f(x) = (1+x)^n\), su polinomio de Maclaurin es
 de orden \(n\) es
@@ -5922,7 +5911,7 @@ para cualesquiera \(x,y\in [a,b]\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -5999,7 +5988,7 @@ Calcular el area que barre la espiral en el intervalo
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Tomemos la partición del intervalo \([0,2\pi]\) en \(n\) subintervalos
 de igual amplitud,
@@ -6067,7 +6056,7 @@ la distancia recorrida por un vehículo que sigue esta carretera desde
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para calcular la distancia recorrida por un vehículo que sigue la
 carretera, debemos calcular la longitud de arco de la curva de la
@@ -6100,7 +6089,7 @@ al rotarla alrededor del eje \(y\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para calcular el volumen del sólido de revolución que se obtiene al
 rotar la elipse alrededor del eje \(x\) primero expresamos \(y\) en
@@ -6193,7 +6182,7 @@ no hay rozamiento.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 A partir de la función de velocidad \(v(t) = \sqrt{t+1}\) podemos
 obtener la función de posición, integrándola
@@ -6263,7 +6252,7 @@ ecuación y utilizarlas para calcular \(s(t)\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Calcularemos primero las sumas inferior y superior de Riemann del lado
 derecho de la ecuación diferencial. Para ello, consideraremos la función
@@ -6362,7 +6351,7 @@ el origen y la rosa de 4 pétalos de ecuación
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Por simetría, basta calcular el volumen de la parte del depósito en el
 primer cuadrante y multiplicar por 4.
@@ -6429,7 +6418,7 @@ en m\(^3\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Aunque no se trata de un sólido de revolución, las secciones
 transversales del depósito con respecto al eje \(z\) son regiones
@@ -6500,7 +6489,7 @@ del error cometido al aproximarlas mediante una suma parcial de orden
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -6581,7 +6570,7 @@ Calcular el área de la alfombra de Sierpiński.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para calcular el área de la alfombra de Sierpiński, observamos que en
 cada iteración del proceso, el área del cuadrado original se reduce
@@ -6641,7 +6630,7 @@ manera aproximada la probabilidad de que la variable tome un valor entre
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Sabemos que la serie de Maclaurin de la función exponencial \(e^x\) es
 
@@ -6732,7 +6721,7 @@ uno.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para calcular la media de una variable aleatoria con función de densidad
 de probabilidad \(f(x)\), tenemos que cualcular la integral
@@ -6790,7 +6779,7 @@ sucesiones.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -6854,7 +6843,7 @@ sucesión para \(p = 2000\) € y \(q = 0.5\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Tenemos la sucesión recurrente \(r_1 = 2000\) y
 \(r_{n+1} = 2000 + 0.5 r_n\). Probaremos primero que la sucesión es
@@ -6924,7 +6913,7 @@ Calcular los siguientes límites sin usar la regla de l'Hôpital.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -6991,7 +6980,7 @@ A = \left\{ \frac{1}{n} + \frac{1}{m} : n, m \in \mathbb{N} \right\}
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -7090,7 +7079,7 @@ posible? Usar el método de los multiplicadores de Lagrange.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 El volumen del prisma es el área de la base por la altura. La base es un
 triángulo equilátero de lado \(l\), por lo que su altura es
@@ -7186,7 +7175,7 @@ Dado el toro de ecuación
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -7350,7 +7339,7 @@ donde las unidades están en metros y el tiempo \(t\) en segundos.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -7527,7 +7516,7 @@ constante.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -7633,7 +7622,7 @@ pesos tomando una tasa de aprendizaje de \(0.1\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 La función que define el perceptrón es
 \(\hat z = f(w_x, w_y) = \tanh(w_x x + w_y y)\) conde \(x\) e \(y\) son
@@ -7698,7 +7687,7 @@ Un vehículo sigue la trayectoria de la curva \(y^2+x=1\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -7784,7 +7773,7 @@ coordenadas polares, como se muestra en la imagen.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 La partición dada divide el sector circular en 4 subintervalos
 circulares como se muestra en la imagen, y puede expresarse en
@@ -7836,7 +7825,7 @@ punto viene dada por la distancia al eje \(y\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para determinar la región de integración, encontramos los puntos de
 intersección de las curvas dadas, igualando las dos funciones.
@@ -7922,7 +7911,7 @@ coordenadas cilíndricas.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -8051,7 +8040,7 @@ Justificar la respuesta de cada apartado.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Antes de nada veamos qué son los conjuntos
 \(\bigcup_{n=1}^{\infty} A_n\) y \(\bigcap_{n=1}^{\infty} A_n\). Los
@@ -8124,7 +8113,7 @@ Calcular el límite de las siguientes sucesiones.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -8172,7 +8161,7 @@ no existe. No usar la regla de L`Hôpital.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Demostrar que \(\lim_{x\to 0} (1+x)^{1/x} = e\) es equivalente a
 demostrar que
@@ -8249,7 +8238,7 @@ definición de límite.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para demostrar que \(\lim_{x\to 1} \frac{x^3-1}{x-1} = 3\) usando la
 definición de límite, debemos probar que para todo \(\varepsilon > 0\),
@@ -8338,7 +8327,7 @@ tal y como se muestra en la siguiente figura.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -8429,7 +8418,7 @@ miles.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -8527,7 +8516,7 @@ vertical \(x=2\), una asíntota horizontal \(y=1\) y una asíntota oblicua
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 La manera más sencilla de conseguir una función con las asíntotas
 indicadas es mediante una función a trozos donde cada trozo es una
@@ -8610,7 +8599,7 @@ precio? Utilizar una aproximación lineal.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Se trata de un problema de optimización donde debemos maximizar la
 función de ingresos
@@ -8690,7 +8679,7 @@ Una piscina tiene la forma de la curva polar
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Para determinar la cantidad de lona que se necesita para cubrir la
 piscina, debemos calcular el área de la región delimitada por la curva
@@ -8729,7 +8718,7 @@ que se forma al rotar la curva catenaria dada por la ecuación
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{figure}[H]
 
@@ -8771,7 +8760,7 @@ región alrededor de los ejes \(x\) e \(y\), respectivamente.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 En primer lugar, calculamos el área de la región limitada por la función
 \(f(x) = \operatorname{arccos}(x)\) y el eje \(x\) en el intervalo
@@ -8852,7 +8841,7 @@ Dada una función \(f\) continua e inyectiva en el intervalo \([a,b]\),
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Suponiendo que \(f\) es una función continua e inyectiva en el intervalo
 \([a,b]\), la integral \(\int_a^b f(x) \, dx\) mide el área que queda
@@ -8915,7 +8904,7 @@ Usar sumas de Riemann para calcular la integral de Riemann de la función
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Veamos primero si la función \(f(x) = |2x^2-3x|\) cambia de signo en el
 intervalo \([1, 3]\). Para ello, encontramos los puntos donde
@@ -9081,7 +9070,7 @@ L = \int_{\theta_1}^{\theta_2} \sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2} d\
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -9252,7 +9241,7 @@ rotar esta región alrededor de la recta \(x=\pi\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 En primer lugar, determinamos los puntos de corte de las gráficas de
 \(f\) y \(g\) en el intervalo \([0, \pi]\). Igualando
@@ -9387,7 +9376,7 @@ inicial es \(l\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Veamos cómo evoluciona el número de lados y la longitud de los lados
 
@@ -9485,7 +9474,7 @@ caso de que converjan:
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -9557,7 +9546,7 @@ puntual.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 Calculamos primero su radio de convergencia por el criterio del
 cociente,
@@ -9667,7 +9656,7 @@ función Gamma.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -9760,7 +9749,7 @@ segundos.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -9942,7 +9931,7 @@ por la función \(I(x,y) = x\,n_A(x,y) + y\,n_B(x,y)\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -10160,7 +10149,7 @@ T(r,\theta,z) = 20 + r^2(1+\cos(\theta)) - \frac{z}{10} \quad (^\circ\mathrm{C})
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -10383,7 +10372,7 @@ y sea \(A = B\cup C\).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -10526,7 +10515,7 @@ población existente.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -10712,7 +10701,7 @@ que depende de la formulación del fármaco (comprimido, jarabe, etc.).
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -10811,7 +10800,7 @@ Calcular los siguientes límites usando infinitésimos equivalentes.
 
 \end{exercise}
 
-\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-tip-color!10!white, colframe=quarto-callout-tip-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -10855,6 +10844,808 @@ Calcular los siguientes límites usando infinitésimos equivalentes.
   \[
   \lim_{x\to 0}\left(1+\operatorname{arctg}(x)\right)^{1/x} = e^1 = e.
   \]
+\end{enumerate}
+
+\end{tcolorbox}
+
+\bookmarksetup{startatroot}
+
+\chapter{\texorpdfstring{2026-12-17 Examen de Análisis
+III}{2026-12-17  Examen de Análisis III}}\label{examen-de-anuxe1lisis-iii-7}
+
+\begin{exercise}[]\protect\hypertarget{exr-1}{}\label{exr-1}
+
+Un golfista golpea una bola desde el origen de coordenadas con una
+velocidad inicial de \(\mathbf{v}(0) = (20, 0, 15)\) m/s, apuntando
+hacia el hoyo, que está en la dirección del eje \(x\). Debido a la
+gravedad y a un viento lateral que sopla en la dirección del eje \(y\),
+la aceleración de la bola es constante e igual a
+\(\mathbf{a}(t) = (0, 1, -10)\) m/s\(^2\), donde el tiempo \(t\) se mide
+en segundos.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Obtener las funciones vectoriales de la velocidad y la posición de la
+  bola en cada instante.
+\item
+  ¿Cuándo y dónde cae la bola al suelo (plano \(z=0\))? ¿Cuántos metros
+  se desvía de la dirección del hoyo? ¿Cuál es la altura máxima que
+  alcanza?
+\item
+  ¿Con qué rapidez llega la bola al suelo? ¿Qué ángulo forma su
+  trayectoria con el suelo en el momento del impacto?
+\item
+  Calcular las componentes tangencial y normal de la aceleración cuando
+  la bola alcanza la altura máxima.
+\end{enumerate}
+
+\end{exercise}
+
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  La velocidad es una
+  \href{https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html\#def-primitiva-funcion-vectorial}{primitiva}
+  de la aceleración, de manera que,
+  \href{https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html\#thm-integral-indefinida-funcion-vectorial}{integrando
+  componente a componente},
+
+  \[
+  \mathbf{v}(t) = \int (0, 1, -10)\,dt = (C_1, t + C_2, -10t + C_3).
+  \]
+
+  Como \(\mathbf{v}(0) = (C_1, C_2, C_3) = (20, 0, 15)\), se tiene
+
+  \[
+  \mathbf{v}(t) = (20, t, 15 - 10t).
+  \]
+
+  Del mismo modo, la posición es una primitiva de la velocidad,
+
+  \[
+  \mathbf{f}(t) = \int (20, t, 15-10t)\,dt = \left(20t + D_1, \frac{t^2}{2} + D_2, 15t - 5t^2 + D_3\right),
+  \]
+
+  y como la bola sale del origen,
+  \(\mathbf{f}(0) = (D_1, D_2, D_3) = (0,0,0)\), por lo que
+
+  \[
+  \mathbf{f}(t) = \left(20t, \frac{t^2}{2}, 15t - 5t^2\right), \quad t\geq 0.
+  \]
+\item
+  La bola cae al suelo cuando \(z(t) = 15t - 5t^2 = 5t(3-t) = 0\) con
+  \(t>0\), es decir, en el instante \(t = 3\) s, en el punto
+
+  \[
+  \mathbf{f}(3) = \left(60, \frac{9}{2}, 0\right).
+  \]
+
+  Así pues, la bola recorre 60 m en la dirección del hoyo y se desvía
+  \(4.5\) m lateralmente.
+
+  La altura es máxima cuando \(z'(t) = 15 - 10t = 0\), es decir, en
+  \(t = 1.5\) s (es un máximo porque \(z''(t) = -10 < 0\)), y la bola
+  está entonces en el punto
+
+  \[
+  \mathbf{f}(1.5) = \left(30, \frac{9}{8}, \frac{45}{4}\right),
+  \]
+
+  de manera que la altura máxima es \(11.25\) m.
+\item
+  La velocidad en el instante del impacto es
+  \(\mathbf{v}(3) = (20, 3, -15)\), y la rapidez
+
+  \[
+  |\mathbf{v}(3)| = \sqrt{20^2 + 3^2 + (-15)^2} = \sqrt{634} \approx 25.18 \text{ m/s}.
+  \]
+
+  El ángulo \(\varphi\) que forma la trayectoria con el suelo es el que
+  forma el vector velocidad con el plano \(z=0\), que es el
+  complementario del ángulo que forma con el vector normal al plano
+  \(\mathbf{k} = (0,0,1)\). Por tanto,
+
+  \[
+  \operatorname{sen}(\varphi) = \frac{|\mathbf{v}(3)\cdot\mathbf{k}|}{|\mathbf{v}(3)||\mathbf{k}|} = \frac{15}{\sqrt{634}} \approx 0.5957 \Rightarrow \varphi \approx 0.6382 \text{ rad} \approx 36.56^\circ.
+  \]
+\item
+  En el instante de altura máxima, \(t = 1.5\), la velocidad es
+  \(\mathbf{v}(1.5) = \left(20, \frac{3}{2}, 0\right)\), con rapidez
+
+  \[
+  |\mathbf{v}(1.5)| = \sqrt{400 + \frac{9}{4}} = \frac{\sqrt{1609}}{2} \approx 20.06 \text{ m/s},
+  \]
+
+  y la aceleración es \(\mathbf{a} = (0, 1, -10)\). La
+  \href{https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html\#def-componente-tangencial-normal-aceleracion}{componente
+  tangencial de la aceleración} es
+
+  \[
+  a_T(1.5) = \frac{\mathbf{v}(1.5)\cdot\mathbf{a}}{|\mathbf{v}(1.5)|} = \frac{3/2}{\sqrt{1609}/2} = \frac{3}{\sqrt{1609}} \approx 0.0748 \text{ m/s}^2.
+  \]
+
+  Para la componente normal calculamos el producto vectorial
+
+  \[
+  \mathbf{v}(1.5)\times\mathbf{a} =
+  \begin{vmatrix}
+  \mathbf{i} & \mathbf{j} & \mathbf{k} \\
+  20 & \frac{3}{2} & 0 \\
+  0 & 1 & -10
+  \end{vmatrix}
+  = (-15, 200, 20),
+  \]
+
+  cuyo módulo es
+  \(\sqrt{225 + 40000 + 400} = \sqrt{40625} = 25\sqrt{65}\approx 201.56\),
+  de manera que
+
+  \[
+  a_N(1.5) = \frac{|\mathbf{v}(1.5)\times\mathbf{a}|}{|\mathbf{v}(1.5)|} = \frac{25\sqrt{65}}{\sqrt{1609}/2} = \frac{50\sqrt{65}}{\sqrt{1609}} \approx 10.05 \text{ m/s}^2.
+  \]
+
+  Se puede comprobar que
+  \(a_T^2 + a_N^2 = \frac{9 + 162500}{1609} = 101 = |\mathbf{a}|^2\).
+\end{enumerate}
+
+\end{tcolorbox}
+
+\begin{exercise}[]\protect\hypertarget{exr-2}{}\label{exr-2}
+
+Una fábrica produce un componente utilizando \(K\) horas de maquinaria y
+\(L\) horas de trabajo a la semana. El número de componentes que se
+producen a la semana viene dado por la función de producción de
+Cobb-Douglas
+
+\[
+Q(K,L) = K^{1/3}L^{2/3}.
+\]
+
+Cada hora de maquinaria cuesta 40 € y cada hora de trabajo 10 €.
+Actualmente la fábrica utiliza 64 horas de maquinaria y 1000 horas de
+trabajo a la semana.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Calcular las productividades marginales (derivadas parciales de \(Q\))
+  en la situación actual e interpretarlas. Demostrar que para
+  cualesquiera \(K, L > 0\) se cumple
+  \(K\frac{\partial Q}{\partial K} + L\frac{\partial Q}{\partial L} = Q\).
+\item
+  Calcular la pendiente de la curva de nivel (\emph{isocuanta}) de la
+  producción actual en el punto \((64, 1000)\) e interpretarla.
+\item
+  ¿En qué dirección deben modificarse las horas de maquinaria y de
+  trabajo para que la producción aumente lo más rápidamente posible?
+  ¿Cuál es esa tasa de aumento? Si la fábrica cambia horas de trabajo
+  por horas de maquinaria sin modificar el coste total, ¿aumenta o
+  disminuye la producción? Justificar la respuesta con la derivada
+  direccional.
+\item
+  La fábrica decide añadir 3 horas de maquinaria y quitar 12 horas de
+  trabajo a la semana, lo que no modifica el coste total. Utilizar el
+  polinomio de Taylor de primer grado de \(Q\) en el punto \((64,1000)\)
+  para estimar la nueva producción.
+\end{enumerate}
+
+\end{exercise}
+
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Las
+  \href{https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html\#def-derivada-parcial}{derivadas
+  parciales} de \(Q\) son
+
+  \[
+  \frac{\partial Q}{\partial K}(K,L) = \frac{1}{3}K^{-2/3}L^{2/3} = \frac{1}{3}\left(\frac{L}{K}\right)^{2/3}, \qquad
+  \frac{\partial Q}{\partial L}(K,L) = \frac{2}{3}K^{1/3}L^{-1/3} = \frac{2}{3}\left(\frac{K}{L}\right)^{1/3},
+  \]
+
+  que en el punto \((64, 1000)\) valen
+
+  \[
+  \frac{\partial Q}{\partial K}(64,1000) = \frac{1}{3}\left(\frac{1000}{64}\right)^{2/3} = \frac{1}{3}\cdot\frac{100}{16} = \frac{25}{12} \approx 2.08, \qquad
+  \frac{\partial Q}{\partial L}(64,1000) = \frac{2}{3}\left(\frac{64}{1000}\right)^{1/3} = \frac{2}{3}\cdot\frac{4}{10} = \frac{4}{15} \approx 0.27.
+  \]
+
+  Es decir, en la situación actual, por cada hora de maquinaria
+  adicional, manteniendo constantes las horas de trabajo, se producen
+  aproximadamente \(2.08\) componentes más a la semana, y por cada hora
+  de trabajo adicional, manteniendo constantes las de maquinaria, se
+  producen aproximadamente \(0.27\) componentes más.
+
+  Para cualesquiera \(K, L>0\) se tiene
+
+  \[
+  K\frac{\partial Q}{\partial K} + L\frac{\partial Q}{\partial L} = \frac{1}{3}K^{1/3}L^{2/3} + \frac{2}{3}K^{1/3}L^{2/3} = K^{1/3}L^{2/3} = Q(K,L).
+  \]
+
+  En la situación actual,
+  \(64\cdot\frac{25}{12} + 1000\cdot\frac{4}{15} = \frac{400}{3} + \frac{800}{3} = 400 = Q(64, 1000)\).
+\item
+  La producción actual es \(Q(64,1000) = 4\cdot 100 = 400\) componentes,
+  y la isocuanta correspondiente es la curva de nivel
+  \(K^{1/3}L^{2/3} = 400\), que define implícitamente \(L\) como función
+  de \(K\) en un entorno del punto \((64, 1000)\), ya que
+  \(\frac{\partial Q}{\partial L}(64, 1000)\neq 0\). Aplicando el
+  \href{https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html\#thm-derivada-implicita-funcion-varias-variables}{teorema
+  de la derivada implícita}, la pendiente de la isocuanta en ese punto
+  es
+
+  \[
+  \frac{dL}{dK} = -\frac{\frac{\partial Q}{\partial K}(64,1000)}{\frac{\partial Q}{\partial L}(64,1000)} = -\frac{25/12}{4/15} = -\frac{125}{16} \approx -7.81.
+  \]
+
+  Esto significa que, para mantener la misma producción, por cada hora
+  de maquinaria que se elimine hay que añadir aproximadamente \(7.81\)
+  horas de trabajo, o, al revés, que una hora más de maquinaria permite
+  prescindir de unas \(7.81\) horas de trabajo (en Economía, esta
+  cantidad se conoce como \emph{relación marginal de sustitución
+  técnica}).
+\item
+  Por el
+  \href{https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html\#thm-gradiente-direccion-maximo-crecimiento}{teorema
+  de la dirección de máximo crecimiento}, la producción aumenta lo más
+  rápidamente posible en la dirección del
+  \href{https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html\#def-vector-gradiente}{vector
+  gradiente}
+
+  \[
+  \nabla Q(64,1000) = \left(\frac{25}{12}, \frac{4}{15}\right),
+  \]
+
+  es decir, aumentando las horas de maquinaria y de trabajo en la
+  proporción \(\frac{25}{12} : \frac{4}{15}\), o sea, unas \(7.81\)
+  horas de maquinaria por cada hora de trabajo. La tasa de aumento en
+  esa dirección es
+
+  \[
+  |\nabla Q(64,1000)| = \sqrt{\left(\frac{25}{12}\right)^2 + \left(\frac{4}{15}\right)^2} = \frac{\sqrt{15881}}{60} \approx 2.10 \text{ componentes por hora}.
+  \]
+
+  El coste total es \(C(K,L) = 40K + 10L\), de manera que para no
+  modificarlo, las variaciones \(\Delta K\) y \(\Delta L\) deben cumplir
+  \(40\Delta K + 10\Delta L = 0\), es decir, \(\Delta L = -4\Delta K\).
+  Así pues, cambiar horas de trabajo por horas de maquinaria sin
+  modificar el coste corresponde a moverse en la dirección del vector
+  unitario
+
+  \[
+  \mathbf{u} = \frac{(1, -4)}{\sqrt{17}}.
+  \]
+
+  La
+  \href{https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html\#thm-derivada-direccional}{derivada
+  direccional} de \(Q\) en esa dirección es
+
+  \[
+  D_{\mathbf{u}}Q(64,1000) = \nabla Q(64,1000)\cdot\mathbf{u} = \frac{1}{\sqrt{17}}\left(\frac{25}{12} - 4\cdot\frac{4}{15}\right) = \frac{61}{60\sqrt{17}} \approx 0.25 > 0,
+  \]
+
+  por lo que la producción aumenta, a razón de unos \(0.25\) componentes
+  por unidad de desplazamiento. Esto indica que se podría producir más
+  con el mismo coste sustituyendo horas de trabajo por horas de
+  maquinaria.
+\item
+  El cambio corresponde al vector \((\Delta K, \Delta L) = (3, -12)\),
+  que efectivamente no modifica el coste, ya que
+  \(40\cdot 3 + 10\cdot(-12) = 0\). El
+  \href{https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html\#exm-polinomio-taylor-funcion-varias-variables}{polinomio
+  de Taylor} de primer grado (plano tangente) da la estimación
+
+  \[
+  P_1(67, 988) = Q(64,1000) + \nabla Q(64,1000)\cdot(3,-12) = 400 + \frac{25}{12}\cdot 3 - \frac{4}{15}\cdot 12 = 400 + 6.25 - 3.2 = 403.05 \text{ componentes},
+  \]
+
+  lo que confirma lo obtenido en el apartado anterior: con el mismo
+  coste la producción aumenta en unos 3 componentes a la semana.
+\end{enumerate}
+
+\end{tcolorbox}
+
+\begin{exercise}[]\protect\hypertarget{exr-3}{}\label{exr-3}
+
+Una antena parabólica descentrada (\emph{offset}) se obtiene recortando
+el paraboloide de ecuación \(z = x^2 + y^2\) con el plano de ecuación
+\(z = 2y + 3\), de manera que la antena es la parte del paraboloide que
+queda por debajo del plano, y su borde es la curva intersección de ambas
+superficies. Las distancias se miden en decímetros.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Obtener una función vectorial que describa el borde de la antena.
+  ¿Cuáles son el punto más alto y el punto más bajo del borde?
+\item
+  Calcular la curvatura del borde de la antena en el punto \((2,1,5)\).
+\item
+  Un insecto recorre el borde de la antena siguiendo la función
+  vectorial del primer apartado, con el tiempo medido en segundos. El
+  foco del paraboloide es el punto \(\left(0,0,\frac{1}{4}\right)\).
+  Utilizar la regla de la cadena para calcular la tasa de variación
+  instantánea de la distancia del insecto al foco cuando pasa por el
+  punto \((2,1,5)\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Los puntos del borde cumplen ambas ecuaciones, de manera que,
+  igualando,
+
+  \[
+  x^2 + y^2 = 2y + 3 \Leftrightarrow x^2 + y^2 - 2y + 1 = 4 \Leftrightarrow x^2 + (y-1)^2 = 4.
+  \]
+
+  Así pues, la proyección del borde sobre el plano \(XY\) es la
+  circunferencia de centro \((0,1)\) y radio 2, que puede parametrizarse
+  como \((2\cos(t), 1 + 2\operatorname{sen}(t))\), y como los puntos del
+  borde están en el plano \(z = 2y + 3\), la altura es
+  \(z = 2(1 + 2\operatorname{sen}(t)) + 3 = 5 + 4\operatorname{sen}(t)\).
+  Por tanto, una función vectorial que describe el borde de la antena es
+
+  \[
+  \mathbf{f}(t) = \left(2\cos(t), 1 + 2\operatorname{sen}(t), 5 + 4\operatorname{sen}(t)\right), \quad t\in[0, 2\pi).
+  \] ff Se puede comprobar que
+  \(x(t)^2 + y(t)^2 = 4\cos(t)^2 + 1 + 4\operatorname{sen}(t) + 4\operatorname{sen}(t)^2 = 5 + 4\operatorname{sen}(t) = z(t)\).
+
+  La altura \(z(t) = 5 + 4\operatorname{sen}(t)\) es máxima cuando
+  \(\operatorname{sen}(t) = 1\), es decir, en \(t = \pi/2\), que
+  corresponde al punto más alto \(\mathbf{f}(\pi/2) = (0, 3, 9)\), y es
+  mínima cuando \(\operatorname{sen}(t) = -1\), es decir, en
+  \(t = 3\pi/2\), que corresponde al punto más bajo
+  \(\mathbf{f}(3\pi/2) = (0, -1, 1)\).
+
+  \begin{figure}[H]
+
+  {\centering \includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{img/examen-2026-12-17/antena-parabolica.pdf}
+
+  }
+
+  \caption{Antena parabólica: parte del paraboloide \(z=x^2+y^2\) bajo
+  el plano \(z=2y+3\), y su borde.}
+
+  \end{figure}%
+\item
+  Las derivadas primera y segunda de la función vectorial son
+
+  \[
+  \mathbf{f}'(t) = \left(-2\operatorname{sen}(t), 2\cos(t), 4\cos(t)\right), \qquad
+  \mathbf{f}''(t) = \left(-2\cos(t), -2\operatorname{sen}(t), -4\operatorname{sen}(t)\right).
+  \]
+
+  El punto \((2,1,5)\) se alcanza en \(t=0\), y en él se tiene
+  \(\mathbf{f}'(0) = (0,2,4)\), \(\mathbf{f}''(0) = (-2, 0, 0)\) y
+
+  \[
+  \mathbf{f}'(0)\times\mathbf{f}''(0) =
+  \begin{vmatrix}
+  \mathbf{i} & \mathbf{j} & \mathbf{k} \\
+  0 & 2 & 4 \\
+  -2 & 0 & 0
+  \end{vmatrix}
+  = (0, -8, 4),
+  \]
+
+  de manera que, aplicando la
+  \href{https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html\#thm-curvatura-trayectoria-espacio-real}{fórmula
+  de la curvatura},
+
+  \[
+  \kappa(0) = \frac{|\mathbf{f}'(0)\times\mathbf{f}''(0)|}{|\mathbf{f}'(0)|^3} = \frac{\sqrt{80}}{\left(\sqrt{20}\right)^3} = \frac{4\sqrt{5}}{40\sqrt{5}} = \frac{1}{10} \text{ dm}^{-1}.
+  \]
+\item
+  La distancia de un punto \((x,y,z)\) al foco es
+
+  \[
+  d(x,y,z) = \sqrt{x^2 + y^2 + \left(z - \frac{1}{4}\right)^2},
+  \]
+
+  cuyo gradiente es
+
+  \[
+  \nabla d(x,y,z) 
+  = \frac{1}{2\sqrt{x^2 + y^2 + \left(z - \frac{1}{4}\right)^2}}\left(2x, 2y, 2\left(z - \frac{1}{4}\right)\right)
+  = \frac{1}{d(x,y,z)}\left(x, y, z - \frac{1}{4}\right).
+  \]
+
+  En el punto \((2,1,5)\),
+  \(d(2,1,5) = \sqrt{4 + 1 + \frac{361}{16}} = \sqrt{\frac{441}{16}} = \frac{21}{4}\)
+  y
+
+  \[
+  \nabla d(2,1,5) = \frac{4}{21}\left(2, 1, \frac{19}{4}\right) = \left(\frac{8}{21}, \frac{4}{21}, \frac{19}{21}\right).
+  \]
+
+  Aplicando la
+  \href{https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html\#thm-regla-cadena-funciones-varias-variables}{regla
+  de la cadena}, la tasa de variación de la distancia del insecto al
+  foco en el instante \(t=0\) es
+
+  \[
+  \frac{d}{dt}d(\mathbf{f}(t))\Big|_{t=0} = \nabla d(2,1,5)\cdot\mathbf{f}'(0) = \left(\frac{8}{21}, \frac{4}{21}, \frac{19}{21}\right)\cdot(0, 2, 4) = \frac{8 + 76}{21} = 4 \text{ dm/s}.
+  \]
+\end{enumerate}
+
+\end{tcolorbox}
+
+\begin{exercise}[]\protect\hypertarget{exr-4}{}\label{exr-4}
+
+En un parque hay un estanque cuyo borde es la elipse
+
+\[
+x^2 + xy + y^2 = 3,
+\]
+
+con las longitudes medidas en decámetros, y en el origen de coordenadas,
+que es el centro del estanque, hay una fuente.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Utilizar el método de los multiplicadores de Lagrange para calcular
+  los puntos del borde del estanque más cercanos y más alejados de la
+  fuente. ¿A qué distancia están?
+\item
+  Demostrar que en los puntos obtenidos en el apartado (a) la recta que
+  une la fuente con el punto es perpendicular al borde del estanque.
+  Interpretar geométricamente el resultado mediante las curvas de nivel
+  de la función distancia.
+\item
+  Sabiendo que el área del círculo de radio \(1\) centrado en el origen
+  es \(\pi\), encontrar un cambio de coordenadas lineal que transforme
+  ese círculo en la región ocupada por el estanque y utilizarlo para
+  calcular el área del estanque.
+\end{enumerate}
+
+\end{exercise}
+
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Como la distancia es positiva, minimizar o maximizar la distancia de
+  un punto \((x,y)\) al origen es equivalente a minimizar o maximizar su
+  cuadrado,
+
+  \[
+  f(x,y) = x^2 + y^2,
+  \]
+
+  sujeto a la restricción \(g(x,y) = x^2 + xy + y^2 - 3 = 0\). Como
+  \(\nabla g(x,y) = (2x+y, x+2y)\) solo se anula en \((0,0)\), que no
+  está en la elipse, se puede aplicar el
+  \href{https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html\#thm-multiplicadores-lagrange}{teorema
+  de los multiplicadores de Lagrange}, y los extremos tienen que cumplir
+  \(\nabla f(x,y) = k\nabla g(x,y)\) y \(g(x,y) = 0\), es decir,
+
+  \[
+  \begin{cases}
+  2x = k(2x+y) \\
+  2y = k(x+2y) \\
+  x^2 + xy + y^2 = 3
+  \end{cases}
+  \]
+
+  Restando las dos primeras ecuaciones se obtiene \(2(x-y) = k(x-y)\),
+  es decir, \((x-y)(2-k) = 0\), de manera que \(x = y\) o \(k = 2\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Si \(x = y\), de la tercera ecuación \(3x^2 = 3\), de modo que
+    \(x = \pm 1\), y se obtienen los puntos \((1,1)\) y \((-1,-1)\), con
+    \(k = \frac{2}{3}\).
+  \item
+    Si \(k = 2\), de la primera ecuación \(2x = 4x + 2y\), es decir,
+    \(y = -x\), y de la tercera \(x^2 = 3\), de modo que
+    \(x = \pm\sqrt{3}\), y se obtienen los puntos
+    \((\sqrt{3},-\sqrt{3})\) y \((-\sqrt{3},\sqrt{3})\).
+  \end{itemize}
+
+  Evaluando \(f\) en estos puntos,
+
+  \[
+  f(\pm 1,\pm 1) = 2, \qquad f(\pm\sqrt{3}, \mp\sqrt{3}) = 6.
+  \]
+
+  Por tanto, los puntos del borde más cercanos a la fuente son \((1,1)\)
+  y \((-1,-1)\), a una distancia de \(\sqrt{2}\approx 1.41\) dam, y los
+  más alejados son \((\sqrt{3},-\sqrt{3})\) y \((-\sqrt{3},\sqrt{3})\),
+  a una distancia de \(\sqrt{6}\approx 2.45\) dam.
+
+  \begin{figure}[H]
+
+  {\centering \includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{img/examen-2026-12-17/estanque-elipse.pdf}
+
+  }
+
+  \caption{Estanque con los puntos del borde más cercanos y más alejados
+  de la fuente.}
+
+  \end{figure}%
+\item
+  En el punto \((1,1)\), \(\nabla g(1,1) = (3,3)\) y en el punto
+  \((\sqrt{3},-\sqrt{3})\),
+  \(\nabla g(\sqrt{3},-\sqrt{3}) = (\sqrt{3},-\sqrt{3})\) (y
+  análogamente en los puntos simétricos). En todos los casos el vector
+  gradiente es paralelo al vector de posición del punto, que es el
+  vector director de la recta que une la fuente con el punto. Como el
+  gradiente de \(g\) es
+  \href{https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html\#thm-gradiente-normal-curvas-nivel}{normal
+  a la curva de nivel} \(g(x,y) = 0\), que es el borde del estanque, esa
+  recta es perpendicular al borde.
+
+  Esto no es más que la condición de Lagrange \(\nabla f = k\nabla g\),
+  ya que \(\nabla f(x,y) = 2(x,y)\) es el vector de posición
+  multiplicado por \(2\). Geométricamente, las curvas de nivel de \(f\)
+  son circunferencias centradas en la fuente, y en los puntos más
+  cercanos y más alejados la circunferencia de nivel correspondiente
+  (\(x^2+y^2 = 2\) y \(x^2+y^2 = 6\)) es tangente a la elipse: la
+  circunferencia de radio \(\sqrt{2}\) queda inscrita en el estanque y
+  la de radio \(\sqrt{6}\) lo circunscribe.
+\item
+  Los puntos de una elipse más cercanos y más alejados del centro son
+  los extremos de los semiejes menor y mayor respectivamente, así que,
+  por el apartado (a), el semieje menor mide \(\sqrt{2}\) y está en la
+  dirección de \((1,1)\), y el semieje mayor mide \(\sqrt{6}\) y está en
+  la dirección de \((1,-1)\) (la elipse está girada \(45^\circ\)).
+
+  Un cambio de coordenadas lineal \((x,y) = T(u,v)\) que transforma el
+  círculo \(D = \{(u,v) : u^2+v^2 \leq 1\}\) en la región \(E\) del
+  estanque es el que lleva el punto \((1,0)\) al extremo
+  \((\sqrt{3},-\sqrt{3})\) del semieje mayor y el punto \((0,1)\) al
+  extremo \((1,1)\) del semieje menor, es decir,
+
+  \[
+  \begin{cases}
+  x = \sqrt{3}u + v \\
+  y = -\sqrt{3}u + v
+  \end{cases}
+  \]
+
+  En efecto, sustituyendo,
+
+  \[
+  x^2 + xy + y^2 = (6u^2 + 2v^2) + (v^2 - 3u^2) = 3(u^2 + v^2),
+  \]
+
+  de manera que \(x^2+xy+y^2 \leq 3\) si y solo si \(u^2+v^2 \leq 1\), y
+  \(T\) transforma \(D\) en \(E\). El jacobiano del cambio es
+
+  \[
+  \frac{\partial(x,y)}{\partial(u,v)} = \begin{vmatrix} \sqrt{3} & 1 \\ -\sqrt{3} & 1 \end{vmatrix} = 2\sqrt{3},
+  \]
+
+  y por el teorema del cambio de variable,
+
+  \[
+  A = \iint_E dx\,dy = \iint_D \left|\frac{\partial(x,y)}{\partial(u,v)}\right| du\,dv = 2\sqrt{3}\iint_D du\,dv = 2\sqrt{3}\pi \approx 10.88 \text{ dam}^2.
+  \]
+
+  Cualquier otro cambio lineal que transforme \(D\) en \(E\) es
+  igualmente válido. Por ejemplo, completando cuadrados,
+  \(x^2+xy+y^2 = \left(x + \frac{y}{2}\right)^2 + \frac{3}{4}y^2\), y el
+  cambio \(x = \sqrt{3}u - v\), \(y = 2v\) también da
+  \(x^2+xy+y^2 = 3(u^2+v^2)\) y tiene jacobiano \(2\sqrt{3}\).
+\end{enumerate}
+
+\end{tcolorbox}
+
+\begin{exercise}[]\protect\hypertarget{exr-5}{}\label{exr-5}
+
+Una pieza metálica plana tiene la forma de la región \(R\) que queda
+dentro de la circunferencia \(x^2 + (y-1)^2 = 1\) y fuera de la
+circunferencia \(x^2 + y^2 = 1\), con las longitudes medidas en
+decímetros.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Dibujar la región \(R\) y calcular los puntos de corte de las dos
+  circunferencias. Describir la región en coordenadas polares.
+\item
+  Calcular el área de la pieza.
+\item
+  El borde de la pieza se refuerza con un alambre cuya densidad lineal
+  es \(\lambda(x,y) = y\) g/dm. Calcular la masa del alambre.
+\end{enumerate}
+
+\end{exercise}
+
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Restando las ecuaciones de las circunferencias se obtiene
+  \((y-1)^2 - y^2 = 0\), es decir, \(y = \frac{1}{2}\), y entonces
+  \(x = \pm\frac{\sqrt{3}}{2}\), de manera que se cortan en los puntos
+  \(\left(\pm\frac{\sqrt{3}}{2}, \frac{1}{2}\right)\).
+
+  En coordenadas polares, la circunferencia \(x^2 + (y-1)^2 = 1\), es
+  decir, \(x^2+y^2 = 2y\), tiene ecuación
+  \(r^2 = 2r\operatorname{sen}(\theta)\), es decir,
+  \(r = 2\operatorname{sen}(\theta)\), y la circunferencia unidad tiene
+  ecuación \(r = 1\). Se cortan cuando
+  \(\operatorname{sen}(\theta) = \frac{1}{2}\), es decir, en
+  \(\theta = \frac{\pi}{6}\) y \(\theta = \frac{5\pi}{6}\), de modo que
+
+  \[
+  R = \left\{(r,\theta) : \frac{\pi}{6}\leq\theta\leq\frac{5\pi}{6},\ 1\leq r\leq 2\operatorname{sen}(\theta)\right\}.
+  \]
+
+  \begin{figure}[H]
+
+  {\centering \includegraphics[width=0.5\linewidth,height=\textheight,keepaspectratio]{img/examen-2026-12-17/region-circunferencias.pdf}
+
+  }
+
+  \caption{Región \(R\) dentro de la circunferencia \(x^2+(y-1)^2=1\) y
+  fuera de la circunferencia \(x^2+y^2=1\).}
+
+  \end{figure}%
+\item
+  En
+  \href{https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html\#integrales-dobles-en-coordenadas-polares}{coordenadas
+  polares},
+
+  \[
+  A(R) = \int_{\pi/6}^{5\pi/6}\int_1^{2\operatorname{sen}(\theta)} r\,dr\,d\theta = \int_{\pi/6}^{5\pi/6} \frac{4\operatorname{sen}^2(\theta) - 1}{2}\,d\theta = \int_{\pi/6}^{5\pi/6} \left(\frac{1}{2} - \cos(2\theta)\right)\,d\theta = \frac{\pi}{3} + \frac{\sqrt{3}}{2} \approx 1.913 \text{ dm}^2.
+  \]
+\item
+  La masa del alambre es la
+  \href{https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html\#def-integral-de-curva}{integral
+  de linea} de \(\lambda\) sobre el borde, que consta de dos arcos:
+
+  \begin{itemize}
+  \item
+    El arco exterior,
+    \(\mathbf{r}_1(t) = (\cos(t), 1 + \operatorname{sen}(t))\),
+    \(t\in\left[-\frac{\pi}{6}, \frac{7\pi}{6}\right]\), con
+    \(|\mathbf{r}_1'(t)| = 1\):
+
+    \[
+    \int_{C_1} y\,ds = \int_{-\pi/6}^{7\pi/6} (1 + \operatorname{sen}(t))\,dt = \frac{4\pi}{3} + \sqrt{3}.
+    \]
+  \item
+    El arco interior,
+    \(\mathbf{r}_2(t) = (\cos(t), \operatorname{sen}(t))\),
+    \(t\in\left[\frac{\pi}{6}, \frac{5\pi}{6}\right]\), con
+    \(|\mathbf{r}_2'(t)| = 1\):
+
+    \[
+    \int_{C_2} y\,ds = \int_{\pi/6}^{5\pi/6} \operatorname{sen}(t)\,dt = \sqrt{3}.
+    \]
+  \end{itemize}
+
+  Por tanto, la masa del alambre es
+  \(\frac{4\pi}{3} + 2\sqrt{3}\approx 7.65\) g.
+\end{enumerate}
+
+\end{tcolorbox}
+
+\begin{exercise}[]\protect\hypertarget{exr-6}{}\label{exr-6}
+
+Un consumidor reparte su presupuesto de 8 € entre dos bienes, cuyas
+cantidades son \(x\) e \(y\), con precios de 1 € y 2 € por unidad
+respectivamente. Su función de utilidad es \(U(x,y) = xy\). Se sabe que
+la cesta que maximiza la utilidad con el presupuesto disponible es
+\((4,2)\), con utilidad \(U(4,2) = 8\).
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Dibujar el conjunto presupuestario
+  \(P = \{(x,y) : x\geq 0,\ y\geq 0,\ x + 2y\leq 8\}\) y la región
+  \(R\subseteq P\) de las cestas asequibles que proporcionan una
+  utilidad de al menos \(4\).
+\item
+  ¿Qué proporción del conjunto presupuestario (en área) ocupan las
+  cestas con utilidad al menos \(4\)?
+\item
+  Calcular la utilidad media de las cestas del conjunto presupuestario.
+\item
+  Calcular la utilidad media de las cestas de la recta presupuestaria
+  \(x + 2y = 8\) (las que gastan todo el presupuesto) mediante una
+  integral de línea, y comparar las tres utilidades: máxima, media en la
+  recta presupuestaria y media en el conjunto presupuestario.
+\end{enumerate}
+
+\end{exercise}
+
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, toprule=.15mm, rightrule=.15mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Solución}, opacityback=0, coltitle=black, colback=white, left=2mm, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, leftrule=.75mm, bottomrule=.15mm, toptitle=1mm]
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  \(P\) es el triángulo de vértices \((0,0)\), \((8,0)\) y \((0,4)\). La
+  curva de indiferencia \(xy = 4\) es una hipérbola que corta a la recta
+  presupuestaria cuando \(x\frac{8-x}{2} = 4\), es decir,
+  \(x^2 - 8x + 8 = 0\), de donde \(x = 4\pm 2\sqrt{2}\). Así pues,
+
+  \[
+  R = \left\{(x,y) : 4-2\sqrt{2}\leq x\leq 4+2\sqrt{2},\ \frac{4}{x}\leq y\leq\frac{8-x}{2}\right\},
+  \]
+
+  que es la región comprendida entre la hipérbola y la recta
+  presupuestaria.
+
+  \begin{figure}[H]
+
+  {\centering \includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{img/examen-2026-12-17/conjunto-presupuestario.pdf}
+
+  }
+
+  \caption{Conjunto presupuestario \(P\) y región \(R\) de las cestas
+  asequibles con utilidad al menos \(4\).}
+
+  \end{figure}%
+\item
+  El área de \(P\) es \(\frac{8\cdot 4}{2} = 16\). El área de \(R\) es
+  la integral doble de la función constante \(1\) sobre \(R\), y usando
+  la descripción de \(R\) del apartado anterior como región de tipo I
+  (entre \(x = 4-2\sqrt{2}\) y \(x = 4+2\sqrt{2}\), y para cada \(x\),
+  entre la hipérbola \(y = \frac{4}{x}\) y la recta
+  \(y = \frac{8-x}{2}\)), se tiene
+
+  \begin{align*}
+  A(R) &= \iint_R dA = \int_{4-2\sqrt{2}}^{4+2\sqrt{2}}\int_{4/x}^{(8-x)/2} dy\,dx = \int_{4-2\sqrt{2}}^{4+2\sqrt{2}}\Big[y\Big]_{4/x}^{(8-x)/2}\,dx \\
+  &= \int_{4-2\sqrt{2}}^{4+2\sqrt{2}}\left(\frac{8-x}{2} - \frac{4}{x}\right)\,dx = \left[4x - \frac{x^2}{4} - 4\ln(x)\right]_{4-2\sqrt{2}}^{4+2\sqrt{2}} \\
+  &= 16\sqrt{2} - 8\sqrt{2} - 4\ln\left(\frac{4+2\sqrt{2}}{4-2\sqrt{2}}\right) = 8\sqrt{2} - 8\ln\left(1+\sqrt{2}\right) \approx 4.263,
+  \end{align*}
+
+  ya que
+  \(\frac{4+2\sqrt{2}}{4-2\sqrt{2}} = 3+2\sqrt{2} = (1+\sqrt{2})^2\). La
+  proporción es \(\frac{4.263}{16}\approx 26.6\%\).
+\item
+  La
+  \href{https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html\#def-valor-medio-funcion-varias-variables}{utilidad
+  media} en \(P\) es
+
+  \begin{align*}
+  \bar U_P &= \frac{1}{16}\int_P xy\,dA = \frac{1}{16}\int_0^4\int_0^{8-2y} xy\,dx\,dy = \frac{1}{16}\int_0^4 y\frac{(8-2y)^2}{2}\,dy \\
+  &= \frac{1}{16}\left[16y^2 - \frac{16y^3}{3} + \frac{y^4}{2}\right]_0^4 = \frac{1}{16}\cdot\frac{128}{3} = \frac{8}{3}.
+  \end{align*}
+\item
+  La recta presupuestaria se parametriza mediante
+  \(\mathbf{r}(t) = (8-2t, t)\), \(t\in[0,4]\), con
+  \(\mathbf{r}'(t) = (-2, 1)\) y
+  \(|\mathbf{r}'(t)| = \sqrt{(-2)^2+1^2} = \sqrt{5}\), y su longitud es
+
+  \[
+  L(C) = \int_C ds = \int_0^4 |\mathbf{r}'(t)|\,dt = \int_0^4 \sqrt{5}\,dt = 4\sqrt{5},
+  \]
+
+  que coincide con la distancia entre los extremos \((8,0)\) y \((0,4)\)
+  del segmento. La
+  \href{https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html\#def-integral-de-curva}{integral
+  de linea} de \(U\) es
+
+  \[
+  \int_C xy\,ds = \int_0^4 (8-2t)t\sqrt{5}\,dt = \sqrt{5}\left[4t^2 - \frac{2t^3}{3}\right]_0^4 = \frac{64\sqrt{5}}{3},
+  \]
+
+  y la utilidad media en la recta presupuestaria es
+  \(\bar U_C = \frac{64\sqrt{5}/3}{4\sqrt{5}} = \frac{16}{3}\).
+
+  Así pues,
+  \(\bar U_P = \frac{8}{3} < \bar U_C = \frac{16}{3} < U_{\max} = 8\),
+  es decir, gastar todo el presupuesto duplica, en media, la utilidad, y
+  elegir la cesta óptima la triplica respecto a elegir una cesta
+  asequible al azar.
 \end{enumerate}
 
 \end{tcolorbox}

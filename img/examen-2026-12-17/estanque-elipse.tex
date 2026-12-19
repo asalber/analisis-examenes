@@ -1,0 +1,37 @@
+% Author: Alfredo Sánchez Alberca (asalber@ceu.es)
+\begin{tikzpicture}
+  \begin{axis}[
+      width=10cm, axis equal image,
+      axis lines=middle,
+      axis line style={myblack}, label style={myblack}, tick label style={myblack, font=\small},
+      xlabel={$x$}, ylabel={$y$},
+      xmin=-3.2, xmax=3.2, ymin=-3.2, ymax=3.2,
+      xtick={-3,-2,-1,1,2,3}, ytick={-3,-2,-1,1,2,3},
+      grid=major, major grid style={mygray!50},
+      every axis x label/.style={at={(axis cs:3.2,0)}, anchor=west},
+      every axis y label/.style={at={(axis cs:0,3.2)}, anchor=south},
+      clip=false,
+    ]
+    % Estanque: x^2+xy+y^2 <= 3
+    \addplot[myblue, thick, fill=myblue!20, domain=0:360, samples=200]
+      ({sqrt(3)*cos(x)+sin(x)}, {-sqrt(3)*cos(x)+sin(x)});
+    % Circunferencias de nivel de la distancia tangentes al borde
+    \addplot[mygreen, dashed, domain=0:360, samples=200] ({sqrt(2)*cos(x)}, {sqrt(2)*sin(x)});
+    \addplot[myred, dashed, domain=0:360, samples=200] ({sqrt(6)*cos(x)}, {sqrt(6)*sin(x)});
+    % Segmentos desde la fuente
+    \draw[mygreen, thick] (axis cs:-1,-1) -- (axis cs:0,0) -- node[midway, above, sloped, fill=myblue!20, inner sep=1pt, font=\small] {$\sqrt{2}$} (axis cs:1,1);
+    \draw[myred, thick] (axis cs:-1.732,1.732) -- (axis cs:0,0) -- node[midway, above, sloped, fill=myblue!20, inner sep=1pt, font=\small] {$\sqrt{6}$} (axis cs:1.732,-1.732);
+    % Fuente
+    \addplot[only marks, mark=*, mark size=2.5pt, myblack] coordinates {(0,0)};
+    \node[myblack, fill=myblue!20, inner sep=1pt, anchor=north, yshift=-5pt, font=\small] at (axis cs:0,0) {Fuente};
+    % Puntos más cercanos y más alejados
+    \addplot[only marks, mark=*, mark size=2.5pt, mygreen] coordinates {(1,1) (-1,-1)};
+    \addplot[only marks, mark=*, mark size=2.5pt, myred] coordinates {(1.732,-1.732) (-1.732,1.732)};
+    \node[mygreen, anchor=south west, font=\small] at (axis cs:1,1) {$(1,1)$};
+    \node[mygreen, anchor=north east, font=\small] at (axis cs:-1,-1) {$(-1,-1)$};
+    \node[myred, anchor=north west, font=\small] at (axis cs:1.732,-1.732) {$(\sqrt{3},-\sqrt{3})$};
+    \node[myred, anchor=south east, font=\small] at (axis cs:-1.732,1.732) {$(-\sqrt{3},\sqrt{3})$};
+    \node[myblue, anchor=west, font=\small] at (axis cs:1.2,2.6) {$x^2+xy+y^2=3$};
+  \end{axis}
+\end{tikzpicture}
+

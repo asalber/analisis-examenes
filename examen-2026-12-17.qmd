@@ -1,0 +1,467 @@
+---
+title: 2026-12-17 <br>Examen de Análisis III
+date: 2026-12-17
+lang: es
+---
+
+:::{#exr-1}
+Un golfista golpea una bola desde el origen de coordenadas con una velocidad inicial de $\mathbf{v}(0) = (20, 0, 15)$ m/s, apuntando hacia el hoyo, que está en la dirección del eje $x$. Debido a la gravedad y a un viento lateral que sopla en la dirección del eje $y$, la aceleración de la bola es constante e igual a $\mathbf{a}(t) = (0, 1, -10)$ m/s$^2$, donde el tiempo $t$ se mide en segundos.
+
+a.  Obtener las funciones vectoriales de la velocidad y la posición de la bola en cada instante.
+
+a.  ¿Cuándo y dónde cae la bola al suelo (plano $z=0$)? ¿Cuántos metros se desvía de la dirección del hoyo? ¿Cuál es la altura máxima que alcanza?
+
+a.  ¿Con qué rapidez llega la bola al suelo? ¿Qué ángulo forma su trayectoria con el suelo en el momento del impacto?
+
+a.  Calcular las componentes tangencial y normal de la aceleración cuando la bola alcanza la altura máxima.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  La velocidad es una [primitiva](https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html#def-primitiva-funcion-vectorial) de la aceleración, de manera que, [integrando componente a componente](https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html#thm-integral-indefinida-funcion-vectorial),
+
+    $$
+    \mathbf{v}(t) = \int (0, 1, -10)\,dt = (C_1, t + C_2, -10t + C_3).
+    $$
+
+    Como $\mathbf{v}(0) = (C_1, C_2, C_3) = (20, 0, 15)$, se tiene
+
+    $$
+    \mathbf{v}(t) = (20, t, 15 - 10t).
+    $$
+
+    Del mismo modo, la posición es una primitiva de la velocidad,
+
+    $$
+    \mathbf{f}(t) = \int (20, t, 15-10t)\,dt = \left(20t + D_1, \frac{t^2}{2} + D_2, 15t - 5t^2 + D_3\right),
+    $$
+
+    y como la bola sale del origen, $\mathbf{f}(0) = (D_1, D_2, D_3) = (0,0,0)$, por lo que
+
+    $$
+    \mathbf{f}(t) = \left(20t, \frac{t^2}{2}, 15t - 5t^2\right), \quad t\geq 0.
+    $$
+
+a.  La bola cae al suelo cuando $z(t) = 15t - 5t^2 = 5t(3-t) = 0$ con $t>0$, es decir, en el instante $t = 3$ s, en el punto
+
+    $$
+    \mathbf{f}(3) = \left(60, \frac{9}{2}, 0\right).
+    $$
+
+    Así pues, la bola recorre 60 m en la dirección del hoyo y se desvía $4.5$ m lateralmente.
+
+    La altura es máxima cuando $z'(t) = 15 - 10t = 0$, es decir, en $t = 1.5$ s (es un máximo porque $z''(t) = -10 < 0$), y la bola está entonces en el punto
+
+    $$
+    \mathbf{f}(1.5) = \left(30, \frac{9}{8}, \frac{45}{4}\right),
+    $$
+
+    de manera que la altura máxima es $11.25$ m.
+
+a.  La velocidad en el instante del impacto es $\mathbf{v}(3) = (20, 3, -15)$, y la rapidez
+
+    $$
+    |\mathbf{v}(3)| = \sqrt{20^2 + 3^2 + (-15)^2} = \sqrt{634} \approx 25.18 \text{ m/s}.
+    $$
+
+    El ángulo $\varphi$ que forma la trayectoria con el suelo es el que forma el vector velocidad con el plano $z=0$, que es el complementario del ángulo que forma con el vector normal al plano $\mathbf{k} = (0,0,1)$. Por tanto,
+
+    $$
+    \operatorname{sen}(\varphi) = \frac{|\mathbf{v}(3)\cdot\mathbf{k}|}{|\mathbf{v}(3)||\mathbf{k}|} = \frac{15}{\sqrt{634}} \approx 0.5957 \Rightarrow \varphi \approx 0.6382 \text{ rad} \approx 36.56^\circ.
+    $$
+
+a.  En el instante de altura máxima, $t = 1.5$, la velocidad es $\mathbf{v}(1.5) = \left(20, \frac{3}{2}, 0\right)$, con rapidez
+
+    $$
+    |\mathbf{v}(1.5)| = \sqrt{400 + \frac{9}{4}} = \frac{\sqrt{1609}}{2} \approx 20.06 \text{ m/s},
+    $$
+
+    y la aceleración es $\mathbf{a} = (0, 1, -10)$. La [componente tangencial de la aceleración](https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html#def-componente-tangencial-normal-aceleracion) es
+
+    $$
+    a_T(1.5) = \frac{\mathbf{v}(1.5)\cdot\mathbf{a}}{|\mathbf{v}(1.5)|} = \frac{3/2}{\sqrt{1609}/2} = \frac{3}{\sqrt{1609}} \approx 0.0748 \text{ m/s}^2.
+    $$
+
+    Para la componente normal calculamos el producto vectorial
+
+    $$
+    \mathbf{v}(1.5)\times\mathbf{a} =
+    \begin{vmatrix}
+    \mathbf{i} & \mathbf{j} & \mathbf{k} \\
+    20 & \frac{3}{2} & 0 \\
+    0 & 1 & -10
+    \end{vmatrix}
+    = (-15, 200, 20),
+    $$
+
+    cuyo módulo es $\sqrt{225 + 40000 + 400} = \sqrt{40625} = 25\sqrt{65}\approx 201.56$, de manera que
+
+    $$
+    a_N(1.5) = \frac{|\mathbf{v}(1.5)\times\mathbf{a}|}{|\mathbf{v}(1.5)|} = \frac{25\sqrt{65}}{\sqrt{1609}/2} = \frac{50\sqrt{65}}{\sqrt{1609}} \approx 10.05 \text{ m/s}^2.
+    $$
+
+    Se puede comprobar que $a_T^2 + a_N^2 = \frac{9 + 162500}{1609} = 101 = |\mathbf{a}|^2$.
+:::
+
+:::{#exr-2}
+Una fábrica produce un componente utilizando $K$ horas de maquinaria y $L$ horas de trabajo a la semana. El número de componentes que se producen a la semana viene dado por la función de producción de Cobb-Douglas
+
+$$
+Q(K,L) = K^{1/3}L^{2/3}.
+$$
+
+Cada hora de maquinaria cuesta 40 € y cada hora de trabajo 10 €. Actualmente la fábrica utiliza 64 horas de maquinaria y 1000 horas de trabajo a la semana.
+
+a.  Calcular las productividades marginales (derivadas parciales de $Q$) en la situación actual e interpretarlas. Demostrar que para cualesquiera $K, L > 0$ se cumple $K\frac{\partial Q}{\partial K} + L\frac{\partial Q}{\partial L} = Q$.
+
+a.  Calcular la pendiente de la curva de nivel (_isocuanta_) de la producción actual en el punto $(64, 1000)$ e interpretarla.
+
+a.  ¿En qué dirección deben modificarse las horas de maquinaria y de trabajo para que la producción aumente lo más rápidamente posible? ¿Cuál es esa tasa de aumento? Si la fábrica cambia horas de trabajo por horas de maquinaria sin modificar el coste total, ¿aumenta o disminuye la producción? Justificar la respuesta con la derivada direccional.
+
+a.  La fábrica decide añadir 3 horas de maquinaria y quitar 12 horas de trabajo a la semana, lo que no modifica el coste total. Utilizar el polinomio de Taylor de primer grado de $Q$ en el punto $(64,1000)$ para estimar la nueva producción.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  Las [derivadas parciales](https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#def-derivada-parcial) de $Q$ son
+
+    $$
+    \frac{\partial Q}{\partial K}(K,L) = \frac{1}{3}K^{-2/3}L^{2/3} = \frac{1}{3}\left(\frac{L}{K}\right)^{2/3}, \qquad
+    \frac{\partial Q}{\partial L}(K,L) = \frac{2}{3}K^{1/3}L^{-1/3} = \frac{2}{3}\left(\frac{K}{L}\right)^{1/3},
+    $$
+
+    que en el punto $(64, 1000)$ valen
+
+    $$
+    \frac{\partial Q}{\partial K}(64,1000) = \frac{1}{3}\left(\frac{1000}{64}\right)^{2/3} = \frac{1}{3}\cdot\frac{100}{16} = \frac{25}{12} \approx 2.08, \qquad
+    \frac{\partial Q}{\partial L}(64,1000) = \frac{2}{3}\left(\frac{64}{1000}\right)^{1/3} = \frac{2}{3}\cdot\frac{4}{10} = \frac{4}{15} \approx 0.27.
+    $$
+
+    Es decir, en la situación actual, por cada hora de maquinaria adicional, manteniendo constantes las horas de trabajo, se producen aproximadamente $2.08$ componentes más a la semana, y por cada hora de trabajo adicional, manteniendo constantes las de maquinaria, se producen aproximadamente $0.27$ componentes más.
+
+    Para cualesquiera $K, L>0$ se tiene
+
+    $$
+    K\frac{\partial Q}{\partial K} + L\frac{\partial Q}{\partial L} = \frac{1}{3}K^{1/3}L^{2/3} + \frac{2}{3}K^{1/3}L^{2/3} = K^{1/3}L^{2/3} = Q(K,L).
+    $$
+
+    En la situación actual, $64\cdot\frac{25}{12} + 1000\cdot\frac{4}{15} = \frac{400}{3} + \frac{800}{3} = 400 = Q(64, 1000)$.
+
+a.  La producción actual es $Q(64,1000) = 4\cdot 100 = 400$ componentes, y la isocuanta correspondiente es la curva de nivel $K^{1/3}L^{2/3} = 400$, que define implícitamente $L$ como función de $K$ en un entorno del punto $(64, 1000)$, ya que $\frac{\partial Q}{\partial L}(64, 1000)\neq 0$. Aplicando el [teorema de la derivada implícita](https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-derivada-implicita-funcion-varias-variables), la pendiente de la isocuanta en ese punto es
+
+    $$
+    \frac{dL}{dK} = -\frac{\frac{\partial Q}{\partial K}(64,1000)}{\frac{\partial Q}{\partial L}(64,1000)} = -\frac{25/12}{4/15} = -\frac{125}{16} \approx -7.81.
+    $$
+
+    Esto significa que, para mantener la misma producción, por cada hora de maquinaria que se elimine hay que añadir aproximadamente $7.81$ horas de trabajo, o, al revés, que una hora más de maquinaria permite prescindir de unas $7.81$ horas de trabajo (en Economía, esta cantidad se conoce como _relación marginal de sustitución técnica_).
+
+a.  Por el [teorema de la dirección de máximo crecimiento](https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-gradiente-direccion-maximo-crecimiento), la producción aumenta lo más rápidamente posible en la dirección del [vector gradiente](https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#def-vector-gradiente)
+
+    $$
+    \nabla Q(64,1000) = \left(\frac{25}{12}, \frac{4}{15}\right),
+    $$
+
+    es decir, aumentando las horas de maquinaria y de trabajo en la proporción $\frac{25}{12} : \frac{4}{15}$, o sea, unas $7.81$ horas de maquinaria por cada hora de trabajo. La tasa de aumento en esa dirección es
+
+    $$
+    |\nabla Q(64,1000)| = \sqrt{\left(\frac{25}{12}\right)^2 + \left(\frac{4}{15}\right)^2} = \frac{\sqrt{15881}}{60} \approx 2.10 \text{ componentes por hora}.
+    $$
+
+    El coste total es $C(K,L) = 40K + 10L$, de manera que para no modificarlo, las variaciones $\Delta K$ y $\Delta L$ deben cumplir $40\Delta K + 10\Delta L = 0$, es decir, $\Delta L = -4\Delta K$. Así pues, cambiar horas de trabajo por horas de maquinaria sin modificar el coste corresponde a moverse en la dirección del vector unitario
+
+    $$
+    \mathbf{u} = \frac{(1, -4)}{\sqrt{17}}.
+    $$
+
+    La [derivada direccional](https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-derivada-direccional) de $Q$ en esa dirección es
+
+    $$
+    D_{\mathbf{u}}Q(64,1000) = \nabla Q(64,1000)\cdot\mathbf{u} = \frac{1}{\sqrt{17}}\left(\frac{25}{12} - 4\cdot\frac{4}{15}\right) = \frac{61}{60\sqrt{17}} \approx 0.25 > 0,
+    $$
+
+    por lo que la producción aumenta, a razón de unos $0.25$ componentes por unidad de desplazamiento. Esto indica que se podría producir más con el mismo coste sustituyendo horas de trabajo por horas de maquinaria.
+
+a.  El cambio corresponde al vector $(\Delta K, \Delta L) = (3, -12)$, que efectivamente no modifica el coste, ya que $40\cdot 3 + 10\cdot(-12) = 0$. El [polinomio de Taylor](https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#exm-polinomio-taylor-funcion-varias-variables) de primer grado (plano tangente) da la estimación
+
+    $$
+    P_1(67, 988) = Q(64,1000) + \nabla Q(64,1000)\cdot(3,-12) = 400 + \frac{25}{12}\cdot 3 - \frac{4}{15}\cdot 12 = 400 + 6.25 - 3.2 = 403.05 \text{ componentes},
+    $$
+
+    lo que confirma lo obtenido en el apartado anterior: con el mismo coste la producción aumenta en unos 3 componentes a la semana.
+:::
+
+:::{#exr-3}
+Una antena parabólica descentrada (_offset_) se obtiene recortando el paraboloide de ecuación $z = x^2 + y^2$ con el plano de ecuación $z = 2y + 3$, de manera que la antena es la parte del paraboloide que queda por debajo del plano, y su borde es la curva intersección de ambas superficies. Las distancias se miden en decímetros.
+
+a.  Obtener una función vectorial que describa el borde de la antena. ¿Cuáles son el punto más alto y el punto más bajo del borde?
+
+a.  Calcular la curvatura del borde de la antena en el punto $(2,1,5)$.
+
+a.  Un insecto recorre el borde de la antena siguiendo la función vectorial del primer apartado, con el tiempo medido en segundos. El foco del paraboloide es el punto $\left(0,0,\frac{1}{4}\right)$. Utilizar la regla de la cadena para calcular la tasa de variación instantánea de la distancia del insecto al foco cuando pasa por el punto $(2,1,5)$.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  Los puntos del borde cumplen ambas ecuaciones, de manera que, igualando,
+
+    $$
+    x^2 + y^2 = 2y + 3 \Leftrightarrow x^2 + y^2 - 2y + 1 = 4 \Leftrightarrow x^2 + (y-1)^2 = 4.
+    $$
+
+    Así pues, la proyección del borde sobre el plano $XY$ es la circunferencia de centro $(0,1)$ y radio 2, que puede parametrizarse como $(2\cos(t), 1 + 2\operatorname{sen}(t))$, y como los puntos del borde están en el plano $z = 2y + 3$, la altura es $z = 2(1 + 2\operatorname{sen}(t)) + 3 = 5 + 4\operatorname{sen}(t)$. Por tanto, una función vectorial que describe el borde de la antena es
+
+    $$
+    \mathbf{f}(t) = \left(2\cos(t), 1 + 2\operatorname{sen}(t), 5 + 4\operatorname{sen}(t)\right), \quad t\in[0, 2\pi).
+    $$
+ff
+    Se puede comprobar que $x(t)^2 + y(t)^2 = 4\cos(t)^2 + 1 + 4\operatorname{sen}(t) + 4\operatorname{sen}(t)^2 = 5 + 4\operatorname{sen}(t) = z(t)$.
+
+    La altura $z(t) = 5 + 4\operatorname{sen}(t)$ es máxima cuando $\operatorname{sen}(t) = 1$, es decir, en $t = \pi/2$, que corresponde al punto más alto $\mathbf{f}(\pi/2) = (0, 3, 9)$, y es mínima cuando $\operatorname{sen}(t) = -1$, es decir, en $t = 3\pi/2$, que corresponde al punto más bajo $\mathbf{f}(3\pi/2) = (0, -1, 1)$.
+
+    :::{.content-visible when-format="html"}
+    ![Antena parabólica: parte del paraboloide $z=x^2+y^2$ bajo el plano $z=2y+3$, y su borde.](img/examen-2026-12-17/antena-parabolica.png){width=70%}
+    :::
+
+    :::{.content-visible unless-format="html"}
+    ![Antena parabólica: parte del paraboloide $z=x^2+y^2$ bajo el plano $z=2y+3$, y su borde.](img/examen-2026-12-17/antena-parabolica.pdf){width=70%}
+    :::
+
+a.  Las derivadas primera y segunda de la función vectorial son
+
+    $$
+    \mathbf{f}'(t) = \left(-2\operatorname{sen}(t), 2\cos(t), 4\cos(t)\right), \qquad
+    \mathbf{f}''(t) = \left(-2\cos(t), -2\operatorname{sen}(t), -4\operatorname{sen}(t)\right).
+    $$
+
+    El punto $(2,1,5)$ se alcanza en $t=0$, y en él se tiene $\mathbf{f}'(0) = (0,2,4)$, $\mathbf{f}''(0) = (-2, 0, 0)$ y
+
+    $$
+    \mathbf{f}'(0)\times\mathbf{f}''(0) =
+    \begin{vmatrix}
+    \mathbf{i} & \mathbf{j} & \mathbf{k} \\
+    0 & 2 & 4 \\
+    -2 & 0 & 0
+    \end{vmatrix}
+    = (0, -8, 4),
+    $$
+
+    de manera que, aplicando la [fórmula de la curvatura](https://aprendeconalf.es/analisis-manual/12-funciones-vectoriales.html#thm-curvatura-trayectoria-espacio-real),
+
+    $$
+    \kappa(0) = \frac{|\mathbf{f}'(0)\times\mathbf{f}''(0)|}{|\mathbf{f}'(0)|^3} = \frac{\sqrt{80}}{\left(\sqrt{20}\right)^3} = \frac{4\sqrt{5}}{40\sqrt{5}} = \frac{1}{10} \text{ dm}^{-1}.
+    $$
+
+a.  La distancia de un punto $(x,y,z)$ al foco es
+
+    $$
+    d(x,y,z) = \sqrt{x^2 + y^2 + \left(z - \frac{1}{4}\right)^2},
+    $$
+
+    cuyo gradiente es
+
+    $$
+    \nabla d(x,y,z) 
+    = \frac{1}{2\sqrt{x^2 + y^2 + \left(z - \frac{1}{4}\right)^2}}\left(2x, 2y, 2\left(z - \frac{1}{4}\right)\right)
+    = \frac{1}{d(x,y,z)}\left(x, y, z - \frac{1}{4}\right).
+    $$
+
+    En el punto $(2,1,5)$, $d(2,1,5) = \sqrt{4 + 1 + \frac{361}{16}} = \sqrt{\frac{441}{16}} = \frac{21}{4}$ y
+
+    $$
+    \nabla d(2,1,5) = \frac{4}{21}\left(2, 1, \frac{19}{4}\right) = \left(\frac{8}{21}, \frac{4}{21}, \frac{19}{21}\right).
+    $$
+
+    Aplicando la [regla de la cadena](https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-regla-cadena-funciones-varias-variables), la tasa de variación de la distancia del insecto al foco en el instante $t=0$ es
+
+    $$
+    \frac{d}{dt}d(\mathbf{f}(t))\Big|_{t=0} = \nabla d(2,1,5)\cdot\mathbf{f}'(0) = \left(\frac{8}{21}, \frac{4}{21}, \frac{19}{21}\right)\cdot(0, 2, 4) = \frac{8 + 76}{21} = 4 \text{ dm/s}.
+    $$
+:::
+
+:::{#exr-4}
+En un parque hay un estanque cuyo borde es la elipse
+
+$$
+x^2 + xy + y^2 = 3,
+$$
+
+con las longitudes medidas en decámetros, y en el origen de coordenadas, que es el centro del estanque, hay una fuente.
+
+a.  Utilizar el método de los multiplicadores de Lagrange para calcular los puntos del borde del estanque más cercanos y más alejados de la fuente. ¿A qué distancia están?
+
+a.  Demostrar que en los puntos obtenidos en el apartado (a) la recta que une la fuente con el punto es perpendicular al borde del estanque. Interpretar geométricamente el resultado mediante las curvas de nivel de la función distancia.
+
+a.  Sabiendo que el área del círculo de radio $1$ centrado en el origen es $\pi$, encontrar un cambio de coordenadas lineal que transforme ese círculo en la región ocupada por el estanque y utilizarlo para calcular el área del estanque.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  Como la distancia es positiva, minimizar o maximizar la distancia de un punto $(x,y)$ al origen es equivalente a minimizar o maximizar su cuadrado,
+
+    $$
+    f(x,y) = x^2 + y^2,
+    $$
+
+    sujeto a la restricción $g(x,y) = x^2 + xy + y^2 - 3 = 0$. Como $\nabla g(x,y) = (2x+y, x+2y)$ solo se anula en $(0,0)$, que no está en la elipse, se puede aplicar el [teorema de los multiplicadores de Lagrange](https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-multiplicadores-lagrange), y los extremos tienen que cumplir $\nabla f(x,y) = k\nabla g(x,y)$ y $g(x,y) = 0$, es decir,
+
+    $$
+    \begin{cases}
+    2x = k(2x+y) \\
+    2y = k(x+2y) \\
+    x^2 + xy + y^2 = 3
+    \end{cases}
+    $$
+
+    Restando las dos primeras ecuaciones se obtiene $2(x-y) = k(x-y)$, es decir, $(x-y)(2-k) = 0$, de manera que $x = y$ o $k = 2$.
+
+    - Si $x = y$, de la tercera ecuación $3x^2 = 3$, de modo que $x = \pm 1$, y se obtienen los puntos $(1,1)$ y $(-1,-1)$, con $k = \frac{2}{3}$.
+    - Si $k = 2$, de la primera ecuación $2x = 4x + 2y$, es decir, $y = -x$, y de la tercera $x^2 = 3$, de modo que $x = \pm\sqrt{3}$, y se obtienen los puntos $(\sqrt{3},-\sqrt{3})$ y $(-\sqrt{3},\sqrt{3})$.
+
+    Evaluando $f$ en estos puntos,
+
+    $$
+    f(\pm 1,\pm 1) = 2, \qquad f(\pm\sqrt{3}, \mp\sqrt{3}) = 6.
+    $$
+
+    Por tanto, los puntos del borde más cercanos a la fuente son $(1,1)$ y $(-1,-1)$, a una distancia de $\sqrt{2}\approx 1.41$ dam, y los más alejados son $(\sqrt{3},-\sqrt{3})$ y $(-\sqrt{3},\sqrt{3})$, a una distancia de $\sqrt{6}\approx 2.45$ dam.
+
+    ![Estanque con los puntos del borde más cercanos y más alejados de la fuente.](img/examen-2026-12-17/estanque-elipse){width=60%}
+
+a.  En el punto $(1,1)$, $\nabla g(1,1) = (3,3)$ y en el punto $(\sqrt{3},-\sqrt{3})$, $\nabla g(\sqrt{3},-\sqrt{3}) = (\sqrt{3},-\sqrt{3})$ (y análogamente en los puntos simétricos). En todos los casos el vector gradiente es paralelo al vector de posición del punto, que es el vector director de la recta que une la fuente con el punto. Como el gradiente de $g$ es [normal a la curva de nivel](https://aprendeconalf.es/analisis-manual/13-derivadas-funciones-varias-variables.html#thm-gradiente-normal-curvas-nivel) $g(x,y) = 0$, que es el borde del estanque, esa recta es perpendicular al borde.
+
+    Esto no es más que la condición de Lagrange $\nabla f = k\nabla g$, ya que $\nabla f(x,y) = 2(x,y)$ es el vector de posición multiplicado por $2$. Geométricamente, las curvas de nivel de $f$ son circunferencias centradas en la fuente, y en los puntos más cercanos y más alejados la circunferencia de nivel correspondiente ($x^2+y^2 = 2$ y $x^2+y^2 = 6$) es tangente a la elipse: la circunferencia de radio $\sqrt{2}$ queda inscrita en el estanque y la de radio $\sqrt{6}$ lo circunscribe.
+
+a.  Los puntos de una elipse más cercanos y más alejados del centro son los extremos de los semiejes menor y mayor respectivamente, así que, por el apartado (a), el semieje menor mide $\sqrt{2}$ y está en la dirección de $(1,1)$, y el semieje mayor mide $\sqrt{6}$ y está en la dirección de $(1,-1)$ (la elipse está girada $45^\circ$).
+
+    Un cambio de coordenadas lineal $(x,y) = T(u,v)$ que transforma el círculo $D = \{(u,v) : u^2+v^2 \leq 1\}$ en la región $E$ del estanque es el que lleva el punto $(1,0)$ al extremo $(\sqrt{3},-\sqrt{3})$ del semieje mayor y el punto $(0,1)$ al extremo $(1,1)$ del semieje menor, es decir,
+
+    $$
+    \begin{cases}
+    x = \sqrt{3}u + v \\
+    y = -\sqrt{3}u + v
+    \end{cases}
+    $$
+
+    En efecto, sustituyendo,
+
+    $$
+    x^2 + xy + y^2 = (6u^2 + 2v^2) + (v^2 - 3u^2) = 3(u^2 + v^2),
+    $$
+
+    de manera que $x^2+xy+y^2 \leq 3$ si y solo si $u^2+v^2 \leq 1$, y $T$ transforma $D$ en $E$. El jacobiano del cambio es
+
+    $$
+    \frac{\partial(x,y)}{\partial(u,v)} = \begin{vmatrix} \sqrt{3} & 1 \\ -\sqrt{3} & 1 \end{vmatrix} = 2\sqrt{3},
+    $$
+
+    y por el teorema del cambio de variable,
+
+    $$
+    A = \iint_E dx\,dy = \iint_D \left|\frac{\partial(x,y)}{\partial(u,v)}\right| du\,dv = 2\sqrt{3}\iint_D du\,dv = 2\sqrt{3}\pi \approx 10.88 \text{ dam}^2.
+    $$
+
+    Cualquier otro cambio lineal que transforme $D$ en $E$ es igualmente válido. Por ejemplo, completando cuadrados, $x^2+xy+y^2 = \left(x + \frac{y}{2}\right)^2 + \frac{3}{4}y^2$, y el cambio $x = \sqrt{3}u - v$, $y = 2v$ también da $x^2+xy+y^2 = 3(u^2+v^2)$ y tiene jacobiano $2\sqrt{3}$.
+:::
+
+:::{#exr-5}
+Una pieza metálica plana tiene la forma de la región $R$ que queda dentro de la circunferencia $x^2 + (y-1)^2 = 1$ y fuera de la circunferencia $x^2 + y^2 = 1$, con las longitudes medidas en decímetros.
+
+a.  Dibujar la región $R$ y calcular los puntos de corte de las dos circunferencias. Describir la región en coordenadas polares.
+
+a.  Calcular el área de la pieza.
+
+a.  El borde de la pieza se refuerza con un alambre cuya densidad lineal es $\lambda(x,y) = y$ g/dm. Calcular la masa del alambre.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  Restando las ecuaciones de las circunferencias se obtiene $(y-1)^2 - y^2 = 0$, es decir, $y = \frac{1}{2}$, y entonces $x = \pm\frac{\sqrt{3}}{2}$, de manera que se cortan en los puntos $\left(\pm\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$.
+
+    En coordenadas polares, la circunferencia $x^2 + (y-1)^2 = 1$, es decir, $x^2+y^2 = 2y$, tiene ecuación $r^2 = 2r\operatorname{sen}(\theta)$, es decir, $r = 2\operatorname{sen}(\theta)$, y la circunferencia unidad tiene ecuación $r = 1$. Se cortan cuando $\operatorname{sen}(\theta) = \frac{1}{2}$, es decir, en $\theta = \frac{\pi}{6}$ y $\theta = \frac{5\pi}{6}$, de modo que
+
+    $$
+    R = \left\{(r,\theta) : \frac{\pi}{6}\leq\theta\leq\frac{5\pi}{6},\ 1\leq r\leq 2\operatorname{sen}(\theta)\right\}.
+    $$
+
+    ![Región $R$ dentro de la circunferencia $x^2+(y-1)^2=1$ y fuera de la circunferencia $x^2+y^2=1$.](img/examen-2026-12-17/region-circunferencias){width=50%}
+
+a.  En [coordenadas polares](https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#integrales-dobles-en-coordenadas-polares),
+
+    $$
+    A(R) = \int_{\pi/6}^{5\pi/6}\int_1^{2\operatorname{sen}(\theta)} r\,dr\,d\theta = \int_{\pi/6}^{5\pi/6} \frac{4\operatorname{sen}^2(\theta) - 1}{2}\,d\theta = \int_{\pi/6}^{5\pi/6} \left(\frac{1}{2} - \cos(2\theta)\right)\,d\theta = \frac{\pi}{3} + \frac{\sqrt{3}}{2} \approx 1.913 \text{ dm}^2.
+    $$
+
+a.  La masa del alambre es la [integral de linea](https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#def-integral-de-curva) de $\lambda$ sobre el borde, que consta de dos arcos:
+
+    - El arco exterior, $\mathbf{r}_1(t) = (\cos(t), 1 + \operatorname{sen}(t))$, $t\in\left[-\frac{\pi}{6}, \frac{7\pi}{6}\right]$, con $|\mathbf{r}_1'(t)| = 1$:
+
+      $$
+      \int_{C_1} y\,ds = \int_{-\pi/6}^{7\pi/6} (1 + \operatorname{sen}(t))\,dt = \frac{4\pi}{3} + \sqrt{3}.
+      $$
+
+    - El arco interior, $\mathbf{r}_2(t) = (\cos(t), \operatorname{sen}(t))$, $t\in\left[\frac{\pi}{6}, \frac{5\pi}{6}\right]$, con $|\mathbf{r}_2'(t)| = 1$:
+
+      $$
+      \int_{C_2} y\,ds = \int_{\pi/6}^{5\pi/6} \operatorname{sen}(t)\,dt = \sqrt{3}.
+      $$
+
+    Por tanto, la masa del alambre es $\frac{4\pi}{3} + 2\sqrt{3}\approx 7.65$ g.
+:::
+
+:::{#exr-6}
+Un consumidor reparte su presupuesto de 8 € entre dos bienes, cuyas cantidades son $x$ e $y$, con precios de 1 € y 2 € por unidad respectivamente. Su función de utilidad es $U(x,y) = xy$. Se sabe que la cesta que maximiza la utilidad con el presupuesto disponible es $(4,2)$, con utilidad $U(4,2) = 8$.
+
+a.  Dibujar el conjunto presupuestario $P = \{(x,y) : x\geq 0,\ y\geq 0,\ x + 2y\leq 8\}$ y la región $R\subseteq P$ de las cestas asequibles que proporcionan una utilidad de al menos $4$.
+
+a.  ¿Qué proporción del conjunto presupuestario (en área) ocupan las cestas con utilidad al menos $4$?
+
+a.  Calcular la utilidad media de las cestas del conjunto presupuestario.
+
+a.  Calcular la utilidad media de las cestas de la recta presupuestaria $x + 2y = 8$ (las que gastan todo el presupuesto) mediante una integral de línea, y comparar las tres utilidades: máxima, media en la recta presupuestaria y media en el conjunto presupuestario.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  $P$ es el triángulo de vértices $(0,0)$, $(8,0)$ y $(0,4)$. La curva de indiferencia $xy = 4$ es una hipérbola que corta a la recta presupuestaria cuando $x\frac{8-x}{2} = 4$, es decir, $x^2 - 8x + 8 = 0$, de donde $x = 4\pm 2\sqrt{2}$. Así pues,
+
+    $$
+    R = \left\{(x,y) : 4-2\sqrt{2}\leq x\leq 4+2\sqrt{2},\ \frac{4}{x}\leq y\leq\frac{8-x}{2}\right\},
+    $$
+
+    que es la región comprendida entre la hipérbola y la recta presupuestaria.
+
+    ![Conjunto presupuestario $P$ y región $R$ de las cestas asequibles con utilidad al menos $4$.](img/examen-2026-12-17/conjunto-presupuestario){width=70%}
+
+a.  El área de $P$ es $\frac{8\cdot 4}{2} = 16$. El área de $R$ es la integral doble de la función constante $1$ sobre $R$, y usando la descripción de $R$ del apartado anterior como región de tipo I (entre $x = 4-2\sqrt{2}$ y $x = 4+2\sqrt{2}$, y para cada $x$, entre la hipérbola $y = \frac{4}{x}$ y la recta $y = \frac{8-x}{2}$), se tiene
+
+    \begin{align*}
+    A(R) &= \iint_R dA = \int_{4-2\sqrt{2}}^{4+2\sqrt{2}}\int_{4/x}^{(8-x)/2} dy\,dx = \int_{4-2\sqrt{2}}^{4+2\sqrt{2}}\Big[y\Big]_{4/x}^{(8-x)/2}\,dx \\
+    &= \int_{4-2\sqrt{2}}^{4+2\sqrt{2}}\left(\frac{8-x}{2} - \frac{4}{x}\right)\,dx = \left[4x - \frac{x^2}{4} - 4\ln(x)\right]_{4-2\sqrt{2}}^{4+2\sqrt{2}} \\
+    &= 16\sqrt{2} - 8\sqrt{2} - 4\ln\left(\frac{4+2\sqrt{2}}{4-2\sqrt{2}}\right) = 8\sqrt{2} - 8\ln\left(1+\sqrt{2}\right) \approx 4.263,
+    \end{align*}
+
+    ya que $\frac{4+2\sqrt{2}}{4-2\sqrt{2}} = 3+2\sqrt{2} = (1+\sqrt{2})^2$. La proporción es $\frac{4.263}{16}\approx 26.6\%$.
+
+a.  La [utilidad media](https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#def-valor-medio-funcion-varias-variables) en $P$ es
+
+    \begin{align*}
+    \bar U_P &= \frac{1}{16}\int_P xy\,dA = \frac{1}{16}\int_0^4\int_0^{8-2y} xy\,dx\,dy = \frac{1}{16}\int_0^4 y\frac{(8-2y)^2}{2}\,dy \\
+    &= \frac{1}{16}\left[16y^2 - \frac{16y^3}{3} + \frac{y^4}{2}\right]_0^4 = \frac{1}{16}\cdot\frac{128}{3} = \frac{8}{3}.
+    \end{align*}
+
+a.  La recta presupuestaria se parametriza mediante $\mathbf{r}(t) = (8-2t, t)$, $t\in[0,4]$, con $\mathbf{r}'(t) = (-2, 1)$ y $|\mathbf{r}'(t)| = \sqrt{(-2)^2+1^2} = \sqrt{5}$, y su longitud es
+
+    $$
+    L(C) = \int_C ds = \int_0^4 |\mathbf{r}'(t)|\,dt = \int_0^4 \sqrt{5}\,dt = 4\sqrt{5},
+    $$
+
+    que coincide con la distancia entre los extremos $(8,0)$ y $(0,4)$ del segmento. La [integral de linea](https://aprendeconalf.es/analisis-manual/14-integrales-funciones-varias-variables.html#def-integral-de-curva) de $U$ es
+
+    $$
+    \int_C xy\,ds = \int_0^4 (8-2t)t\sqrt{5}\,dt = \sqrt{5}\left[4t^2 - \frac{2t^3}{3}\right]_0^4 = \frac{64\sqrt{5}}{3},
+    $$
+
+    y la utilidad media en la recta presupuestaria es $\bar U_C = \frac{64\sqrt{5}/3}{4\sqrt{5}} = \frac{16}{3}$.
+
+    Así pues, $\bar U_P = \frac{8}{3} < \bar U_C = \frac{16}{3} < U_{\max} = 8$, es decir, gastar todo el presupuesto duplica, en media, la utilidad, y elegir la cesta óptima la triplica respecto a elegir una cesta asequible al azar.
+:::

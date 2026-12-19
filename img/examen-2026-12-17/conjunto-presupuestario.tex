@@ -1,0 +1,35 @@
+% Author: Alfredo Sánchez Alberca (asalber@ceu.es)
+\begin{tikzpicture}
+  \begin{axis}[
+      width=11cm, axis equal image,
+      axis lines=middle, axis on top,
+      axis line style={myblack}, label style={myblack}, tick label style={myblack, font=\small},
+      xlabel={$x$}, ylabel={$y$},
+      xmin=0, xmax=9, ymin=0, ymax=5,
+      xtick={1,...,8}, ytick={1,...,4},
+      every axis x label/.style={at={(axis cs:9,0)}, anchor=west},
+      every axis y label/.style={at={(axis cs:0,5)}, anchor=south},
+      clip=false,
+    ]
+    % Conjunto presupuestario P
+    \fill[myblue!15] (axis cs:0,0) -- (axis cs:8,0) -- (axis cs:0,4) -- cycle;
+    % Región R: utilidad al menos 4 (entre la hipérbola y la recta presupuestaria)
+    \fill[myblue!50] plot[domain=1.1716:6.8284, samples=100, smooth] ({\x}, {4/\x})
+      -- plot[domain=6.8284:1.1716, samples=2] ({\x}, {(8-\x)/2}) -- cycle;
+    % Recta presupuestaria x + 2y = 8
+    \addplot[myblue, thick, domain=0:8, samples=2] {(8-x)/2};
+    % Curva de indiferencia xy = 4
+    \addplot[myred, thick, domain=0.85:9, samples=150, smooth] {4/x};
+    % Puntos de corte y cesta óptima
+    \addplot[only marks, mark=*, mark size=2pt, myblack] coordinates {(1.1716,3.4142) (6.8284,0.5858)};
+    \node[myblack, anchor=south west, font=\small] at (axis cs:1.1716,3.4142) {$\left(4-2\sqrt{2}, 2+\sqrt{2}\right)$};
+    \node[myblack, anchor=south west, font=\small] at (axis cs:6.8284,0.5858) {$\left(4+2\sqrt{2}, 2-\sqrt{2}\right)$};
+    \addplot[only marks, mark=*, mark size=2.5pt, mygreen] coordinates {(4,2)};
+    \node[mygreen, anchor=south west, font=\small] at (axis cs:4,2) {$(4,2)$};
+    % Etiquetas
+    \node[myblue!70!black, font=\small] at (axis cs:3.5,1.5) {$R$};
+    \node[myblue!70!black, font=\small] at (axis cs:0.6,0.5) {$P$};
+    \node[myblue, anchor=south west, font=\small] at (axis cs:5.3,1.35) {$x+2y=8$};
+    \node[myred, anchor=west, font=\small] at (axis cs:0.85,4.7) {$xy=4$};
+  \end{axis}
+\end{tikzpicture}
