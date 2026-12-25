@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>26&nbsp; 2026-12-22  Examen de Análisis I – Exámenes de Análisis Matemático</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./examen-2026-12-17.html" rel="prev">
+<link href="./img/logos/favicon.ico" rel="icon">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-33269adcf1721b81efc5ea7fcfe7f0ee.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-5a2acb6f4ed5aeb23a104ba421924b87.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-33940b3b74f16fa390481c4f98a91fca.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5060fabfb1026f921748f42b193c34eb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="26&nbsp; 2026-12-22 Examen de Análisis I – Exámenes de Análisis Matemático">
+<meta property="og:image" content="img/examen-2026-12-22/folium-descartes.svg">
+<meta property="og:site_name" content="Exámenes de Análisis Matemático">
+<meta name="twitter:title" content="26&nbsp; 2026-12-22 Examen de Análisis I – Exámenes de Análisis Matemático">
+<meta name="twitter:image" content="img/examen-2026-12-22/folium-descartes.svg">
+<meta name="twitter:site" content="@aprendeconalf">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./examen-2026-12-22.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">2026-12-22 <br>Examen de Análisis I</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./img/logos/aprendeconalf.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./img/logos/aprendeconalf.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Exámenes de Análisis Matemático</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://aprendeconalf.es" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-house-fill"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="./examenes-analisis.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="./examenes-analisis.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+    <div class="dropdown">
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-1" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-1">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://twitter.com/intent/tweet?url=|url|">
+              <i class="bi bi-twitter pe-1"></i>
+            Twitter
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="https://www.linkedin.com/sharing/share-offsite/?url=|url|">
+              <i class="bi bi-linkedin pe-1"></i>
+            LinkedIn
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2022-11-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">2022-11-14 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2022-12-21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">2022-12-14 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2023-03-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">2023-03-11 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2023-06-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">2023-06-01 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2023-11-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">2023-11-15 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2023-11-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">2023-11-14 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2023-12-22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">2023-12-22 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-01-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">2024-01-11 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-04-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">2024-04-16 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-05-30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">2024-05-30 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-11-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">2024-11-05 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-11-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">2024-11-11 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2024-12-20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">2024-12-20 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-01-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">2025-01-14 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-04-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">2025-04-10 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-05-28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">2025-05-28 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-11-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">2025-11-05 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-11-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">2025-11-12 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2025-12-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">2025-12-18 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-01-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">2026-01-13 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-04-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">2026-04-16 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-06-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">2026-06-02 <br>Examen de Análisis II</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-11-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">2026-11-05 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-11-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">2026-11-16 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-12-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">2026-12-17 <br>Examen de Análisis III</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./examen-2026-12-22.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">2026-12-22 <br>Examen de Análisis I</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page-right" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">2026-12-22 <br>Examen de Análisis I</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-right">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">22 de diciembre de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="exr-1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 26.1</strong></span> En una campaña de vacunación se utilizan dos vacunas. La primera debe conservarse a una temperatura de entre <span class="math inline">\(2\)</span> ºC y <span class="math inline">\(8\)</span> ºC, ambos incluidos, y la segunda tiene que estar a una temperatura inferior a <span class="math inline">\(6\)</span> ºC, pero no se puede congelar. El frigorífico en el que se guardan tiene un termómetro digital cuyo error de medida es siempre menor que <span class="math inline">\(0.3\)</span> ºC y que muestra las lecturas con un decimal.</p>
+<p>Sea <span class="math inline">\(A\)</span> el conjunto de temperaturas aceptables para la primera vacuna y <span class="math inline">\(B\)</span> el de la segunda.</p>
+<ol type="a">
+<li><p>Calcular <span class="math inline">\(A\cap B\)</span> e interpretarlo. Calcular <span class="math inline">\(\operatorname{Int}(A\cap B)\)</span>, <span class="math inline">\(\operatorname{Ext}(A\cap B)\)</span> y <span class="math inline">\(\operatorname{Fr}(A\cap B)\)</span> y comprobar que forman una partición de <span class="math inline">\(\mathbb{R}\)</span>. ¿Es <span class="math inline">\(A\cap B\)</span> abierto o cerrado? ¿Tiene máximo y mínimo? ¿Se puede aplicar el teorema de existencia del máximo y el mínimo?</p></li>
+<li><p>Durante una revisión, el termómetro marca las temperaturas <span class="math inline">\(5.8\)</span> ºC, <span class="math inline">\(2.4\)</span> ºC y <span class="math inline">\(1.6\)</span> ºC. Para cada una, determinar si es un punto interior, exterior o frontera de <span class="math inline">\(A\cap B\)</span>. Después, decidir si se puede asegurar que las dos vacunas están en buen estado, si se puede asegurar que no lo están o si no se puede asegurar nada, teniendo en cuenta el error de medida del termómetro. Justificar la respuesta con entornos de radio <span class="math inline">\(\varepsilon = 0.3\)</span>.</p></li>
+<li><p>Si se cambiase el termómetro por otro que pudiese mostrar cualquier número finito de decimales, el conjunto de posibles lecturas dentro de <span class="math inline">\(A\)</span> sería <span class="math inline">\(D = \{x\in A : x \text{ tiene un número finito de decimales}\}\)</span>. ¿Es <span class="math inline">\(D\)</span> numerable? Calcular <span class="math inline">\(\operatorname{Int}(D)\)</span>, <span class="math inline">\(\operatorname{Adh}(D)\)</span> y <span class="math inline">\(\operatorname{Fr}(D)\)</span>, y compararlos con los de <span class="math inline">\(A\)</span>. ¿Es <span class="math inline">\(D\)</span> cerrado? ¿Tiene puntos aislados?</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>El conjunto de temperaturas aceptables para la primera vacuna es <span class="math inline">\(A = [2,8]\)</span>, y el de la segunda, que tiene que estar por debajo de <span class="math inline">\(6\)</span> ºC pero por encima de <span class="math inline">\(0\)</span> ºC para no congelarse, es <span class="math inline">\(B = (0,6)\)</span>. Por tanto,</p>
+<p><span class="math display">\[
+A\cap B = [2,6),
+\]</span></p>
+<p>que es el conjunto de temperaturas aceptables para las dos vacunas, es decir, el rango en el que hay que mantener el frigorífico.</p>
+<p>Se tiene <span class="math inline">\(\operatorname{Int}([2,6)) = (2,6)\)</span>, ya que todo punto de <span class="math inline">\((2,6)\)</span> tiene un entorno contenido en <span class="math inline">\((2,6)\)</span>, mientras que cualquier entorno de <span class="math inline">\(2\)</span> contiene puntos menores que <span class="math inline">\(2\)</span>. Además, <span class="math inline">\(\operatorname{Ext}([2,6)) = (-\infty,2)\cup(6,\infty)\)</span> y <span class="math inline">\(\operatorname{Fr}([2,6)) = \{2,6\}\)</span>, ya que cualquier entorno de <span class="math inline">\(2\)</span> o de <span class="math inline">\(6\)</span> contiene puntos de <span class="math inline">\([2,6)\)</span> y puntos que no están en <span class="math inline">\([2,6)\)</span>. Estos tres conjuntos son disjuntos dos a dos y</p>
+<p><span class="math display">\[
+(2,6)\cup\left((-\infty,2)\cup(6,\infty)\right)\cup\{2,6\} = \mathbb{R},
+\]</span></p>
+<p>por lo que forman una partición de <span class="math inline">\(\mathbb{R}\)</span>.</p>
+<p><span class="math inline">\(A\cap B = [2,6)\)</span> no es abierto, ya que <span class="math inline">\(2\in A\cap B\)</span> no es un punto interior, ni cerrado, ya que <span class="math inline">\(6\)</span> es un punto de acumulación que no pertenece al conjunto (un conjunto es cerrado si y solo si <a href="https://aprendeconalf.es/analisis-manual/03-topologia-reales.html#thm-conjunto-cerrado-puntos-acumulacion">contiene a todos sus puntos de acumulación</a>). Tiene mínimo, <span class="math inline">\(\min(A\cap B) = 2\)</span>, pero no tiene máximo, ya que <span class="math inline">\(\sup(A\cap B) = 6\not\in A\cap B\)</span>. El <a href="https://aprendeconalf.es/analisis-manual/03-topologia-reales.html#thm-existencia-maximo-minimo">teorema de existencia del máximo y el mínimo</a> no se puede aplicar porque, aunque <span class="math inline">\(A\cap B\)</span> está acotado, no es cerrado. En la práctica, esto significa que no existe una “temperatura máxima admisible” para guardar las dos vacunas: cualquier temperatura por debajo de <span class="math inline">\(6\)</span> ºC vale, por cerca que esté de <span class="math inline">\(6\)</span>, pero <span class="math inline">\(6\)</span> ºC no.</p></li>
+<li><p>Como el error del termómetro es menor que <span class="math inline">\(0.3\)</span> ºC, si la lectura es <span class="math inline">\(x\)</span>, la temperatura real está en el entorno <span class="math inline">\((x-0.3,x+0.3)\)</span>, y las dos vacunas están en buen estado si la temperatura real está en <span class="math inline">\(A\cap B = [2,6)\)</span>.</p>
+<ul>
+<li><span class="math inline">\(5.8\in(2,6) = \operatorname{Int}(A\cap B)\)</span>, por lo que es un punto interior de <span class="math inline">\(A\cap B\)</span>. Sin embargo, <span class="math inline">\((5.5,6.1)\not\subseteq A\cap B\)</span>, ya que la temperatura real podría ser, por ejemplo, <span class="math inline">\(6.05\)</span> ºC, y el entorno corta a <span class="math inline">\(A\cap B\)</span> y a su complementario. No se puede asegurar nada.</li>
+<li><span class="math inline">\(2.4\in(2,6) = \operatorname{Int}(A\cap B)\)</span>, y además <span class="math inline">\((2.1,2.7)\subseteq A\cap B\)</span>, por lo que se puede asegurar que las dos vacunas están en buen estado.</li>
+<li><span class="math inline">\(1.6\in\operatorname{Ext}(A\cap B)\)</span>, y <span class="math inline">\((1.3,1.9)\cap(A\cap B) = \emptyset\)</span>, por lo que se puede asegurar que las vacunas no están en buen estado (en este caso, la primera).</li>
+</ul>
+<p>Obsérvese que no basta con que la lectura sea un punto interior de <span class="math inline">\(A\cap B\)</span> para asegurar que las vacunas están bien: hace falta que el entorno de radio <span class="math inline">\(0.3\)</span> esté contenido en <span class="math inline">\(A\cap B\)</span>, es decir, que la lectura esté en <span class="math inline">\([2.3, 5.7]\)</span>.</p></li>
+<li><p><span class="math inline">\(D\)</span> es numerable. Todo número con un número finito de decimales es racional, de modo que <span class="math inline">\(D\subseteq\mathbb{Q}\)</span>, y como <span class="math inline">\(\mathbb{Q}\)</span> es numerable, <span class="math inline">\(D\)</span> es finito o numerable. Además, <span class="math inline">\(D\)</span> es infinito, ya que contiene a todos los números <span class="math inline">\(2+\frac{1}{10^n}\)</span>, <span class="math inline">\(n\in\mathbb{N}\)</span>, por lo que es <a href="https://aprendeconalf.es/analisis-manual/01-teoria-conjuntos.html#def-conjuntos-numerables">numerable</a>.</p>
+<ul>
+<li><span class="math inline">\(\operatorname{Int}(D) = \emptyset\)</span>, ya que cualquier entorno de un punto de <span class="math inline">\(D\)</span> contiene números irracionales (por la <a href="https://aprendeconalf.es/analisis-manual/02-numeros-reales.html#thm-densidad-irracionales">densidad de los irracionales</a>), que no tienen un número finito de decimales.</li>
+<li><span class="math inline">\(\operatorname{Adh}(D) = [2,8]\)</span>. Como <span class="math inline">\(D\subseteq[2,8]\)</span> y <span class="math inline">\([2,8]\)</span> es cerrado, <span class="math inline">\(\operatorname{Adh}(D)\subseteq[2,8]\)</span>. Por otro lado, si <span class="math inline">\(x\in[2,8]\)</span> y <span class="math inline">\(\varepsilon&gt;0\)</span>, tomando <span class="math inline">\(k\in\mathbb{N}\)</span> con <span class="math inline">\(10^{-k}&lt;\varepsilon\)</span> y truncando la expresión decimal de <span class="math inline">\(x\)</span> tras <span class="math inline">\(k\)</span> decimales, se obtiene un número <span class="math inline">\(d\)</span> con un número finito de decimales tal que <span class="math inline">\(2\leq d\leq x\)</span> y <span class="math inline">\(x-d&lt;10^{-k}&lt;\varepsilon\)</span>. Así pues, <span class="math inline">\(d\in D\cap(x-\varepsilon,x+\varepsilon)\)</span> y <span class="math inline">\(x\in\operatorname{Adh}(D)\)</span>.</li>
+<li><span class="math inline">\(\operatorname{Fr}(D) = \operatorname{Adh}(D)\setminus\operatorname{Int}(D) = [2,8]\)</span>.</li>
+</ul>
+<p>Así pues, <span class="math inline">\(D\)</span> y <span class="math inline">\(A\)</span> tienen la misma adherencia, <span class="math inline">\([2,8]\)</span>, pero <span class="math inline">\(A\)</span> tiene interior <span class="math inline">\((2,8)\)</span> y frontera <span class="math inline">\(\{2,8\}\)</span>, mientras que <span class="math inline">\(D\)</span> no tiene puntos interiores y todos los puntos de <span class="math inline">\([2,8]\)</span> son frontera.</p>
+<p><span class="math inline">\(D\)</span> no es cerrado, ya que, por ejemplo, <span class="math inline">\(\sqrt{5}\in\operatorname{Adh}(D)\setminus D\)</span>, y no tiene puntos aislados, ya que, por el mismo argumento de la truncación, todo punto de <span class="math inline">\([2,8]\)</span>, y en particular todo punto de <span class="math inline">\(D\)</span>, es de acumulación de <span class="math inline">\(D\)</span>. En la práctica, con suficientes decimales, las lecturas se acercan a cualquier temperatura tanto como se quiera, aunque nunca podrán mostrar exactamente una temperatura irracional.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 26.2</strong></span> Calcular los siguientes límites de sucesiones:</p>
+<ol type="a">
+<li><p><span class="math inline">\(\displaystyle\lim_{n\to\infty}\sqrt[n]{3^n+5^n}\)</span></p></li>
+<li><p><span class="math inline">\(\displaystyle\lim_{n\to\infty}\frac{(n!)^2}{(2n)!}\)</span></p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Para cualquier <span class="math inline">\(n\in\mathbb{N}\)</span>, como <span class="math inline">\(0&lt;3^n&lt;5^n\)</span>,</p>
+<p><span class="math display">\[
+5^n &lt; 3^n+5^n &lt; 2\cdot 5^n,
+\]</span></p>
+<p>y como la función <span class="math inline">\(\sqrt[n]{x}\)</span> es creciente,</p>
+<p><span class="math display">\[
+5 &lt; \sqrt[n]{3^n+5^n} &lt; \sqrt[n]{2}\cdot 5.
+\]</span></p>
+<p>Como <span class="math inline">\(\sqrt[n]{2} = e^{\frac{\ln(2)}{n}}\)</span> y <span class="math inline">\(\frac{\ln(2)}{n}\to 0\)</span>, por la continuidad de la función exponencial, <span class="math inline">\(\lim_{n\to\infty}\sqrt[n]{2} = e^0 = 1\)</span>, y por tanto <span class="math inline">\(\lim_{n\to\infty}5 = \lim_{n\to\infty}5\sqrt[n]{2} = 5\)</span>. Por el <a href="https://aprendeconalf.es/analisis-manual/04-sucesiones.html#thm-compresion-sucesiones-convergentes">teorema de compresión</a>,</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}\sqrt[n]{3^n+5^n} = 5.
+\]</span></p>
+<p>Es decir, en la suma domina el término con la base más grande.</p></li>
+<li><p>Sea <span class="math inline">\(a_n = \frac{(n!)^2}{(2n)!}&gt;0\)</span>. Aplicando el <a href="https://aprendeconalf.es/analisis-manual/04-sucesiones.html#prp-criterio-cociente-sucesiones">criterio del cociente</a>,</p>
+<p><span class="math display">\[\begin{align*}
+\lim_{n\to\infty}\frac{a_{n+1}}{a_n}
+&amp;= \lim_{n\to\infty}\frac{((n+1)!)^2\,(2n)!}{(2n+2)!\,(n!)^2}
+= \lim_{n\to\infty}\frac{(n+1)^2}{(2n+2)(2n+1)} \\
+&amp;= \lim_{n\to\infty}\frac{n+1}{2(2n+1)}
+= \lim_{n\to\infty}\frac{1+\frac{1}{n}}{4+\frac{2}{n}}
+= \frac{1}{4} &lt; 1,
+\end{align*}\]</span></p>
+<p>por lo que</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}\frac{(n!)^2}{(2n)!} = 0.
+\]</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 26.3</strong></span> Dos ciudades vecinas, <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span>, tienen actualmente <span class="math inline">\(200\,000\)</span> y <span class="math inline">\(120\,000\)</span> habitantes respectivamente. Según las previsiones, la población de la ciudad <span class="math inline">\(A\)</span> disminuirá un <span class="math inline">\(2\%\)</span> cada año, mientras que la de la ciudad <span class="math inline">\(B\)</span> aumentará un <span class="math inline">\(3\%\)</span> cada año. Sean <span class="math inline">\(a_n\)</span> y <span class="math inline">\(b_n\)</span> las poblaciones de las ciudades <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> dentro de <span class="math inline">\(n\)</span> años, con <span class="math inline">\(a_0 = 200\,000\)</span> y <span class="math inline">\(b_0 = 120\,000\)</span>.</p>
+<ol type="a">
+<li><p>Demostrar que <span class="math inline">\((a_n)_{n=0}^\infty\)</span> y <span class="math inline">\((b_n)_{n=0}^\infty\)</span> son sucesiones geométricas y dar su término general. Estudiar su monotonía y acotación y calcular sus límites. Interpretar los resultados.</p></li>
+<li><p>¿A partir de qué año la ciudad <span class="math inline">\(B\)</span> tendrá más habitantes que la ciudad <span class="math inline">\(A\)</span>?</p></li>
+<li><p>Una tercera ciudad, <span class="math inline">\(C\)</span>, tiene actualmente <span class="math inline">\(150\,000\)</span> habitantes y su población aumenta en <span class="math inline">\(5000\)</span> habitantes cada año. Dar el término general de la sucesión <span class="math inline">\((c_n)_{n=0}^\infty\)</span> de su población. Calcular <span class="math inline">\(\lim_{n\to\infty}\frac{c_n}{b_n}\)</span> y <span class="math inline">\(\lim_{n\to\infty}\frac{c_n}{a_n}\)</span> e interpretar los resultados. ¿Qué tipo de crecimiento es más rápido a largo plazo?</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Si la población de <span class="math inline">\(A\)</span> disminuye un <span class="math inline">\(2\%\)</span> cada año, la de cada año es el <span class="math inline">\(98\%\)</span> de la del año anterior, es decir, <span class="math inline">\(a_{n+1} = 0.98\,a_n\)</span> <span class="math inline">\(\forall n\geq 0\)</span>. Del mismo modo, <span class="math inline">\(b_{n+1} = 1.03\,b_n\)</span> <span class="math inline">\(\forall n\geq 0\)</span>. Así pues, el cociente entre dos términos consecutivos es constante en ambas sucesiones, por lo que son sucesiones geométricas de razones <span class="math inline">\(0.98\)</span> y <span class="math inline">\(1.03\)</span>, respectivamente, y por inducción</p>
+<p><span class="math display">\[
+a_n = 200\,000\cdot 0.98^n, \qquad b_n = 120\,000\cdot 1.03^n \quad\forall n\geq 0.
+\]</span></p>
+<p>Como todos los términos son positivos, <span class="math inline">\(a_{n+1} = 0.98\,a_n&lt;a_n\)</span>, por lo que <span class="math inline">\((a_n)\)</span> es estrictamente decreciente, y está acotada, ya que <span class="math inline">\(0&lt;a_n\leq a_0 = 200\,000\)</span>. Como <span class="math inline">\(0&lt;0.98&lt;1\)</span>, <span class="math inline">\(\lim_{n\to\infty}0.98^n = 0\)</span> y, por el <a href="https://aprendeconalf.es/analisis-manual/04-sucesiones.html#prp-algebra-limites-sucesiones">álgebra de límites</a>, <span class="math inline">\(\lim_{n\to\infty}a_n = 0\)</span>.</p>
+<p>Por otro lado, <span class="math inline">\(b_{n+1} = 1.03\,b_n&gt;b_n\)</span>, por lo que <span class="math inline">\((b_n)\)</span> es estrictamente creciente. Está acotada inferiormente por <span class="math inline">\(b_0 = 120\,000\)</span>, pero no superiormente, ya que, por la desigualdad de Bernoulli, <span class="math inline">\(1.03^n = (1+0.03)^n\geq 1+0.03n\)</span>, que no está acotada por la propiedad arquimediana. Como es creciente y no acotada, <span class="math inline">\(\lim_{n\to\infty}b_n = +\infty\)</span> (<a href="https://aprendeconalf.es/analisis-manual/04-sucesiones.html#def-sucesiones-propiamente-divergentes">sucesión propiamente divergente</a>).</p>
+<p>Es decir, si las tendencias se mantuviesen indefinidamente, la ciudad <span class="math inline">\(A\)</span> acabaría despoblándose y la población de <span class="math inline">\(B\)</span> crecería sin límite.</p></li>
+<li><p>La ciudad <span class="math inline">\(B\)</span> tiene más habitantes que <span class="math inline">\(A\)</span> cuando</p>
+<p><span class="math display">\[
+120\,000\cdot 1.03^n&gt;200\,000\cdot 0.98^n\Leftrightarrow\left(\frac{1.03}{0.98}\right)^n&gt;\frac{5}{3}\Leftrightarrow n&gt;\frac{\ln(5/3)}{\ln(1.03/0.98)}\approx 10.27,
+\]</span></p>
+<p>es decir, a partir del año <span class="math inline">\(11\)</span>. En efecto, <span class="math inline">\(a_{10}\approx 163\,415&gt;b_{10}\approx 161\,270\)</span>, mientras que <span class="math inline">\(a_{11}\approx 160\,146&lt;b_{11}\approx 166\,108\)</span>.</p></li>
+<li><p>La población de <span class="math inline">\(C\)</span> aumenta una cantidad constante cada año, por lo que es una sucesión aritmética:</p>
+<p><span class="math display">\[
+c_n = 150\,000+5000n \quad\forall n\geq 0.
+\]</span></p>
+<p>Para calcular <span class="math inline">\(\lim_{n\to\infty}\frac{c_n}{b_n}\)</span>, que es una indeterminación del tipo <span class="math inline">\(\frac{\infty}{\infty}\)</span>, aplicamos el <a href="https://aprendeconalf.es/analisis-manual/04-sucesiones.html#prp-criterio-cociente-sucesiones">criterio del cociente</a> a <span class="math inline">\(x_n = \frac{c_n}{b_n}&gt;0\)</span>:</p>
+<p><span class="math display">\[\begin{align*}
+\lim_{n\to\infty}\frac{x_{n+1}}{x_n}
+&amp;= \lim_{n\to\infty}\frac{c_{n+1}}{c_n}\cdot\frac{b_n}{b_{n+1}}
+= \lim_{n\to\infty}\frac{155\,000+5000n}{150\,000+5000n}\cdot\frac{1}{1.03} \\
+&amp;= \lim_{n\to\infty}\frac{31+n}{30+n}\cdot\frac{1}{1.03}
+= \frac{1}{1.03} &lt; 1,
+\end{align*}\]</span></p>
+<p>por lo que <span class="math inline">\(\lim_{n\to\infty}\frac{c_n}{b_n} = 0\)</span>. Por otro lado, <span class="math inline">\(\frac{a_n}{c_n}&gt;0\)</span> y, como <span class="math inline">\(a_n\to 0\)</span> y <span class="math inline">\(c_n\to+\infty\)</span>, <span class="math inline">\(\frac{a_n}{c_n}\to 0\)</span>, por lo que</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}\frac{c_n}{a_n} = +\infty.
+\]</span></p>
+<p>Así pues, aunque <span class="math inline">\(C\)</span> gane inicialmente más habitantes al año que <span class="math inline">\(B\)</span> (<span class="math inline">\(5000\)</span> frente a <span class="math inline">\(3600\)</span>), a largo plazo la población de <span class="math inline">\(B\)</span> es incomparablemente mayor que la de <span class="math inline">\(C\)</span>: el crecimiento geométrico (exponencial), por pequeño que sea el porcentaje, termina superando a cualquier crecimiento aritmético (lineal). Y la población de <span class="math inline">\(C\)</span> es incomparablemente mayor que la de <span class="math inline">\(A\)</span>, que tiende a desaparecer.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 26.4</strong></span> Demostrar, usando la definición de límite, que <span class="math inline">\(\lim_{x\to 4}\sqrt{x} = 2\)</span>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Para cualquier <span class="math inline">\(x\geq 0\)</span>,</p>
+<p><span class="math display">\[
+|\sqrt{x}-2| = \frac{|\sqrt{x}-2|(\sqrt{x}+2)}{\sqrt{x}+2} = \frac{|x-4|}{\sqrt{x}+2}\leq\frac{|x-4|}{2}.
+\]</span></p>
+<p>Así pues, dado <span class="math inline">\(\varepsilon&gt;0\)</span>, tomando <span class="math inline">\(\delta = \min\{4, 2\varepsilon\}\)</span>, si <span class="math inline">\(0&lt;|x-4|&lt;\delta\)</span>, entonces <span class="math inline">\(x&gt;0\)</span> (por lo que <span class="math inline">\(\sqrt{x}\)</span> está definida) y</p>
+<p><span class="math display">\[
+|\sqrt{x}-2|\leq\frac{|x-4|}{2}&lt;\frac{2\varepsilon}{2} = \varepsilon,
+\]</span></p>
+<p>por lo que, por la <a href="https://aprendeconalf.es/analisis-manual/06-limites.html#def-limite-funcion">definición de límite</a>, <span class="math inline">\(\lim_{x\to 4}\sqrt{x} = 2\)</span>.</p>
+</div>
+</div>
+</div>
+<div id="exr-5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 26.5</strong></span> Calcular los siguientes límites sin usar la regla de L’Hôpital:</p>
+<ol type="a">
+<li><p><span class="math inline">\(\displaystyle\lim_{x\to 0}\frac{\ln(1+3x)\operatorname{sen}(2x)}{1-\cos(x)}\)</span>.</p></li>
+<li><p><span class="math inline">\(\displaystyle\lim_{x\to 0}\cos(x)^{\frac{1}{x^2}}\)</span>.</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Es una indeterminación del tipo <span class="math inline">\(\frac{0}{0}\)</span>. Usando los <a href="https://aprendeconalf.es/analisis-manual/06-limites.html#def-infinitesimos-equivalentes">infinitésimos equivalentes</a> <span class="math inline">\(\ln(1+3x)\sim 3x\)</span>, <span class="math inline">\(\operatorname{sen}(2x)\sim 2x\)</span> y <span class="math inline">\(1-\cos(x)\sim\frac{x^2}{2}\)</span> cuando <span class="math inline">\(x\to 0\)</span>,</p>
+<p><span class="math display">\[
+\lim_{x\to 0}\frac{\ln(1+3x)\operatorname{sen}(2x)}{1-\cos(x)} = \lim_{x\to 0}\frac{3x\cdot 2x}{\frac{x^2}{2}} = 12.
+\]</span></p></li>
+<li><p>Es una indeterminación del tipo <span class="math inline">\(1^\infty\)</span>. Como <span class="math inline">\(\lim_{x\to 0}\frac{\cos(x)-1}{x^2} = \lim_{x\to 0}\frac{-\frac{x^2}{2}}{x^2} = -\frac{1}{2}\)</span>,</p>
+<p><span class="math display">\[
+\lim_{x\to 0}\cos(x)^{\frac{1}{x^2}} = \lim_{x\to 0}\left[(1+(\cos(x)-1))^{\frac{1}{\cos(x)-1}}\right]^{\frac{\cos(x)-1}{x^2}} = e^{-\frac{1}{2}} = \frac{1}{\sqrt{e}}.
+\]</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 26.6</strong></span> Dar un ejemplo de una función <span class="math inline">\(f\)</span>, definida mediante una única expresión (no a trozos), que tenga una asíntota vertical, una asíntota oblicua y, además, alguna discontinuidad que no sea de salto infinito. Justificar, calculando los límites necesarios, que la función propuesta cumple las tres condiciones y clasificar todas sus discontinuidades.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Hay infinitas posibilidades. Una forma de construir un ejemplo es partir de una función con una asíntota vertical y una oblicua, como <span class="math inline">\(2x+1+\frac{1}{x-1} = \frac{x(2x-1)}{x-1}\)</span>, y multiplicar el numerador y el denominador por un mismo factor que se anule en otro punto, por ejemplo <span class="math inline">\(x+2\)</span>, para provocar una discontinuidad evitable. Se obtiene así la función racional</p>
+<p><span class="math display">\[
+f(x) = \frac{x(2x-1)(x+2)}{(x-1)(x+2)} = \frac{2x^3+3x^2-2x}{x^2+x-2},
+\]</span></p>
+<p>con dominio <span class="math inline">\(\mathbb{R}\setminus\{-2,1\}\)</span>. Para cualquier <span class="math inline">\(x\)</span> de su dominio se cumple <span class="math inline">\(f(x) = \frac{x(2x-1)}{x-1} = 2x+1+\frac{1}{x-1}\)</span>.</p>
+<ul>
+<li><p><strong>Asíntota vertical.</strong> <span class="math inline">\(\displaystyle\lim_{x\to 1^+}f(x) = \lim_{x\to 1^+}\left(2x+1+\frac{1}{x-1}\right) = 3+\infty = +\infty\)</span> y <span class="math inline">\(\displaystyle\lim_{x\to 1^-}f(x) = 3-\infty = -\infty\)</span>, por lo que la recta <span class="math inline">\(x=1\)</span> es una <a href="https://aprendeconalf.es/analisis-manual/06-limites.html#def-asintota-vertical">asíntota vertical</a>.</p></li>
+<li><p><strong>Asíntota oblicua.</strong></p>
+<p><span class="math display">\[
+\lim_{x\to\pm\infty}\frac{f(x)}{x} = \lim_{x\to\pm\infty}\left(2+\frac{1}{x}+\frac{1}{x(x-1)}\right) = 2,
+\qquad
+\lim_{x\to\pm\infty}(f(x)-2x) = \lim_{x\to\pm\infty}\left(1+\frac{1}{x-1}\right) = 1.
+\]</span></p>
+<p>Por tanto, la recta <span class="math inline">\(y = 2x+1\)</span> es una <a href="https://aprendeconalf.es/analisis-manual/06-limites.html#def-asintota-oblicua">asíntota oblicua</a> de <span class="math inline">\(f\)</span>, tanto cuando <span class="math inline">\(x\to+\infty\)</span> como cuando <span class="math inline">\(x\to-\infty\)</span>.</p></li>
+<li><p><strong>Discontinuidades.</strong> <span class="math inline">\(f\)</span> es un cociente de polinomios, por lo que es continua en todos los puntos donde no se anula el denominador (<a href="https://aprendeconalf.es/analisis-manual/06-limites.html#prp-algebra-funciones-continuas">álgebra de funciones continuas</a>), es decir, en <span class="math inline">\(\mathbb{R}\setminus\{-2,1\}\)</span>. En <span class="math inline">\(x=-2\)</span> la función no está definida, pero</p>
+<p><span class="math display">\[
+\lim_{x\to -2}f(x) = \lim_{x\to -2}\frac{x(2x-1)}{x-1} = \frac{(-2)(-5)}{-3} = -\frac{10}{3},
+\]</span></p>
+<p>por lo que <span class="math inline">\(f\)</span> tiene una <a href="https://aprendeconalf.es/analisis-manual/06-limites.html#def-discontinuiada-evitable">discontinuidad evitable</a> en <span class="math inline">\(x=-2\)</span>. En <span class="math inline">\(x=1\)</span>, <span class="math inline">\(f\)</span> no está definida y los límites laterales son infinitos, por lo que tiene una <a href="https://aprendeconalf.es/analisis-manual/06-limites.html#def-discontinuidad-1-especie-salto-infinito">discontinuidad de primera especie de salto infinito</a>.</p></li>
+</ul>
+<p>Otra opción, con una discontinuidad de salto finito en lugar de evitable, sería <span class="math inline">\(g(x) = 2x+\frac{1}{x-1}+\frac{|x+2|}{x+2}\)</span>, que tiene la asíntota vertical <span class="math inline">\(x=1\)</span>, un salto finito de <span class="math inline">\(-1\)</span> a <span class="math inline">\(1\)</span> en <span class="math inline">\(x=-2\)</span>, y las asíntotas oblicuas <span class="math inline">\(y=2x+1\)</span> cuando <span class="math inline">\(x\to+\infty\)</span> e <span class="math inline">\(y=2x-1\)</span> cuando <span class="math inline">\(x\to-\infty\)</span>.</p>
+</div>
+</div>
+</div>
+<div id="exr-7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 26.7</strong></span> Un depósito tiene forma de cono invertido, con <span class="math inline">\(2\)</span> m de radio en la boca y <span class="math inline">\(4\)</span> m de altura. Se empieza a llenar de agua a razón de <span class="math inline">\(0.5\)</span> m³/min.</p>
+<ol type="a">
+<li><p>¿A qué velocidad sube el nivel del agua en el instante en que la altura del agua es de <span class="math inline">\(2\)</span> m?</p></li>
+<li><p>¿A qué velocidad aumenta en ese mismo instante el área de la superficie del agua?</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Si <span class="math inline">\(h\)</span> es la altura del agua y <span class="math inline">\(r\)</span> el radio de su superficie, por semejanza de triángulos <span class="math inline">\(\frac{r}{h} = \frac{2}{4}\)</span>, es decir, <span class="math inline">\(r = \frac{h}{2}\)</span>. Así pues, el volumen de agua es</p>
+<p><span class="math display">\[
+V = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi\frac{h^2}{4}h = \frac{\pi}{12}h^3.
+\]</span></p>
+<p>Como la altura depende del tiempo, <span class="math inline">\(h = h(t)\)</span>, el volumen también, <span class="math inline">\(V(t) = \frac{\pi}{12}h(t)^3\)</span>, y aplicando la <a href="https://aprendeconalf.es/analisis-manual/07-derivadas.html#thm-regla-cadena">regla de la cadena</a>,</p>
+<p><span class="math display">\[
+\frac{dV}{dt} = \frac{dV}{dh}\frac{dh}{dt} = \frac{\pi}{4}h(t)^2 h'(t).
+\]</span></p>
+<p>En el instante <span class="math inline">\(t_0\)</span> en que <span class="math inline">\(h(t_0) = 2\)</span> m y <span class="math inline">\(V'(t_0) = 0.5\)</span> m³/min,</p>
+<p><span class="math display">\[
+0.5 = \frac{\pi}{4}2^2 h'(t_0) = \pi h'(t_0) \Rightarrow h'(t_0) = \frac{1}{2\pi}\approx 0.159 \text{ m/min}.
+\]</span></p></li>
+<li><p>El área de la superficie del agua es <span class="math inline">\(A = \pi r^2 = \frac{\pi}{4}h^2\)</span>, y aplicando de nuevo la regla de la cadena,</p>
+<p><span class="math display">\[
+A'(t_0) = \frac{dA}{dh}\frac{dh}{dt} = \frac{\pi}{2}h(t_0)h'(t_0) = \frac{\pi}{2}\cdot 2\cdot\frac{1}{2\pi} = \frac{1}{2} \text{ m²/min}.
+\]</span></p>
+<p>Obsérvese que, aunque el caudal es constante, el nivel sube cada vez más despacio, ya que <span class="math inline">\(h'(t) = \frac{4V'(t)}{\pi h(t)^2}\)</span> disminuye al aumentar <span class="math inline">\(h\)</span>: cuanto más arriba, más ancho es el cono.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 26.8</strong></span> Se considera la curva de ecuación</p>
+<p><span class="math display">\[
+x^3+y^3 = 6xy.
+\]</span></p>
+<ol type="a">
+<li><p>Comprobar que el punto <span class="math inline">\((3,3)\)</span> pertenece a la curva y calcular las ecuaciones de las rectas tangente y normal a la curva en ese punto.</p></li>
+<li><p>Calcular los extremos relativos de <span class="math inline">\(y\)</span> como función implícita de <span class="math inline">\(x\)</span>.</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p><span class="math inline">\(3^3+3^3 = 54 = 6\cdot 3\cdot 3\)</span>, por lo que <span class="math inline">\((3,3)\)</span> está en la curva. Considerando <span class="math inline">\(y\)</span> como función de <span class="math inline">\(x\)</span> y derivando implícitamente,</p>
+<p><span class="math display">\[
+3x^2+3y^2y' = 6y+6xy' \Leftrightarrow y'(3y^2-6x) = 6y-3x^2 \Leftrightarrow y' = \frac{2y-x^2}{y^2-2x},
+\]</span></p>
+<p>siempre que <span class="math inline">\(y^2-2x\neq 0\)</span>. En el punto <span class="math inline">\((3,3)\)</span>,</p>
+<p><span class="math display">\[
+\frac{dy}{dx}(3,3) = \frac{6-9}{9-6} = -1.
+\]</span></p>
+<p>Así pues, la recta tangente es <span class="math inline">\(y = 3-(x-3)\)</span>, es decir, <span class="math inline">\(y = -x+6\)</span>, y la recta normal es <span class="math inline">\(y = 3+(x-3)\)</span>, es decir, <span class="math inline">\(y = x\)</span>.</p></li>
+<li><p>Los extremos relativos de <span class="math inline">\(y\)</span> se alcanzan en puntos donde <span class="math inline">\(y' = 0\)</span>, es decir, donde <span class="math inline">\(2y-x^2 = 0\)</span> (con <span class="math inline">\(y^2-2x\neq 0\)</span>). Sustituyendo <span class="math inline">\(y = \frac{x^2}{2}\)</span> en la ecuación de la curva,</p>
+<p><span class="math display">\[
+x^3+\frac{x^6}{8} = 6x\frac{x^2}{2} = 3x^3 \Leftrightarrow \frac{x^6}{8} = 2x^3 \Leftrightarrow x^3(x^3-16) = 0.
+\]</span></p>
+<p>La solución <span class="math inline">\(x=0\)</span> da el origen, <span class="math inline">\((0,0)\)</span>, donde además <span class="math inline">\(y^2-2x = 0\)</span> y la fórmula de <span class="math inline">\(y'\)</span> no se puede aplicar: la curva se corta a sí misma en el origen, y alrededor de él <span class="math inline">\(y\)</span> no está definida como una única función de <span class="math inline">\(x\)</span>. La otra solución es <span class="math inline">\(x_0 = \sqrt[3]{16} = 2^{4/3}\approx 2.52\)</span>, con <span class="math inline">\(y_0 = \frac{x_0^2}{2} = 2^{5/3} = \sqrt[3]{32}\approx 3.17\)</span>. En este punto <span class="math inline">\(y_0^2-2x_0 = 2^{10/3}-2^{7/3} = 2^{7/3}\neq 0\)</span>, por lo que es el único punto crítico.</p>
+<p>Para clasificarlo, derivamos implícitamente la igualdad <span class="math inline">\(y'(y^2-2x) = 2y-x^2\)</span>:</p>
+<p><span class="math display">\[
+y''(y^2-2x)+y'(2yy'-2) = 2y'-2x.
+\]</span></p>
+<p>En el punto <span class="math inline">\(\left(2^{4/3},2^{5/3}\right)\)</span> se tiene <span class="math inline">\(y' = 0\)</span>, por lo que</p>
+<p><span class="math display">\[
+y''\left(2^{10/3}-2^{7/3}\right) = -2\cdot 2^{4/3} \Rightarrow y''\cdot 2^{7/3} = -2^{7/3} \Rightarrow \frac{d^2y}{dx^2}\left(2^{4/3},2^{5/3}\right) = -1&lt;0.
+\]</span></p>
+<p>Como <span class="math inline">\(y''\)</span> es continua cerca del punto y negativa en él, <span class="math inline">\(y'\)</span> es decreciente en un entorno de <span class="math inline">\(x_0\)</span> y, como <span class="math inline">\(y'(x_0)=0\)</span>, se tiene <span class="math inline">\(y'&gt;0\)</span> a la izquierda de <span class="math inline">\(x_0\)</span> e <span class="math inline">\(y'&lt;0\)</span> a la derecha. Por el <a href="https://aprendeconalf.es/analisis-manual/07-derivadas.html#thm-extremos-relativos">criterio de la primera derivada</a>, <span class="math inline">\(y\)</span> tiene un máximo relativo en <span class="math inline">\(x = \sqrt[3]{16}\)</span>, con valor <span class="math inline">\(y = \sqrt[3]{32}\)</span>. Es el punto más alto del lazo de la curva (el folium de Descartes), y no hay más extremos relativos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/examen-2026-12-22/folium-descartes.svg" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Curva <span class="math inline">\(x^3+y^3=6xy\)</span> (folium de Descartes) con el máximo relativo de <span class="math inline">\(y\)</span> en <span class="math inline">\(\left(\sqrt[3]{16},\sqrt[3]{32}\right)\)</span>.</figcaption>
+</figure>
+</div></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="exr-9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Ejercicio 26.9</strong></span> La concentración de un fármaco en sangre, en mg/l, <span class="math inline">\(t\)</span> horas después de su administración, viene dada por la función</p>
+<p><span class="math display">\[
+C(t) = 4te^{-t}.
+\]</span></p>
+<ol type="a">
+<li><p>Calcular el polinomio de Taylor de grado 2 de <span class="math inline">\(C\)</span> en <span class="math inline">\(t=3\)</span> y usarlo para aproximar la concentración del fármaco a las <span class="math inline">\(5\)</span> horas.</p></li>
+<li><p>Sabiendo que el resto de Taylor en la forma de Lagrange es</p>
+<p><span class="math display">\[
+R^n_{f,a}(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}
+\]</span></p>
+<p>para algún <span class="math inline">\(c\)</span> entre <span class="math inline">\(a\)</span> y <span class="math inline">\(x\)</span>, calcular el máximo de <span class="math inline">\(|C'''(t)|\)</span> en el intervalo <span class="math inline">\([3,5]\)</span> y usarlo para dar una cota del error cometido en la aproximación del apartado anterior. Comparar la cota con el error real.</p></li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Calculamos las derivadas de <span class="math inline">\(C\)</span>:</p>
+<p><span class="math display">\[
+\begin{array}{lll}
+C(t) = 4te^{-t} &amp; \quad &amp; C(3) = 12e^{-3}\\
+C'(t) = 4(1-t)e^{-t} &amp; \quad &amp; C'(3) = -8e^{-3}\\
+C''(t) = 4(t-2)e^{-t} &amp; \quad &amp; C''(3) = 4e^{-3}\\
+C'''(t) = 4(3-t)e^{-t}. &amp; \quad &amp;
+\end{array}
+\]</span></p>
+<p>Así pues, el <a href="https://aprendeconalf.es/analisis-manual/07-derivadas.html#def-polinomio-taylor">polinomio de Taylor</a> de grado 2 de <span class="math inline">\(C\)</span> en <span class="math inline">\(t=3\)</span> es</p>
+<p><span class="math display">\[
+P^2_{C,3}(t) = C(3)+C'(3)(t-3)+\frac{C''(3)}{2}(t-3)^2 = e^{-3}\left(12-8(t-3)+2(t-3)^2\right),
+\]</span></p>
+<p>y la aproximación de la concentración a las <span class="math inline">\(5\)</span> horas es</p>
+<p><span class="math display">\[
+C(5) \approx P^2_{C,3}(5) = e^{-3}(12-16+8) = 4e^{-3}\approx 0.1991 \text{ mg/l}.
+\]</span></p></li>
+<li><p>Por la <a href="https://aprendeconalf.es/analisis-manual/07-derivadas.html#thm-forma-Lagrange-resto">forma de Lagrange del resto de Taylor</a>, existe <span class="math inline">\(c\in(3,5)\)</span> tal que</p>
+<p><span class="math display">\[
+R^2_{C,3}(5) = \frac{C'''(c)}{3!}(5-3)^3 = \frac{8}{6}C'''(c),
+\]</span></p>
+<p>por lo que <span class="math inline">\(|R^2_{C,3}(5)|\leq\frac{4}{3}M\)</span>, siendo <span class="math inline">\(M\)</span> el máximo de <span class="math inline">\(|C'''|\)</span> en <span class="math inline">\([3,5]\)</span>.</p>
+<p>Para calcular <span class="math inline">\(M\)</span>, estudiamos la función <span class="math inline">\(g(t) = C'''(t) = 4(3-t)e^{-t}\)</span> en <span class="math inline">\([3,5]\)</span>. Es continua en un intervalo cerrado y acotado, por lo que alcanza su máximo y su mínimo (<a href="https://aprendeconalf.es/analisis-manual/06-limites.html#thm-weierstrass">teorema de Weierstrass</a>), y estos se alcanzan en los extremos del intervalo o en puntos críticos. Como</p>
+<p><span class="math display">\[
+g'(t) = C^{(4)}(t) = 4(t-4)e^{-t} = 0 \Leftrightarrow t = 4,
+\]</span></p>
+<p>con <span class="math inline">\(g'(t)&lt;0\)</span> en <span class="math inline">\((3,4)\)</span> y <span class="math inline">\(g'(t)&gt;0\)</span> en <span class="math inline">\((4,5)\)</span>, <span class="math inline">\(g\)</span> es decreciente en <span class="math inline">\([3,4]\)</span> y creciente en <span class="math inline">\([4,5]\)</span>. Comparando los valores</p>
+<p><span class="math display">\[
+g(3) = 0, \qquad g(4) = -4e^{-4}\approx -0.0733, \qquad g(5) = -8e^{-5}\approx -0.0539,
+\]</span></p>
+<p>el valor máximo de <span class="math inline">\(g\)</span> es <span class="math inline">\(0\)</span> y el mínimo es <span class="math inline">\(-4e^{-4}\)</span>, por lo que</p>
+<p><span class="math display">\[
+M = \max_{t\in[3,5]}|C'''(t)| = 4e^{-4}\approx 0.0733,
+\]</span></p>
+<p>que se alcanza en un punto interior del intervalo, <span class="math inline">\(t=4\)</span>. Así pues, una cota del error es</p>
+<p><span class="math display">\[
+|R^2_{C,3}(5)| \leq \frac{4}{3}\cdot 4e^{-4} = \frac{16}{3}e^{-4} \approx 0.0977 \text{ mg/l}.
+\]</span></p>
+<p>El valor real es <span class="math inline">\(C(5) = 20e^{-5}\approx 0.1348\)</span> mg/l, por lo que el error real es <span class="math inline">\(|0.1348-0.1991|\approx 0.0644\)</span> mg/l, que efectivamente es menor que la cota. Es un error grande en comparación con el valor de la concentración, ya que <span class="math inline">\(5\)</span> está lejos de <span class="math inline">\(3\)</span>: el polinomio de grado 2 es una parábola que acaba creciendo, mientras que la concentración sigue disminuyendo.</p></li>
+</ol>
+</div>
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-page-right">
+  <div class="nav-page nav-page-previous">
+      <a href="./examen-2026-12-17.html" class="pagination-link" aria-label="2026-12-17 <br>Examen de Análisis III">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">2026-12-17 <br>Examen de Análisis III</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

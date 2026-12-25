@@ -108,7 +108,7 @@ Para determinar las asíntotas verticales primero debemos estudiar el dominio de
 = -\infty.
 \end{align*}
 
-Como ambos límites no existen, no hay asíntota vertical en $x=0$.
+Como ambos límites no existen, hay asíntota vertical en $x=0$.
 
 **Asíntotas horizontales**
 

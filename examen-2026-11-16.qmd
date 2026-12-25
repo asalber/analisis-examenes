@@ -154,6 +154,7 @@ a.  De las relaciones
     Si un tratamiento reduce una población inicial de 5000 insectos a la mitad, la nueva población inicial es $a=2.5\in(2,3)$, de modo que la plaga se controla: la población decrece semana a semana y tiende a estabilizarse en 2000 insectos. Sin el tratamiento, con $a=5>3$, la plaga se descontrolaría.
 :::
 
+
 :::{#exr-3}
 Cuando un fármaco se administra por vía oral, primero se absorbe desde el estómago hacia la sangre y después se elimina. Para un determinado fármaco, la concentración en sangre (en mg/L) a las $t$ horas de tomar una dosis viene dada por el modelo
 

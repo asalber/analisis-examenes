@@ -409,7 +409,7 @@ $$
 i''(p) =  \frac{-\beta}{p} < 0 \quad \forall p > 0.
 $$
 
-Como la segunda derivada es negativa en todo el dominio, el punto crítico es un máximo, ya que la función es continua y cóncava hacia abajo en todo el dominio. Por tanto, el precio que debe fijarse para obtener los máximos ingresos es $p = \frac{\alpha}{\beta} - 1$. Este precio pertenece al dominio de la función siempre que $\alpha\geq \beta$, ya que entonces, $0 < \frac{\alpha}{\beta} - 1 < e^{\frac{\alpha}{\beta}}$ para todo $\alpha\geq \beta \geq 0$.
+Como la segunda derivada es negativa en todo el dominio, el punto crítico es un máximo, ya que la función es continua y cóncava hacia abajo en todo el dominio. Por tanto, el precio que debe fijarse para obtener los máximos ingresos es $p = e^{\frac{\alpha}{\beta} - 1}$. Este precio pertenece al dominio de la función siempre que $\alpha\geq \beta$, ya que entonces, $0 < \frac{\alpha}{\beta} - 1 < e^{\frac{\alpha}{\beta}}$ para todo $\alpha\geq \beta \geq 0$.
 
 Para el caso particular con $\alpha = \beta = 1$, y fijando el precio a 2 €, tenemos que la demanda es $d(2) = 1 - \ln(2) \approx 0.3069$, y los ingresos son $i(2) = 2 \cdot (1 - \ln(2)) \approx 0.6137$. Para dar una aproximación lineal de la variación de los ingresos para una variación de 10 céntimos en el precio, usamos el diferencial de la función de ingresos.
 

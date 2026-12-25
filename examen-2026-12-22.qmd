@@ -1,0 +1,410 @@
+---
+title: 2026-12-22 <br>Examen de Análisis I
+lang: es
+date: 2026-12-22
+---
+
+:::{#exr-1}
+En una campaña de vacunación se utilizan dos vacunas. La primera debe conservarse a una temperatura de entre $2$ ºC y $8$ ºC, ambos incluidos, y la segunda tiene que estar a una temperatura inferior a $6$ ºC, pero no se puede congelar. El frigorífico en el que se guardan tiene un termómetro digital cuyo error de medida es siempre menor que $0.3$ ºC y que muestra las lecturas con un decimal.
+
+Sea $A$ el conjunto de temperaturas aceptables para la primera vacuna y $B$ el de la segunda.
+
+a.  Calcular $A\cap B$ e interpretarlo. Calcular $\operatorname{Int}(A\cap B)$, $\operatorname{Ext}(A\cap B)$ y $\operatorname{Fr}(A\cap B)$ y comprobar que forman una partición de $\mathbb{R}$. ¿Es $A\cap B$ abierto o cerrado? ¿Tiene máximo y mínimo? ¿Se puede aplicar el teorema de existencia del máximo y el mínimo?
+
+a.  Durante una revisión, el termómetro marca las temperaturas $5.8$ ºC, $2.4$ ºC y $1.6$ ºC. Para cada una, determinar si es un punto interior, exterior o frontera de $A\cap B$. Después, decidir si se puede asegurar que las dos vacunas están en buen estado, si se puede asegurar que no lo están o si no se puede asegurar nada, teniendo en cuenta el error de medida del termómetro. Justificar la respuesta con entornos de radio $\varepsilon = 0.3$.
+
+a.  Si se cambiase el termómetro por otro que pudiese mostrar cualquier número finito de decimales, el conjunto de posibles lecturas dentro de $A$ sería $D = \{x\in A : x \text{ tiene un número finito de decimales}\}$. ¿Es $D$ numerable? Calcular $\operatorname{Int}(D)$, $\operatorname{Adh}(D)$ y $\operatorname{Fr}(D)$, y compararlos con los de $A$. ¿Es $D$ cerrado? ¿Tiene puntos aislados?
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  El conjunto de temperaturas aceptables para la primera vacuna es $A = [2,8]$, y el de la segunda, que tiene que estar por debajo de $6$ ºC pero por encima de $0$ ºC para no congelarse, es $B = (0,6)$. Por tanto,
+
+    $$
+    A\cap B = [2,6),
+    $$
+
+    que es el conjunto de temperaturas aceptables para las dos vacunas, es decir, el rango en el que hay que mantener el frigorífico.
+
+    Se tiene $\operatorname{Int}([2,6)) = (2,6)$, ya que todo punto de $(2,6)$ tiene un entorno contenido en $(2,6)$, mientras que cualquier entorno de $2$ contiene puntos menores que $2$. Además, $\operatorname{Ext}([2,6)) = (-\infty,2)\cup(6,\infty)$ y $\operatorname{Fr}([2,6)) = \{2,6\}$, ya que cualquier entorno de $2$ o de $6$ contiene puntos de $[2,6)$ y puntos que no están en $[2,6)$. Estos tres conjuntos son disjuntos dos a dos y
+
+    $$
+    (2,6)\cup\left((-\infty,2)\cup(6,\infty)\right)\cup\{2,6\} = \mathbb{R},
+    $$
+
+    por lo que forman una partición de $\mathbb{R}$.
+
+    $A\cap B = [2,6)$ no es abierto, ya que $2\in A\cap B$ no es un punto interior, ni cerrado, ya que $6$ es un punto de acumulación que no pertenece al conjunto (un conjunto es cerrado si y solo si [contiene a todos sus puntos de acumulación](https://aprendeconalf.es/analisis-manual/03-topologia-reales.html#thm-conjunto-cerrado-puntos-acumulacion)). Tiene mínimo, $\min(A\cap B) = 2$, pero no tiene máximo, ya que $\sup(A\cap B) = 6\not\in A\cap B$. El [teorema de existencia del máximo y el mínimo](https://aprendeconalf.es/analisis-manual/03-topologia-reales.html#thm-existencia-maximo-minimo) no se puede aplicar porque, aunque $A\cap B$ está acotado, no es cerrado. En la práctica, esto significa que no existe una "temperatura máxima admisible" para guardar las dos vacunas: cualquier temperatura por debajo de $6$ ºC vale, por cerca que esté de $6$, pero $6$ ºC no.
+
+a.  Como el error del termómetro es menor que $0.3$ ºC, si la lectura es $x$, la temperatura real está en el entorno $(x-0.3,x+0.3)$, y las dos vacunas están en buen estado si la temperatura real está en $A\cap B = [2,6)$.
+
+    - $5.8\in(2,6) = \operatorname{Int}(A\cap B)$, por lo que es un punto interior de $A\cap B$. Sin embargo, $(5.5,6.1)\not\subseteq A\cap B$, ya que la temperatura real podría ser, por ejemplo, $6.05$ ºC, y el entorno corta a $A\cap B$ y a su complementario. No se puede asegurar nada.
+    - $2.4\in(2,6) = \operatorname{Int}(A\cap B)$, y además $(2.1,2.7)\subseteq A\cap B$, por lo que se puede asegurar que las dos vacunas están en buen estado.
+    - $1.6\in\operatorname{Ext}(A\cap B)$, y $(1.3,1.9)\cap(A\cap B) = \emptyset$, por lo que se puede asegurar que las vacunas no están en buen estado (en este caso, la primera).
+
+    Obsérvese que no basta con que la lectura sea un punto interior de $A\cap B$ para asegurar que las vacunas están bien: hace falta que el entorno de radio $0.3$ esté contenido en $A\cap B$, es decir, que la lectura esté en $[2.3, 5.7]$.
+
+a.  $D$ es numerable. Todo número con un número finito de decimales es racional, de modo que $D\subseteq\mathbb{Q}$, y como $\mathbb{Q}$ es numerable, $D$ es finito o numerable. Además, $D$ es infinito, ya que contiene a todos los números $2+\frac{1}{10^n}$, $n\in\mathbb{N}$, por lo que es [numerable](https://aprendeconalf.es/analisis-manual/01-teoria-conjuntos.html#def-conjuntos-numerables).
+
+    - $\operatorname{Int}(D) = \emptyset$, ya que cualquier entorno de un punto de $D$ contiene números irracionales (por la [densidad de los irracionales](https://aprendeconalf.es/analisis-manual/02-numeros-reales.html#thm-densidad-irracionales)), que no tienen un número finito de decimales.
+    - $\operatorname{Adh}(D) = [2,8]$. Como $D\subseteq[2,8]$ y $[2,8]$ es cerrado, $\operatorname{Adh}(D)\subseteq[2,8]$. Por otro lado, si $x\in[2,8]$ y $\varepsilon>0$, tomando $k\in\mathbb{N}$ con $10^{-k}<\varepsilon$ y truncando la expresión decimal de $x$ tras $k$ decimales, se obtiene un número $d$ con un número finito de decimales tal que $2\leq d\leq x$ y $x-d<10^{-k}<\varepsilon$. Así pues, $d\in D\cap(x-\varepsilon,x+\varepsilon)$ y $x\in\operatorname{Adh}(D)$.
+    - $\operatorname{Fr}(D) = \operatorname{Adh}(D)\setminus\operatorname{Int}(D) = [2,8]$.
+
+    Así pues, $D$ y $A$ tienen la misma adherencia, $[2,8]$, pero $A$ tiene interior $(2,8)$ y frontera $\{2,8\}$, mientras que $D$ no tiene puntos interiores y todos los puntos de $[2,8]$ son frontera.
+
+    $D$ no es cerrado, ya que, por ejemplo, $\sqrt{5}\in\operatorname{Adh}(D)\setminus D$, y no tiene puntos aislados, ya que, por el mismo argumento de la truncación, todo punto de $[2,8]$, y en particular todo punto de $D$, es de acumulación de $D$. En la práctica, con suficientes decimales, las lecturas se acercan a cualquier temperatura tanto como se quiera, aunque nunca podrán mostrar exactamente una temperatura irracional.
+:::
+
+:::{#exr-2}
+Calcular los siguientes límites de sucesiones:
+
+a.  $\displaystyle\lim_{n\to\infty}\sqrt[n]{3^n+5^n}$
+
+a.  $\displaystyle\lim_{n\to\infty}\frac{(n!)^2}{(2n)!}$
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  Para cualquier $n\in\mathbb{N}$, como $0<3^n<5^n$,
+
+    $$
+    5^n < 3^n+5^n < 2\cdot 5^n,
+    $$
+
+    y como la función $\sqrt[n]{x}$ es creciente,
+
+    $$
+    5 < \sqrt[n]{3^n+5^n} < \sqrt[n]{2}\cdot 5.
+    $$
+
+    Como $\sqrt[n]{2} = e^{\frac{\ln(2)}{n}}$ y $\frac{\ln(2)}{n}\to 0$, por la continuidad de la función exponencial, $\lim_{n\to\infty}\sqrt[n]{2} = e^0 = 1$, y por tanto $\lim_{n\to\infty}5 = \lim_{n\to\infty}5\sqrt[n]{2} = 5$. Por el [teorema de compresión](https://aprendeconalf.es/analisis-manual/04-sucesiones.html#thm-compresion-sucesiones-convergentes),
+
+    $$
+    \lim_{n\to\infty}\sqrt[n]{3^n+5^n} = 5.
+    $$
+
+    Es decir, en la suma domina el término con la base más grande.
+
+a.  Sea $a_n = \frac{(n!)^2}{(2n)!}>0$. Aplicando el [criterio del cociente](https://aprendeconalf.es/analisis-manual/04-sucesiones.html#prp-criterio-cociente-sucesiones),
+
+    \begin{align*}
+    \lim_{n\to\infty}\frac{a_{n+1}}{a_n} 
+    &= \lim_{n\to\infty}\frac{((n+1)!)^2\,(2n)!}{(2n+2)!\,(n!)^2} 
+    = \lim_{n\to\infty}\frac{(n+1)^2}{(2n+2)(2n+1)} \\
+    &= \lim_{n\to\infty}\frac{n+1}{2(2n+1)} 
+    = \lim_{n\to\infty}\frac{1+\frac{1}{n}}{4+\frac{2}{n}} 
+    = \frac{1}{4} < 1,
+    \end{align*}
+
+    por lo que 
+
+    $$
+    \lim_{n\to\infty}\frac{(n!)^2}{(2n)!} = 0.
+    $$
+:::
+
+:::{#exr-3}
+Dos ciudades vecinas, $A$ y $B$, tienen actualmente $200\,000$ y $120\,000$ habitantes respectivamente. Según las previsiones, la población de la ciudad $A$ disminuirá un $2\%$ cada año, mientras que la de la ciudad $B$ aumentará un $3\%$ cada año. Sean $a_n$ y $b_n$ las poblaciones de las ciudades $A$ y $B$ dentro de $n$ años, con $a_0 = 200\,000$ y $b_0 = 120\,000$.
+
+a.  Demostrar que $(a_n)_{n=0}^\infty$ y $(b_n)_{n=0}^\infty$ son sucesiones geométricas y dar su término general. Estudiar su monotonía y acotación y calcular sus límites. Interpretar los resultados.
+
+a.  ¿A partir de qué año la ciudad $B$ tendrá más habitantes que la ciudad $A$?
+
+a.  Una tercera ciudad, $C$, tiene actualmente $150\,000$ habitantes y su población aumenta en $5000$ habitantes cada año. Dar el término general de la sucesión $(c_n)_{n=0}^\infty$ de su población. Calcular $\lim_{n\to\infty}\frac{c_n}{b_n}$ y $\lim_{n\to\infty}\frac{c_n}{a_n}$ e interpretar los resultados. ¿Qué tipo de crecimiento es más rápido a largo plazo?
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  Si la población de $A$ disminuye un $2\%$ cada año, la de cada año es el $98\%$ de la del año anterior, es decir, $a_{n+1} = 0.98\,a_n$ $\forall n\geq 0$. Del mismo modo, $b_{n+1} = 1.03\,b_n$ $\forall n\geq 0$. Así pues, el cociente entre dos términos consecutivos es constante en ambas sucesiones, por lo que son sucesiones geométricas de razones $0.98$ y $1.03$, respectivamente, y por inducción
+
+    $$
+    a_n = 200\,000\cdot 0.98^n, \qquad b_n = 120\,000\cdot 1.03^n \quad\forall n\geq 0.
+    $$
+
+    Como todos los términos son positivos, $a_{n+1} = 0.98\,a_n<a_n$, por lo que $(a_n)$ es estrictamente decreciente, y está acotada, ya que $0<a_n\leq a_0 = 200\,000$. Como $0<0.98<1$, $\lim_{n\to\infty}0.98^n = 0$ y, por el [álgebra de límites](https://aprendeconalf.es/analisis-manual/04-sucesiones.html#prp-algebra-limites-sucesiones), $\lim_{n\to\infty}a_n = 0$.
+
+    Por otro lado, $b_{n+1} = 1.03\,b_n>b_n$, por lo que $(b_n)$ es estrictamente creciente. Está acotada inferiormente por $b_0 = 120\,000$, pero no superiormente, ya que, por la desigualdad de Bernoulli, $1.03^n = (1+0.03)^n\geq 1+0.03n$, que no está acotada por la propiedad arquimediana. Como es creciente y no acotada, $\lim_{n\to\infty}b_n = +\infty$ ([sucesión propiamente divergente](https://aprendeconalf.es/analisis-manual/04-sucesiones.html#def-sucesiones-propiamente-divergentes)).
+
+    Es decir, si las tendencias se mantuviesen indefinidamente, la ciudad $A$ acabaría despoblándose y la población de $B$ crecería sin límite.
+
+a.  La ciudad $B$ tiene más habitantes que $A$ cuando
+
+    $$
+    120\,000\cdot 1.03^n>200\,000\cdot 0.98^n\Leftrightarrow\left(\frac{1.03}{0.98}\right)^n>\frac{5}{3}\Leftrightarrow n>\frac{\ln(5/3)}{\ln(1.03/0.98)}\approx 10.27,
+    $$
+
+    es decir, a partir del año $11$. En efecto, $a_{10}\approx 163\,415>b_{10}\approx 161\,270$, mientras que $a_{11}\approx 160\,146<b_{11}\approx 166\,108$.
+
+a.  La población de $C$ aumenta una cantidad constante cada año, por lo que es una sucesión aritmética:
+
+    $$
+    c_n = 150\,000+5000n \quad\forall n\geq 0.
+    $$
+
+    Para calcular $\lim_{n\to\infty}\frac{c_n}{b_n}$, que es una indeterminación del tipo $\frac{\infty}{\infty}$, aplicamos el [criterio del cociente](https://aprendeconalf.es/analisis-manual/04-sucesiones.html#prp-criterio-cociente-sucesiones) a $x_n = \frac{c_n}{b_n}>0$:
+
+    \begin{align*}
+    \lim_{n\to\infty}\frac{x_{n+1}}{x_n} 
+    &= \lim_{n\to\infty}\frac{c_{n+1}}{c_n}\cdot\frac{b_n}{b_{n+1}} 
+    = \lim_{n\to\infty}\frac{155\,000+5000n}{150\,000+5000n}\cdot\frac{1}{1.03} \\
+    &= \lim_{n\to\infty}\frac{31+n}{30+n}\cdot\frac{1}{1.03} 
+    = \frac{1}{1.03} < 1,
+    \end{align*}
+
+    por lo que $\lim_{n\to\infty}\frac{c_n}{b_n} = 0$. Por otro lado, $\frac{a_n}{c_n}>0$ y, como $a_n\to 0$ y $c_n\to+\infty$, $\frac{a_n}{c_n}\to 0$, por lo que
+
+    $$
+    \lim_{n\to\infty}\frac{c_n}{a_n} = +\infty.
+    $$
+
+    Así pues, aunque $C$ gane inicialmente más habitantes al año que $B$ ($5000$ frente a $3600$), a largo plazo la población de $B$ es incomparablemente mayor que la de $C$: el crecimiento geométrico (exponencial), por pequeño que sea el porcentaje, termina superando a cualquier crecimiento aritmético (lineal). Y la población de $C$ es incomparablemente mayor que la de $A$, que tiende a desaparecer.
+:::
+
+:::{#exr-4}
+Demostrar, usando la definición de límite, que $\lim_{x\to 4}\sqrt{x} = 2$.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+Para cualquier $x\geq 0$,
+
+$$
+|\sqrt{x}-2| = \frac{|\sqrt{x}-2|(\sqrt{x}+2)}{\sqrt{x}+2} = \frac{|x-4|}{\sqrt{x}+2}\leq\frac{|x-4|}{2}.
+$$
+
+Así pues, dado $\varepsilon>0$, tomando $\delta = \min\{4, 2\varepsilon\}$, si $0<|x-4|<\delta$, entonces $x>0$ (por lo que $\sqrt{x}$ está definida) y
+
+$$
+|\sqrt{x}-2|\leq\frac{|x-4|}{2}<\frac{2\varepsilon}{2} = \varepsilon,
+$$
+
+por lo que, por la [definición de límite](https://aprendeconalf.es/analisis-manual/06-limites.html#def-limite-funcion), $\lim_{x\to 4}\sqrt{x} = 2$.
+:::
+
+:::{#exr-5}
+Calcular los siguientes límites sin usar la regla de L'Hôpital:
+
+a.  $\displaystyle\lim_{x\to 0}\frac{\ln(1+3x)\operatorname{sen}(2x)}{1-\cos(x)}$.
+
+a.  $\displaystyle\lim_{x\to 0}\cos(x)^{\frac{1}{x^2}}$.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  Es una indeterminación del tipo $\frac{0}{0}$. Usando los [infinitésimos equivalentes](https://aprendeconalf.es/analisis-manual/06-limites.html#def-infinitesimos-equivalentes) $\ln(1+3x)\sim 3x$, $\operatorname{sen}(2x)\sim 2x$ y $1-\cos(x)\sim\frac{x^2}{2}$ cuando $x\to 0$,
+
+    $$
+    \lim_{x\to 0}\frac{\ln(1+3x)\operatorname{sen}(2x)}{1-\cos(x)} = \lim_{x\to 0}\frac{3x\cdot 2x}{\frac{x^2}{2}} = 12.
+    $$
+
+a.  Es una indeterminación del tipo $1^\infty$. Como $\lim_{x\to 0}\frac{\cos(x)-1}{x^2} = \lim_{x\to 0}\frac{-\frac{x^2}{2}}{x^2} = -\frac{1}{2}$,
+
+    $$
+    \lim_{x\to 0}\cos(x)^{\frac{1}{x^2}} = \lim_{x\to 0}\left[(1+(\cos(x)-1))^{\frac{1}{\cos(x)-1}}\right]^{\frac{\cos(x)-1}{x^2}} = e^{-\frac{1}{2}} = \frac{1}{\sqrt{e}}.
+    $$
+:::
+
+:::{#exr-6}
+Dar un ejemplo de una función $f$, definida mediante una única expresión (no a trozos), que tenga una asíntota vertical, una asíntota oblicua y, además, alguna discontinuidad que no sea de salto infinito. Justificar, calculando los límites necesarios, que la función propuesta cumple las tres condiciones y clasificar todas sus discontinuidades.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+Hay infinitas posibilidades. Una forma de construir un ejemplo es partir de una función con una asíntota vertical y una oblicua, como $2x+1+\frac{1}{x-1} = \frac{x(2x-1)}{x-1}$, y multiplicar el numerador y el denominador por un mismo factor que se anule en otro punto, por ejemplo $x+2$, para provocar una discontinuidad evitable. Se obtiene así la función racional
+
+$$
+f(x) = \frac{x(2x-1)(x+2)}{(x-1)(x+2)} = \frac{2x^3+3x^2-2x}{x^2+x-2},
+$$
+
+con dominio $\mathbb{R}\setminus\{-2,1\}$. Para cualquier $x$ de su dominio se cumple $f(x) = \frac{x(2x-1)}{x-1} = 2x+1+\frac{1}{x-1}$.
+
+- **Asíntota vertical.** $\displaystyle\lim_{x\to 1^+}f(x) = \lim_{x\to 1^+}\left(2x+1+\frac{1}{x-1}\right) = 3+\infty = +\infty$ y $\displaystyle\lim_{x\to 1^-}f(x) = 3-\infty = -\infty$, por lo que la recta $x=1$ es una [asíntota vertical](https://aprendeconalf.es/analisis-manual/06-limites.html#def-asintota-vertical).
+
+- **Asíntota oblicua.**
+
+  $$
+  \lim_{x\to\pm\infty}\frac{f(x)}{x} = \lim_{x\to\pm\infty}\left(2+\frac{1}{x}+\frac{1}{x(x-1)}\right) = 2,
+  \qquad
+  \lim_{x\to\pm\infty}(f(x)-2x) = \lim_{x\to\pm\infty}\left(1+\frac{1}{x-1}\right) = 1.
+  $$
+
+  Por tanto, la recta $y = 2x+1$ es una [asíntota oblicua](https://aprendeconalf.es/analisis-manual/06-limites.html#def-asintota-oblicua) de $f$, tanto cuando $x\to+\infty$ como cuando $x\to-\infty$.
+
+- **Discontinuidades.** $f$ es un cociente de polinomios, por lo que es continua en todos los puntos donde no se anula el denominador ([álgebra de funciones continuas](https://aprendeconalf.es/analisis-manual/06-limites.html#prp-algebra-funciones-continuas)), es decir, en $\mathbb{R}\setminus\{-2,1\}$. En $x=-2$ la función no está definida, pero
+
+  $$
+  \lim_{x\to -2}f(x) = \lim_{x\to -2}\frac{x(2x-1)}{x-1} = \frac{(-2)(-5)}{-3} = -\frac{10}{3},
+  $$
+
+  por lo que $f$ tiene una [discontinuidad evitable](https://aprendeconalf.es/analisis-manual/06-limites.html#def-discontinuiada-evitable) en $x=-2$. En $x=1$, $f$ no está definida y los límites laterales son infinitos, por lo que tiene una [discontinuidad de primera especie de salto infinito](https://aprendeconalf.es/analisis-manual/06-limites.html#def-discontinuidad-1-especie-salto-infinito).
+
+Otra opción, con una discontinuidad de salto finito en lugar de evitable, sería $g(x) = 2x+\frac{1}{x-1}+\frac{|x+2|}{x+2}$, que tiene la asíntota vertical $x=1$, un salto finito de $-1$ a $1$ en $x=-2$, y las asíntotas oblicuas $y=2x+1$ cuando $x\to+\infty$ e $y=2x-1$ cuando $x\to-\infty$.
+:::
+
+:::{#exr-7}
+Un depósito tiene forma de cono invertido, con $2$ m de radio en la boca y $4$ m de altura. Se empieza a llenar de agua a razón de $0.5$ m³/min.
+
+a.  ¿A qué velocidad sube el nivel del agua en el instante en que la altura del agua es de $2$ m?
+
+a.  ¿A qué velocidad aumenta en ese mismo instante el área de la superficie del agua?
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  Si $h$ es la altura del agua y $r$ el radio de su superficie, por semejanza de triángulos $\frac{r}{h} = \frac{2}{4}$, es decir, $r = \frac{h}{2}$. Así pues, el volumen de agua es
+
+    $$
+    V = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi\frac{h^2}{4}h = \frac{\pi}{12}h^3.
+    $$
+
+    Como la altura depende del tiempo, $h = h(t)$, el volumen también, $V(t) = \frac{\pi}{12}h(t)^3$, y aplicando la [regla de la cadena](https://aprendeconalf.es/analisis-manual/07-derivadas.html#thm-regla-cadena),
+
+    $$
+    \frac{dV}{dt} = \frac{dV}{dh}\frac{dh}{dt} = \frac{\pi}{4}h(t)^2 h'(t).
+    $$
+
+    En el instante $t_0$ en que $h(t_0) = 2$ m y $V'(t_0) = 0.5$ m³/min,
+
+    $$
+    0.5 = \frac{\pi}{4}2^2 h'(t_0) = \pi h'(t_0) \Rightarrow h'(t_0) = \frac{1}{2\pi}\approx 0.159 \text{ m/min}.
+    $$
+
+a.  El área de la superficie del agua es $A = \pi r^2 = \frac{\pi}{4}h^2$, y aplicando de nuevo la regla de la cadena,
+
+    $$
+    A'(t_0) = \frac{dA}{dh}\frac{dh}{dt} = \frac{\pi}{2}h(t_0)h'(t_0) = \frac{\pi}{2}\cdot 2\cdot\frac{1}{2\pi} = \frac{1}{2} \text{ m²/min}.
+    $$
+
+    Obsérvese que, aunque el caudal es constante, el nivel sube cada vez más despacio, ya que $h'(t) = \frac{4V'(t)}{\pi h(t)^2}$ disminuye al aumentar $h$: cuanto más arriba, más ancho es el cono.
+:::
+
+:::{#exr-8}
+Se considera la curva de ecuación
+
+$$
+x^3+y^3 = 6xy.
+$$
+
+a.  Comprobar que el punto $(3,3)$ pertenece a la curva y calcular las ecuaciones de las rectas tangente y normal a la curva en ese punto.
+
+a.  Calcular los extremos relativos de $y$ como función implícita de $x$.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  $3^3+3^3 = 54 = 6\cdot 3\cdot 3$, por lo que $(3,3)$ está en la curva. Considerando $y$ como función de $x$ y derivando implícitamente,
+
+    $$
+    3x^2+3y^2y' = 6y+6xy' \Leftrightarrow y'(3y^2-6x) = 6y-3x^2 \Leftrightarrow y' = \frac{2y-x^2}{y^2-2x},
+    $$
+
+    siempre que $y^2-2x\neq 0$. En el punto $(3,3)$,
+
+    $$
+    \frac{dy}{dx}(3,3) = \frac{6-9}{9-6} = -1.
+    $$
+
+    Así pues, la recta tangente es $y = 3-(x-3)$, es decir, $y = -x+6$, y la recta normal es $y = 3+(x-3)$, es decir, $y = x$.
+
+a.  Los extremos relativos de $y$ se alcanzan en puntos donde $y' = 0$, es decir, donde $2y-x^2 = 0$ (con $y^2-2x\neq 0$). Sustituyendo $y = \frac{x^2}{2}$ en la ecuación de la curva,
+
+    $$
+    x^3+\frac{x^6}{8} = 6x\frac{x^2}{2} = 3x^3 \Leftrightarrow \frac{x^6}{8} = 2x^3 \Leftrightarrow x^3(x^3-16) = 0.
+    $$
+
+    La solución $x=0$ da el origen, $(0,0)$, donde además $y^2-2x = 0$ y la fórmula de $y'$ no se puede aplicar: la curva se corta a sí misma en el origen, y alrededor de él $y$ no está definida como una única función de $x$. La otra solución es $x_0 = \sqrt[3]{16} = 2^{4/3}\approx 2.52$, con $y_0 = \frac{x_0^2}{2} = 2^{5/3} = \sqrt[3]{32}\approx 3.17$. En este punto $y_0^2-2x_0 = 2^{10/3}-2^{7/3} = 2^{7/3}\neq 0$, por lo que es el único punto crítico.
+
+    Para clasificarlo, derivamos implícitamente la igualdad $y'(y^2-2x) = 2y-x^2$:
+
+    $$
+    y''(y^2-2x)+y'(2yy'-2) = 2y'-2x.
+    $$
+
+    En el punto $\left(2^{4/3},2^{5/3}\right)$ se tiene $y' = 0$, por lo que
+
+    $$
+    y''\left(2^{10/3}-2^{7/3}\right) = -2\cdot 2^{4/3} \Rightarrow y''\cdot 2^{7/3} = -2^{7/3} \Rightarrow \frac{d^2y}{dx^2}\left(2^{4/3},2^{5/3}\right) = -1<0.
+    $$
+
+    Como $y''$ es continua cerca del punto y negativa en él, $y'$ es decreciente en un entorno de $x_0$ y, como $y'(x_0)=0$, se tiene $y'>0$ a la izquierda de $x_0$ e $y'<0$ a la derecha. Por el [criterio de la primera derivada](https://aprendeconalf.es/analisis-manual/07-derivadas.html#thm-extremos-relativos), $y$ tiene un máximo relativo en $x = \sqrt[3]{16}$, con valor $y = \sqrt[3]{32}$. Es el punto más alto del lazo de la curva (el folium de Descartes), y no hay más extremos relativos.
+
+    ![Curva $x^3+y^3=6xy$ (folium de Descartes) con el máximo relativo de $y$ en $\left(\sqrt[3]{16},\sqrt[3]{32}\right)$.](img/examen-2026-12-22/folium-descartes){width=60%}
+:::
+
+:::{#exr-9}
+La concentración de un fármaco en sangre, en mg/l, $t$ horas después de su administración, viene dada por la función
+
+$$
+C(t) = 4te^{-t}.
+$$
+
+a.  Calcular el polinomio de Taylor de grado 2 de $C$ en $t=3$ y usarlo para aproximar la concentración del fármaco a las $5$ horas.
+
+a.  Sabiendo que el resto de Taylor en la forma de Lagrange es
+
+    $$
+    R^n_{f,a}(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}
+    $$
+
+    para algún $c$ entre $a$ y $x$, calcular el máximo de $|C'''(t)|$ en el intervalo $[3,5]$ y usarlo para dar una cota del error cometido en la aproximación del apartado anterior. Comparar la cota con el error real.
+:::
+
+:::{.callout-tip collapse="true"}
+## Solución
+a.  Calculamos las derivadas de $C$:
+
+    $$
+    \begin{array}{lll}
+    C(t) = 4te^{-t} & \quad & C(3) = 12e^{-3}\\
+    C'(t) = 4(1-t)e^{-t} & \quad & C'(3) = -8e^{-3}\\
+    C''(t) = 4(t-2)e^{-t} & \quad & C''(3) = 4e^{-3}\\
+    C'''(t) = 4(3-t)e^{-t}. & \quad &
+    \end{array}
+    $$
+
+    Así pues, el [polinomio de Taylor](https://aprendeconalf.es/analisis-manual/07-derivadas.html#def-polinomio-taylor) de grado 2 de $C$ en $t=3$ es
+
+    $$
+    P^2_{C,3}(t) = C(3)+C'(3)(t-3)+\frac{C''(3)}{2}(t-3)^2 = e^{-3}\left(12-8(t-3)+2(t-3)^2\right),
+    $$
+
+    y la aproximación de la concentración a las $5$ horas es
+
+    $$
+    C(5) \approx P^2_{C,3}(5) = e^{-3}(12-16+8) = 4e^{-3}\approx 0.1991 \text{ mg/l}.
+    $$
+
+a.  Por la [forma de Lagrange del resto de Taylor](https://aprendeconalf.es/analisis-manual/07-derivadas.html#thm-forma-Lagrange-resto), existe $c\in(3,5)$ tal que
+
+    $$
+    R^2_{C,3}(5) = \frac{C'''(c)}{3!}(5-3)^3 = \frac{8}{6}C'''(c),
+    $$
+
+    por lo que $|R^2_{C,3}(5)|\leq\frac{4}{3}M$, siendo $M$ el máximo de $|C'''|$ en $[3,5]$.
+
+    Para calcular $M$, estudiamos la función $g(t) = C'''(t) = 4(3-t)e^{-t}$ en $[3,5]$. Es continua en un intervalo cerrado y acotado, por lo que alcanza su máximo y su mínimo ([teorema de Weierstrass](https://aprendeconalf.es/analisis-manual/06-limites.html#thm-weierstrass)), y estos se alcanzan en los extremos del intervalo o en puntos críticos. Como
+
+    $$
+    g'(t) = C^{(4)}(t) = 4(t-4)e^{-t} = 0 \Leftrightarrow t = 4,
+    $$
+
+    con $g'(t)<0$ en $(3,4)$ y $g'(t)>0$ en $(4,5)$, $g$ es decreciente en $[3,4]$ y creciente en $[4,5]$. Comparando los valores
+
+    $$
+    g(3) = 0, \qquad g(4) = -4e^{-4}\approx -0.0733, \qquad g(5) = -8e^{-5}\approx -0.0539,
+    $$
+
+    el valor máximo de $g$ es $0$ y el mínimo es $-4e^{-4}$, por lo que
+
+    $$
+    M = \max_{t\in[3,5]}|C'''(t)| = 4e^{-4}\approx 0.0733,
+    $$
+
+    que se alcanza en un punto interior del intervalo, $t=4$. Así pues, una cota del error es
+
+    $$
+    |R^2_{C,3}(5)| \leq \frac{4}{3}\cdot 4e^{-4} = \frac{16}{3}e^{-4} \approx 0.0977 \text{ mg/l}.
+    $$
+
+    El valor real es $C(5) = 20e^{-5}\approx 0.1348$ mg/l, por lo que el error real es $|0.1348-0.1991|\approx 0.0644$ mg/l, que efectivamente es menor que la cota. Es un error grande en comparación con el valor de la concentración, ya que $5$ está lejos de $3$: el polinomio de grado 2 es una parábola que acaba creciendo, mientras que la concentración sigue disminuyendo.
+:::

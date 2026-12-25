@@ -18,7 +18,7 @@ $$
 
 Veamos primero que la sucesión está acotada inferiormente por $0$ por inducción. $x_1=2>0$, y suponiendo $x_n>0$ se tiene que $x_{n+1} = \frac{1+x_n}{2+x_n} >0$ $\forall n\in\mathbb{N}$. 
 
-Veamos ahora que la sucesión es decreciente también por inducción. $x_1 = 2 < x_2 = 1-(2+2)^{-1} = 3/4$. Supongamos ahora que $x_{n-1}>x_n$, entonces 
+Veamos ahora que la sucesión es decreciente también por inducción. $x_1 = 2 > x_2 = 1-(2+2)^{-1} = 3/4$. Supongamos ahora que $x_{n-1}>x_n$, entonces 
 
 $$
 \begin{gathered}
@@ -45,7 +45,7 @@ Como hemos visto que la sucesión está acotada inferiormente por $0$, podemos d
 :::
 
 :::{#exr-2}
-En el siglo III A.C usó el método por agotamiento para calcular el área encerrada por una circunferencia. La idea consiste en inscribir la circunferencia en polígonos regulares con un número de lados cada vez mayor.
+En el siglo III a.C. Arquímedes usó el método por agotamiento para calcular el área encerrada por una circunferencia. La idea consiste en inscribir la circunferencia en polígonos regulares con un número de lados cada vez mayor.
 
 El área de estos polígonos puede calcularse fácilmente descomponiendo los polígonos regulares en triángulos como en el siguiente ejemplo.
 
@@ -172,7 +172,7 @@ Por tanto, $f$ no tiene asíntotas horizontales.
 Para ver si hay asíntotas oblicuas estudiamos los límites de $f(x)/x$ en $\pm\infty$
 
 \begin{align*}
-\lim_{x\to-\infty}\frac{f(x)}{x} &=  \lim_{x\to-\infty} \frac{\sqrt{\frac{x^3}{4x-1}}}{x} = \lim_{x\to-\infty} \sqrt{\frac{x^3}{4x^3-x^2}} = \sqrt{\frac{1}{4}} = \frac{-1}{2}\\
+\lim_{x\to-\infty}\frac{f(x)}{x} &=  \lim_{x\to-\infty} \frac{\sqrt{\frac{x^3}{4x-1}}}{x} = \lim_{x\to-\infty} -\sqrt{\frac{x^3}{4x^3-x^2}} = -\sqrt{\frac{1}{4}} = \frac{-1}{2}\\
 \lim_{x\to\infty}\frac{f(x)}{x} &=  \lim_{x\to\infty} \frac{\sqrt{\frac{x^3}{4x-1}}}{x} = \lim_{x\to\infty} \sqrt{\frac{x^3}{4x^3-x^2}} = \sqrt{\frac{1}{4}} = \frac{1}{2}
 \end{align*}
 
@@ -214,7 +214,7 @@ $$\renewcommand{\arraystretch}{1.5}
 \begin{array}{lll}
 f(x)=\ln(\sqrt{x})=\frac{1}{2}\ln(x) & \quad & f(1) = \frac{1}{2}\ln(1) = 0\\
 f'(x) = \frac{1}{2}x^{-1} & & f'(1) = \frac{1}{2}\\
-f''(x) = \frac{-1}{2}x^{2} & & f''(1) = \frac{-1}{2}\\
+f''(x) = \frac{-1}{2}x^{-2} & & f''(1) = \frac{-1}{2}\\
 f'''(x) = x^{-3} & & f'''(1) = 1\\
 f''''(x) = -3x^{-4} & & f''''(1) = -3
 \end{array}

@@ -1,0 +1,26 @@
+% Author: Alfredo Sánchez Alberca (asalber@ceu.es)
+\begin{tikzpicture}
+  \begin{axis}[
+      width=10cm, axis equal image,
+      axis lines=middle,
+      axis line style={myblack}, label style={myblack}, tick label style={myblack, font=\small},
+      xlabel={$x$}, ylabel={$y$},
+      xmin=-4.5, xmax=4.5, ymin=-4.5, ymax=4.5,
+      xtick={-4,-3,-2,-1,1,2,3,4}, ytick={-4,-3,-2,-1,1,2,3,4},
+      every axis x label/.style={at={(axis cs:4.5,0)}, anchor=west},
+      every axis y label/.style={at={(axis cs:0,4.5)}, anchor=south},
+      clip=false,
+    ]
+    % Folium x^3+y^3=6xy en polares: r = 6 sen(t)cos(t)/(sen^3(t)+cos^3(t))
+    \addplot[myblue, thick, domain=-30:120, samples=400]
+      ({6*sin(x)*cos(x)^2/(sin(x)^3+cos(x)^3)}, {6*sin(x)^2*cos(x)/(sin(x)^3+cos(x)^3)});
+    % Proyecciones y tangente horizontal en el máximo
+    \draw[myblack, dashed] (axis cs:2.5198,0) -- (axis cs:2.5198,3.1748) -- (axis cs:0,3.1748);
+    \draw[myred, thick] (axis cs:1.3,3.1748) -- (axis cs:3.74,3.1748);
+    % Máximo relativo
+    \addplot[only marks, mark=*, mark size=2pt, myred] coordinates {(2.5198,3.1748)};
+    \node[myred, anchor=south, font=\small] at (axis cs:2.5198,3.25) {Máximo $(\sqrt[3]{16}, \sqrt[3]{32})$};
+    % Etiqueta de la curva
+    \node[myblue, anchor=west, font=\small] at (axis cs:3.1,1.7) {$x^3+y^3=6xy$};
+  \end{axis}
+\end{tikzpicture}
